@@ -27,7 +27,7 @@ public class ClienteDaoMySql implements ClienteDao
     public List<Cliente> listarTodos()
     {
         List<Cliente> clientes = new ArrayList<>();
-        final String sql = "SELECT id, nombre, correo, ciudad FROM cliente";
+        final String sql = "SELECT id, rut, nombre, correo, ciudad FROM cliente";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -36,9 +36,10 @@ public class ClienteDaoMySql implements ClienteDao
             while (rs.next()) {
                 clientes.add(new Cliente(
                     rs.getInt("id"),
+                    "0000000-0",
                     rs.getString("nombre"),
                     rs.getString("correo"),
-                    rs.getString("ciudad")
+                    rs.getString("direccion")
                 ));
             }
 
@@ -55,7 +56,7 @@ public class ClienteDaoMySql implements ClienteDao
     @Override
     public Cliente buscarPorId(int id)
     {
-        final String sql = "SELECT id, nombre, correo, ciudad FROM cliente WHERE id = ?";
+        final String sql = "SELECT id, rut, nombre, correo, ciudad FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
@@ -70,9 +71,10 @@ public class ClienteDaoMySql implements ClienteDao
                 {
                     return new Cliente(
                             rs.getInt("id"),
+                            "0000000-0",
                             rs.getString("nombre"),
                             rs.getString("correo"),
-                            rs.getString("ciudad")
+                            rs.getString("direccion")
                     );
                 }
             }
@@ -88,14 +90,15 @@ public class ClienteDaoMySql implements ClienteDao
     @Override
     public void insertar(Cliente cliente)
     {
-        final String sql = "INSERT INTO cliente(nombre, correo, ciudad) VALUES (?, ?, ?)";
+        final String sql = "INSERT INTO cliente(rut, nombre, correo, ciudad) VALUES (?, ?, ?, ?)";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
         {
-            ps.setString(1, cliente.getNombre());
-            ps.setString(2, cliente.getCorreo());
-            ps.setString(3, cliente.getDireccion());
+            ps.setString(1, "0000000-0");
+            ps.setString(2, cliente.getNombre());
+            ps.setString(3, cliente.getCorreo());
+            ps.setString(4, cliente.getDireccion());
             ps.executeUpdate();
         }
         catch (SQLException e)
