@@ -42,12 +42,14 @@ CREATE TABLE producto
 CREATE TABLE cliente
 (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    rut INT NOT NULL,
-    dv_rut INT NOT NULL,
+    rut VARCHAR(10) NOT NULL,
+    dv_rut CHAR(1) NOT NULL,
     nombre VARCHAR(100) NOT NULL,
     correo VARCHAR(120) NOT NULL,
     telefono NUMERIC(9) NOT NULL,
-    direccion VARCHAR(150) NOT NULL
+    direccion VARCHAR(150) NOT NULL,
+
+    CONSTRAINT UQ_CLIENTE_RUT UNIQUE (rut)
 );
 
 -- ============

@@ -129,6 +129,7 @@ public class DashboardController
             cliente = new Cliente (
                     // El ID es asignado AUTOMATICAMENTE por la base de datos
                     null,
+                    "00000000-0",
                     nombreField.getText().trim(),
                     correoField.getText().trim(),
                     direccionField.getText().trim()
@@ -176,6 +177,7 @@ public class DashboardController
         {
             cliente = new Cliente (
                     id,
+                    "00000000-0",
                     nombreField.getText().trim(),
                     correoField.getText().trim(),
                     direccionField.getText().trim()

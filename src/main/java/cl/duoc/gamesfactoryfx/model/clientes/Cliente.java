@@ -2,6 +2,9 @@ package cl.duoc.gamesfactoryfx.model.clientes;
 
 public class Cliente
 {
+    /**
+     * Identificador unico y primario del cliente.
+     */
     private Integer id;
     public Integer getId() {
         return id;
@@ -16,6 +19,46 @@ public class Cliente
         this.id = id;
     }
 
+    /**
+     * Rol unico nacional o Rol unico tributario del cliente.
+     * Identificador unico
+     */
+    private String rut;
+    public String getRut() {
+        return rut;
+    }
+    public void setRut(String rut) {
+        if (rut == null || rut.isBlank() || rut.isEmpty())
+        {
+            throw new IllegalArgumentException("El rut no puede estar vacio");
+        }
+
+        String error = "";
+
+        if (!rut.contains("-"))
+        {
+            error += "El rut debe tener su numero verificador";
+        }
+        if (rut.length() < 8 || rut.length() > 10)
+        {
+            error += "\nEl rut debe tener su numero verificador";
+        }
+        if (error != "")
+        {
+            throw new IllegalArgumentException(error);
+        }
+
+        this.rut = rut;
+    }
+    public String getDvRut()
+    {
+        Integer pos = getRut().indexOf("-");
+        return (pos != -1 ? getRut().substring(pos + 1) : "");
+    }
+
+    /**
+     * Nombre completo del cliente.
+     */
     private String nombre;
     public String getNombre() {
         return nombre;
@@ -30,6 +73,9 @@ public class Cliente
         this.nombre = nombre;
     }
 
+    /**
+     * Direccion del correo electronico del cliente.
+     */
     private String correo;
     public String getCorreo() {
         return correo;
@@ -49,6 +95,9 @@ public class Cliente
         this.correo = correo.trim();
     }
 
+    /**
+     * Direccion del cliente.
+     */
     private String direccion;
     public String getDireccion() {
         return direccion;
@@ -63,13 +112,10 @@ public class Cliente
         this.direccion = direccion;
     }
 
-    public Cliente(Integer id, String nombre, String correo, String direccion)
+    public Cliente(Integer id, String rut, String nombre, String correo, String direccion)
     {
-        if (id != null)
-        {
-            this.setId(id);
-        }
-
+        this.setId(id);
+        this.setRut(rut);
         this.setNombre(nombre);
         this.setCorreo(correo);
         this.setDireccion(direccion);
