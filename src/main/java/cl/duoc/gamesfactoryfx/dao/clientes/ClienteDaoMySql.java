@@ -1,6 +1,6 @@
-package cl.duoc.gamesfactoryfx.dao;
+package cl.duoc.gamesfactoryfx.dao.clientes;
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
-import cl.duoc.gamesfactoryfx.model.Cliente;
+import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -95,7 +95,7 @@ public class ClienteDaoMySql implements ClienteDao
         {
             ps.setString(1, cliente.getNombre());
             ps.setString(2, cliente.getCorreo());
-            ps.setString(3, cliente.getCiudad());
+            ps.setString(3, cliente.getDireccion());
             ps.executeUpdate();
         }
         catch (SQLException e)
@@ -114,7 +114,7 @@ public class ClienteDaoMySql implements ClienteDao
         {
             ps.setString(1, cliente.getNombre());
             ps.setString(2, cliente.getCorreo());
-            ps.setString(3, cliente.getCiudad());
+            ps.setString(3, cliente.getDireccion());
             ps.setInt(4, cliente.getId());
             ps.executeUpdate();
         }

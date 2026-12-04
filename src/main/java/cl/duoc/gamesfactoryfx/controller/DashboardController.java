@@ -1,8 +1,8 @@
 package cl.duoc.gamesfactoryfx.controller;
 
-import cl.duoc.gamesfactoryfx.dao.ClienteDao;
-import cl.duoc.gamesfactoryfx.dao.ClienteDaoMySql;
-import cl.duoc.gamesfactoryfx.model.Cliente;
+import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDao;
+import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDaoMySql;
+import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -15,10 +15,10 @@ import java.util.List;
 public class DashboardController
 {
     @FXML
-    private TextField ciudadField;
+    private TextField direccionField;
 
     @FXML
-    private TableColumn<Cliente, String> colCiudad;
+    private TableColumn<Cliente, String> colDireccion;
 
     @FXML
     private TableColumn<Cliente, String> colCorreo;
@@ -59,7 +59,7 @@ public class DashboardController
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
-        colCiudad.setCellValueFactory(new PropertyValueFactory<>("ciudad"));
+        colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
         tablaClientes.setItems(datos);
 
         restringirFieldIntegerPos(idField);
@@ -131,7 +131,7 @@ public class DashboardController
                     null,
                     nombreField.getText().trim(),
                     correoField.getText().trim(),
-                    ciudadField.getText().trim()
+                    direccionField.getText().trim()
             );
 
             clienteDao.insertar(cliente);
@@ -178,7 +178,7 @@ public class DashboardController
                     id,
                     nombreField.getText().trim(),
                     correoField.getText().trim(),
-                    ciudadField.getText().trim()
+                    direccionField.getText().trim()
             );
 
             clienteDao.actualizar(cliente);
@@ -234,7 +234,7 @@ public class DashboardController
     {
         nombreField.clear();
         correoField.clear();
-        ciudadField.clear();
+        direccionField.clear();
 
         tablaClientes.getSelectionModel().clearSelection();
 
@@ -274,7 +274,7 @@ public class DashboardController
         idField.setText(String.valueOf(seleccionado.getId()));
         nombreField.setText(seleccionado.getNombre());
         correoField.setText(seleccionado.getCorreo());
-        ciudadField.setText(seleccionado.getCiudad());
+        direccionField.setText(seleccionado.getDireccion());
 
         agregarClienteButton.setDisable(true);
         modificarClienteButton.setDisable(false);

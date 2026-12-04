@@ -1,0 +1,13 @@
+CONSOLA:
+    PREFIX SKU: CON
+    TIPO: 1
+
+JUEGO:
+    PREFIX SKU: JGO
+    TIPO: 2
+
+ACCESORIO:
+    PREFIX SKU: ACC
+    TIPO: 3
+
+Si un producto no se especifica si es usado o edicion especial se asume que estos valores son falsos

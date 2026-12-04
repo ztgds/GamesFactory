@@ -1,6 +1,6 @@
-package cl.duoc.gamesfactoryfx.dao;
+package cl.duoc.gamesfactoryfx.dao.clientes;
 
-import cl.duoc.gamesfactoryfx.model.Cliente;
+import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
 import java.util.List;
 

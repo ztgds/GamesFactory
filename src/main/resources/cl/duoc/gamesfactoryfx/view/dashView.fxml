@@ -23,7 +23,7 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
                      <children>
-                        <Label text="Gestor de Clientes FX">
+                        <Label text="Gestor de Clientes de GamesFactory">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -44,8 +44,8 @@
                   </VBox>
                   <VBox prefHeight="58.0" prefWidth="239.0" spacing="2.0">
                      <children>
-                        <Label text="Ciudad" />
-                        <TextField fx:id="ciudadField" promptText="Ciudad a ingresar" />
+                        <Label text="Direccion" />
+                        <TextField fx:id="direccionField" promptText="Direccion a ingresar" />
                      </children>
                   </VBox>
                   <VBox alignment="BOTTOM_CENTER" prefHeight="251.0" prefWidth="234.0" spacing="10.0">
@@ -69,7 +69,7 @@
                         <TableColumn fx:id="colId" prefWidth="75.0" text="ID" />
                         <TableColumn fx:id="colNombre" prefWidth="184.0" text="Nombre" />
                         <TableColumn fx:id="colCorreo" prefWidth="130.0" text="Correo" />
-                        <TableColumn fx:id="colCiudad" prefWidth="138.0" text="Ciudad" />
+                        <TableColumn fx:id="colDireccion" prefWidth="138.0" text="Direccion" />
                      </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

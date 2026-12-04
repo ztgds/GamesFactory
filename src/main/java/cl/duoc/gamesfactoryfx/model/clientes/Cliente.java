@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.model;
+package cl.duoc.gamesfactoryfx.model.clientes;
 
 public class Cliente
 {
@@ -49,22 +49,21 @@ public class Cliente
         this.correo = correo.trim();
     }
 
-    private String ciudad;
-    public String getCiudad() {
-        return ciudad;
+    private String direccion;
+    public String getDireccion() {
+        return direccion;
     }
-    public void setCiudad(String ciudad)
+    public void setDireccion(String direccion)
     {
-        if (ciudad == null || ciudad.isBlank() || ciudad.length() > 80)
+        if (direccion == null || direccion.isBlank() || direccion.length() > 80)
         {
-            throw new IllegalArgumentException("La ciudad esta vacia\no se supero el limite de caracteres para la ciudad de 80");
+            throw new IllegalArgumentException("La direccion esta vacia\no se supero el limite de caracteres para la direccion de 80");
         }
 
-        this.ciudad = ciudad;
+        this.direccion = direccion;
     }
 
-
-    public Cliente(Integer id, String nombre, String correo, String ciudad)
+    public Cliente(Integer id, String nombre, String correo, String direccion)
     {
         if (id != null)
         {
@@ -73,6 +72,6 @@ public class Cliente
 
         this.setNombre(nombre);
         this.setCorreo(correo);
-        this.setCiudad(ciudad);
+        this.setDireccion(direccion);
     }
 }
