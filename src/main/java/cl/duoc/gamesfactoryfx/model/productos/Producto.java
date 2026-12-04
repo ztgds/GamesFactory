@@ -2,6 +2,9 @@ package cl.duoc.gamesfactoryfx.model.productos;
 
 import cl.duoc.gamesfactoryfx.model.PrecioCalculable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Producto implements PrecioCalculable
 {
     /**
@@ -117,6 +120,23 @@ public abstract class Producto implements PrecioCalculable
         this.nombre = nombre;
     }
 
+    public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(
+        List.of("Disponible", "Agotado")
+    );
+
+    public String estado;
+    public String getEstado() {
+        return estado;
+    }
+    public void setEstado(String estado) {
+        if (!ESTADOS_DISPONIBLES.contains(estado))
+        {
+            throw new IllegalArgumentException("Estado '" + estado + "' invalido.\nSolo se admiten: " + ESTADOS_DISPONIBLES);
+        }
+
+        this.estado = estado;
+    }
+
     public Producto(Integer id, String nombre, String sku, Integer precioBase, Boolean usado, Boolean edicionEspecial) {
         this.id = id;
         this.nombre = nombre;
@@ -124,6 +144,8 @@ public abstract class Producto implements PrecioCalculable
         this.precioBase = precioBase;
         this.usado = usado;
         this.edicionEspecial = edicionEspecial;
+
+        this.setEstado("Disponible");
     }
 
     @Override

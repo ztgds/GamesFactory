@@ -4,7 +4,10 @@ import cl.duoc.gamesfactoryfx.model.PrecioCalculable;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.Producto;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.List;
+
 import cl.duoc.gamesfactoryfx.model.productos.Producto;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
@@ -13,13 +16,50 @@ public class Pedido implements PrecioCalculable
     /**
      * Nada xdxd
      */
+    private final Integer id;
+    public Integer getId() {
+        return id;
+    }
+
     public Cliente clienteAsociado;
 
     public ArrayList<Producto> productos = new ArrayList<>();
 
-    public Pedido()
-    {
+    public ArrayList<Producto> getProductos() {
+        return productos;
+    }
+    public void setProductos(ArrayList<Producto> productos) {
+        if (productos == null || productos.isEmpty())
+        {
+            System.out.println("INFO: LISTA VACIA");
+            productos = new ArrayList<>();
+        }
 
+        this.productos = productos;
+    }
+
+    public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(List.of(
+            "Procesando", "En espera", "Confirmado", "Listo para retiro", "Cancelado")
+    );
+
+    public String estado;
+    public String getEstado() {
+        return estado;
+    }
+    public void setEstado(String estado) {
+        if (!ESTADOS_DISPONIBLES.contains(estado))
+        {
+            throw new IllegalArgumentException("Estado '" + estado + "' invalido.\nSolo se admiten: " + ESTADOS_DISPONIBLES);
+        }
+
+        this.estado = estado;
+    }
+
+    public Pedido(Integer id, ArrayList<Producto> productos)
+    {
+        this.id = id;
+        this.setProductos(productos);
+        this.setEstado(ESTADOS_DISPONIBLES.get(0));
     }
 
     @Override
