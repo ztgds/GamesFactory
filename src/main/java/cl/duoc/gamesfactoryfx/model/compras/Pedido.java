@@ -13,15 +13,14 @@ import java.util.List;
 import cl.duoc.gamesfactoryfx.model.productos.Producto;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
-public class Pedido implements PrecioCalculable
-{
+public class Pedido implements PrecioCalculable {
     public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(List.of(
             "Procesando", "En espera", "Confirmado", "Listo para retiro", "Cancelado")
     );
 
-    private final Integer id;
+    private final Integer ID;
     public Integer getId() {
-        return id;
+        return ID;
     }
 
     private Integer idCliente;
@@ -29,8 +28,7 @@ public class Pedido implements PrecioCalculable
         return idCliente;
     }
     public void setIdCliente(Integer idCliente) {
-        if (idCliente == null)
-        {
+        if (idCliente == null) {
             throw new IllegalArgumentException("El Identificador del cliente no puede ser nulo.");
         }
 
@@ -54,8 +52,7 @@ public class Pedido implements PrecioCalculable
         return productos;
     }
     public void setProductos(ArrayList<Producto> productos) {
-        if (productos == null || productos.isEmpty())
-        {
+        if (productos == null || productos.isEmpty()) {
             System.out.println("INFO: LISTA VACIA");
             productos = new ArrayList<>();
         }
@@ -75,17 +72,15 @@ public class Pedido implements PrecioCalculable
         return estado;
     }
     public void setEstado(String estado) {
-        if (!ESTADOS_DISPONIBLES.contains(estado))
-        {
+        if (!ESTADOS_DISPONIBLES.contains(estado)) {
             throw new IllegalArgumentException("Estado '" + estado + "' invalido.\nSolo se admiten: " + ESTADOS_DISPONIBLES);
         }
 
         this.estado = estado;
     }
 
-    public Pedido(Integer id, Integer idCliente, ArrayList<Producto> productos, LocalDate fecha, String estado)
-    {
-        this.id = id;
+    public Pedido(Integer id, Integer idCliente, ArrayList<Producto> productos, LocalDate fecha, String estado) {
+        this.ID = id;
         this.setIdCliente(idCliente);
         this.setProductos(productos);
         this.setFecha(fecha);
@@ -99,10 +94,8 @@ public class Pedido implements PrecioCalculable
     public Integer getPrecioFinal() {
         Integer precio = 0;
 
-        for (Producto p : productos)
-        {
-            if (p == null)
-            {
+        for (Producto p : productos) {
+            if (p == null) {
                 continue;
             }
 
@@ -112,35 +105,28 @@ public class Pedido implements PrecioCalculable
         return precio;
     }
 
-    public void addProducto(Producto producto) throws Exception
-    {
-        if (producto == null)
-        {
+    public void addProducto(Producto producto) throws Exception {
+        if (producto == null) {
             throw new Exception("El producto a agregar es nulo");
         }
 
         productos.add(producto);
     }
     public void removeProducto(Producto producto) throws Exception {
-        if (producto == null || !productos.contains(producto))
-        {
+        if (producto == null || !productos.contains(producto)) {
             throw new Exception("El producto a remover es nulo o no esta en la lista.");
         }
 
         productos.remove(producto);
     }
 
-    public void removeProductoId(Integer idProducto)
-    {
-        for (Producto p : productos)
-        {
-            if (p == null)
-            {
+    public void removeProductoId(Integer idProducto) {
+        for (Producto p : productos) {
+            if (p == null) {
                 continue;
             }
 
-            if (p.getId().equals(idProducto))
-            {
+            if (p.getId().equals(idProducto)) {
                 productos.remove(p);
                 break;
             }

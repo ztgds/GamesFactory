@@ -6,12 +6,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClienteDaoMySql implements ClienteDao
-{
+public class ClienteDaoMySql implements ClienteDao {
     private Boolean conectado;
     public Boolean getConectado() {
-        try (Connection con = DatabaseConnection.getConnection();)
-        {
+        try (Connection con = DatabaseConnection.getConnection();) {
             return true;
         }
 
@@ -21,15 +19,13 @@ public class ClienteDaoMySql implements ClienteDao
     }
 
     @Override
-    public List<Cliente> listarTodos()
-    {
+    public List<Cliente> listarTodos() {
         List<Cliente> clientes = new ArrayList<>();
-        final String sql = "SELECT id, rut, nombre, correo, ciudad FROM cliente";
+        final String SQL = "SELECT id, rut, nombre, correo, ciudad FROM cliente";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery())
-        {
+             PreparedStatement ps = con.prepareStatement(SQL);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 clientes.add(new Cliente(
                     rs.getInt("id"),
@@ -42,8 +38,7 @@ public class ClienteDaoMySql implements ClienteDao
 
             return clientes;
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -51,21 +46,17 @@ public class ClienteDaoMySql implements ClienteDao
     }
 
     @Override
-    public Cliente buscarPorId(int id)
-    {
-        final String sql = "SELECT id, rut, nombre, correo, direccion FROM cliente WHERE id = ?";
+    public Cliente buscarPorId(int id) {
+        final String SQL = "SELECT id, rut, nombre, correo, direccion FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery())
-            {
+            try (ResultSet rs = ps.executeQuery()) {
                 conectado = true;
 
-                if (rs.next())
-                {
+                if (rs.next()) {
                     return new Cliente(
                             rs.getInt("id"),
                             "0000000-0",
@@ -76,8 +67,7 @@ public class ClienteDaoMySql implements ClienteDao
                 }
             }
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -85,56 +75,47 @@ public class ClienteDaoMySql implements ClienteDao
     }
 
     @Override
-    public void insertar(Cliente cliente)
-    {
-        final String sql = "INSERT INTO cliente(rut, nombre, correo, direccion) VALUES (?, ?, ?, ?)";
+    public void insertar(Cliente cliente) {
+        final String SQL = "INSERT INTO cliente(rut, nombre, correo, direccion) VALUES (?, ?, ?, ?)";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, "0000000-0");
             ps.setString(2, cliente.getNombre());
             ps.setString(3, cliente.getCorreo());
             ps.setString(4, cliente.getDireccion());
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
     @Override
-    public void actualizar(Cliente cliente)
-    {
+    public void actualizar(Cliente cliente) {
         String sql = "UPDATE cliente SET nombre = ?, correo = ?, direccion = ? WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, cliente.getNombre());
             ps.setString(2, cliente.getCorreo());
             ps.setString(3, cliente.getDireccion());
             ps.setInt(4, cliente.getId());
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
     @Override
-    public void eliminar(int id)
-    {
+    public void eliminar(int id) {
         String sql = "DELETE FROM cliente WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }

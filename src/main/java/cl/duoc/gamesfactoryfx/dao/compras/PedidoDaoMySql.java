@@ -12,12 +12,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PedidoDaoMySql implements PedidoDao
-{
+public class PedidoDaoMySql implements PedidoDao {
     private Boolean conectado;
     public Boolean getConectado() {
-        try (Connection con = DatabaseConnection.getConnection();)
-        {
+        try (Connection con = DatabaseConnection.getConnection();) {
             return true;
         }
 
@@ -27,15 +25,13 @@ public class PedidoDaoMySql implements PedidoDao
     }
 
     @Override
-    public List<Pedido> listarTodos()
-    {
+    public List<Pedido> listarTodos() {
         List<Pedido> pedidos = new ArrayList<>();
-        final String sql = "SELECT id, cliente_id, fecha_pedido, estado, total FROM pedido";
+        final String SQL = "SELECT id, cliente_id, fecha_pedido, estado, total FROM pedido";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery())
-        {
+             PreparedStatement ps = con.prepareStatement(SQL);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 pedidos.add(new Pedido(
                         rs.getInt("id"),
@@ -48,8 +44,7 @@ public class PedidoDaoMySql implements PedidoDao
 
             return pedidos;
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -57,29 +52,24 @@ public class PedidoDaoMySql implements PedidoDao
     }
 
     @Override
-    public Pedido buscarPorId(int id)
-    {
-        final String sql = "SELECT id, cliente_id, fecha_pedido, estado, total FROM cliente WHERE id = ?";
+    public Pedido buscarPorId(int id) {
+        final String SQL = "SELECT id, cliente_id, fecha_pedido, estado, total FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery())
-            {
+            try (ResultSet rs = ps.executeQuery()) {
                 conectado = true;
 
-                if (rs.next())
-                {
+                if (rs.next()) {
                     return new Pedido(
 
                     );
                 }
             }
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -87,51 +77,42 @@ public class PedidoDaoMySql implements PedidoDao
     }
 
     @Override
-    public void insertar(Pedido pedido)
-    {
-        final String sql = "INSERT INTO pedido(cliente_id, fecha_pedido, estado, total) VALUES (?, ?, ?, ?)";
+    public void insertar(Pedido pedido) {
+        final String SQL = "INSERT INTO pedido(cliente_id, fecha_pedido, estado, total) VALUES (?, ?, ?, ?)";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, 1);
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
     @Override
-    public void actualizar(Pedido pedido)
-    {
+    public void actualizar(Pedido pedido) {
         String sql = "UPDATE cliente SET, cliente_id = ?, fecha_pedido = ?, estado = ?, total = ? WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, pedido.getIdCliente());
 
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
     @Override
-    public void eliminar(int id)
-    {
+    public void eliminar(int id) {
         String sql = "DELETE FROM pedido WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }

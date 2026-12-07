@@ -6,15 +6,14 @@ import cl.duoc.gamesfactoryfx.model.PrecioCalculable;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Producto implements PrecioCalculable
-{
+public abstract class Producto implements PrecioCalculable {
     /**
      * Identificador unico del producto
      */
-    private final Integer id;
+    private final Integer ID;
 
     public Integer getId() {
-        return id;
+        return ID;
     }
 
     /**
@@ -25,13 +24,11 @@ public abstract class Producto implements PrecioCalculable
         return idTipo;
     }
     public void setIdTipo(Integer idTipo) {
-        if (idTipo == null)
-        {
+        if (idTipo == null) {
             throw new IllegalArgumentException("El id del tipo no puede ser nulo");
         }
 
-        if (this.idTipo != null)
-        {
+        if (this.idTipo != null) {
             throw new IllegalArgumentException("El id del tipo de producto no se puede cambiar.");
         }
 
@@ -47,10 +44,8 @@ public abstract class Producto implements PrecioCalculable
     public String getSku() {
         return sku;
     }
-    public void setSku(String sku)
-    {
-        if (sku == null || sku.isEmpty() || sku.isBlank())
-        {
+    public void setSku(String sku) {
+        if (sku == null || sku.isEmpty() || sku.isBlank()) {
             throw new IllegalArgumentException("El sku no puede estar vacio.");
         }
 
@@ -65,8 +60,7 @@ public abstract class Producto implements PrecioCalculable
         return precioBase;
     }
     public void setPrecioBase(Integer precioBase) {
-        if (precioBase == null || precioBase <= 0)
-        {
+        if (precioBase == null || precioBase <= 0) {
             throw new IllegalArgumentException("El precio base no puede estar nulo y debe ser positivo");
         }
 
@@ -91,8 +85,7 @@ public abstract class Producto implements PrecioCalculable
     public Boolean getEdicionEspecial() {
         return edicionEspecial;
     }
-    public void setEdicionEspecial(Boolean edicionEspecial)
-    {
+    public void setEdicionEspecial(Boolean edicionEspecial) {
         this.edicionEspecial = (edicionEspecial == null ? false : edicionEspecial);
     }
 
@@ -104,8 +97,7 @@ public abstract class Producto implements PrecioCalculable
         return nombre;
     }
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isEmpty() || nombre.isBlank())
-        {
+        if (nombre == null || nombre.isEmpty() || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar en blanco");
         }
 
@@ -121,8 +113,7 @@ public abstract class Producto implements PrecioCalculable
         return stock;
     }
     public void setStock(Integer stock) {
-        if (stock == null || stock < 0)
-        {
+        if (stock == null || stock < 0) {
             throw new IllegalArgumentException("El stock no puede ser nulo o negativo.");
         }
 
@@ -131,8 +122,7 @@ public abstract class Producto implements PrecioCalculable
 
     public String estado;
     public String getEstado() {
-        if (estado == null || estado.isBlank())
-        {
+        if (estado == null || estado.isBlank()) {
             estado = (stock > 0 ? ESTADOS_DISPONIBLES.get(0) : ESTADOS_DISPONIBLES.get(1));
         }
 
@@ -140,7 +130,7 @@ public abstract class Producto implements PrecioCalculable
     }
 
     public Producto(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial) {
-        this.id = id;
+        this.ID = id;
         this.setNombre(nombre);
         this.setSku(sku);
         this.setPrecioBase(precioBase);
@@ -150,8 +140,7 @@ public abstract class Producto implements PrecioCalculable
     }
 
     @Override
-    public Integer getPrecioFinal()
-    {
+    public Integer getPrecioFinal() {
         Long precio = Math.round((precioBase
             * (edicionEspecial ? ProductoConstants.AUMENTO_EDICION_ESPECIAL : 1.0))
             * (usado ? ProductoConstants.DESCUENTO_USADO : 1.0)

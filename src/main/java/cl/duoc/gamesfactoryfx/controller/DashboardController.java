@@ -12,8 +12,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.List;
 
-public class DashboardController
-{
+public class DashboardController {
     @FXML
     private TextField direccionField;
 
@@ -50,29 +49,26 @@ public class DashboardController
     @FXML
     private TableView<Cliente> tablaClientes;
 
-    private final ClienteDao clienteDao = new ClienteDaoMySql();
-    private final ObservableList<Cliente> datos = FXCollections.observableArrayList();
+    private final ClienteDao CLIENTE_DAO = new ClienteDaoMySql();
+    private final ObservableList<Cliente> DATOS = FXCollections.observableArrayList();
 
     @FXML
-    public void initialize()
-    {
+    public void initialize() {
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
-        tablaClientes.setItems(datos);
+        tablaClientes.setItems(DATOS);
 
         restringirFieldIntegerPos(idField);
 
         // Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio.
         idField.textProperty().addListener((obs, oldv, newv) -> {
-            if (newv != null && !newv.isEmpty())
-            {
+            if (newv != null && !newv.isEmpty()) {
                 // Selecciona un Cliente en base al ID ingresado
                 seleccionarCliente(Integer.parseInt(newv));
             } 
-            else
-            {
+            else {
                 // Limpia el formulario cuando el usuario limpia el campo de ID
                 limpiarFormulario();
             }
@@ -89,8 +85,7 @@ public class DashboardController
         tablaClientes.setRowFactory(tv -> {
             TableRow<Cliente> fila = new TableRow<>();
             fila.setOnMouseClicked(event -> {
-                if (fila.isEmpty())
-                {
+                if (fila.isEmpty()) {
                     limpiarFormulario();
                 }
             });
@@ -101,33 +96,27 @@ public class DashboardController
         limpiarFormulario();
     }
 
-    private void cargarClientes()
-    {
-        try
-        {
-            List<Cliente> clientes = clienteDao.listarTodos();
-            if (clientes != null)
-            {
-                datos.setAll(clientes);
+    private void cargarClientes() {
+        try {
+            List<Cliente> clientes = CLIENTE_DAO.listarTodos();
+            if (clientes != null) {
+                DATOS.setAll(clientes);
             }
         }
-        catch (Exception e)
-        {
-            // Si un valor en la base de datos es incorrecto
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
+        catch (Exception e) {
+            // Si un valor en la base de DATOS es incorrecto
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de DATOS: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
         }
 
     }
 
     @FXML
-    private void guardarCliente()
-    {
+    private void guardarCliente() {
         Cliente cliente = null;
 
-        try
-        {
+        try {
             cliente = new Cliente (
-                    // El ID es asignado AUTOMATICAMENTE por la base de datos
+                    // El ID es asignado AUTOMATICAMENTE por la base de DATOS
                     null,
                     "00000000-0",
                     nombreField.getText().trim(),
@@ -135,9 +124,8 @@ public class DashboardController
                     direccionField.getText().trim()
             );
 
-            clienteDao.insertar(cliente);
-            if (!clienteDao.getConectado())
-            {
+            CLIENTE_DAO.insertar(cliente);
+            if (!CLIENTE_DAO.getConectado()) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
@@ -145,47 +133,41 @@ public class DashboardController
             cargarClientes();
             limpiarFormulario();
         }
-        catch (IllegalArgumentException e)
-        {
+        catch (IllegalArgumentException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar Cliente", e.getMessage());
         }
     }
 
     @FXML
-    private void actualizarCliente()
-    {
+    private void actualizarCliente() {
         // Obtener cliente por la seleccion
         Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
 
         // Si no hay nada seleccionado, intenta obtenerlo por el campo de ID
-        if (seleccionado == null)
-        {
-            seleccionado = datos.get(Integer.parseInt(idField.getText()));
+        if (seleccionado == null) {
+            seleccionado = DATOS.get(Integer.parseInt(idField.getText()));
         }
 
         // Check final, si no existe en ambos no se procede.
-        if (seleccionado == null)
-        {
+        if (seleccionado == null) {
             return;
         }
 
-        final Integer id = seleccionado.getId();
+        final Integer ID = seleccionado.getId();
 
         Cliente cliente = null;
 
-        try
-        {
+        try {
             cliente = new Cliente (
-                    id,
+                    ID,
                     "00000000-0",
                     nombreField.getText().trim(),
                     correoField.getText().trim(),
                     direccionField.getText().trim()
             );
 
-            clienteDao.actualizar(cliente);
-            if (!clienteDao.getConectado())
-            {
+            CLIENTE_DAO.actualizar(cliente);
+            if (!CLIENTE_DAO.getConectado()) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
@@ -193,8 +175,7 @@ public class DashboardController
             cargarClientes();
             limpiarFormulario();
         }
-        catch (IllegalArgumentException e)
-        {
+        catch (IllegalArgumentException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Error al actualizar Cliente", e.getMessage());
         }
     }
@@ -203,24 +184,20 @@ public class DashboardController
      * Elimina a un cliente en base a su ID o a la seleccion.
      */
     @FXML
-    private void eliminarCliente()
-    {
+    private void eliminarCliente() {
         Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
 
-        if (seleccionado == null)
-        {
-            final Integer id = Integer.parseInt(idField.getText());
-            seleccionado = datos.get(id);
+        if (seleccionado == null) {
+            final Integer ID = Integer.parseInt(idField.getText());
+            seleccionado = DATOS.get(ID);
         }
 
-        if (seleccionado == null)
-        {
+        if (seleccionado == null) {
             return;
         }
 
-        clienteDao.eliminar(seleccionado.getId());
-        if (!clienteDao.getConectado())
-        {
+        CLIENTE_DAO.eliminar(seleccionado.getId());
+        if (!CLIENTE_DAO.getConectado()) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
             return;
         }
@@ -232,8 +209,7 @@ public class DashboardController
     /**
      * Limpia selecciones e input del usuario.
      */
-    private void limpiarFormulario()
-    {
+    private void limpiarFormulario() {
         nombreField.clear();
         correoField.clear();
         direccionField.clear();
@@ -251,23 +227,19 @@ public class DashboardController
     /**
      * Selecciona a un cliente en base a un ID, o la seleccion de la tabla.
      */
-    void seleccionarCliente(Integer id)
-    {
+    void seleccionarCliente(Integer id) {
         Cliente seleccionado = null;
 
-        if (id == null)
-        {
+        if (id == null) {
             seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
         }
-        else if (id > 0)
-        {
-            seleccionado = clienteDao.buscarPorId(id);
+        else if (id > 0) {
+            seleccionado = CLIENTE_DAO.buscarPorId(id);
         }
 
         // Si no se encontro a un cliente con ambos metodos, el cliente no existe.
-        if (seleccionado == null)
-        {
-            mostrarAlerta(Alert.AlertType.WARNING, "Cliente no encontrado", "El Cliente ingresado no existe en la base de datos.");
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Cliente no encontrado", "El Cliente ingresado no existe en la base de DATOS.");
             return;
         }
 
@@ -286,8 +258,7 @@ public class DashboardController
     /**
      * Muestra una alerta en pantalla.
      */
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje)
-    {
+    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alerta = new Alert(tipo);
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
@@ -298,8 +269,7 @@ public class DashboardController
     /**
      * Restringe un TextField para que solo permita valores numericos Integer positivos.
      */
-    private void restringirFieldIntegerPos(TextField field)
-    {
+    private void restringirFieldIntegerPos(TextField field) {
         field.setTextFormatter(new TextFormatter<>(change ->
             change.getControlNewText().matches("^(0|[1-9]\\d*)?$") ? change : null
         ));

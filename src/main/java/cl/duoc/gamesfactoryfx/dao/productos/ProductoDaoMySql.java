@@ -12,8 +12,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductoDaoMySql implements ProductoDao
-{
+public class ProductoDaoMySql implements ProductoDao {
     private static final int TIPO_CONSOLA = 1;
     private static final int TIPO_JUEGO = 2;
     private static final int TIPO_ACCESORIO = 3;
@@ -31,8 +30,7 @@ public class ProductoDaoMySql implements ProductoDao
 
     private Boolean conectado;
     public Boolean getConectado() {
-        try (Connection con = DatabaseConnection.getConnection();)
-        {
+        try (Connection con = DatabaseConnection.getConnection();) {
             return true;
         }
 
@@ -42,24 +40,21 @@ public class ProductoDaoMySql implements ProductoDao
     }
 
     @Override
-    public List<Producto> listarTodos()
-    {
+    public List<Producto> listarTodos() {
         List<Producto> productos = new ArrayList<>();
 
-        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, usado, edicion_especial FROM producto";
+        final String SQL = "SELECT id, id_tipo, nombre, sku, stock, estado, usado, edicion_especial FROM producto";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery())
-        {
+             PreparedStatement ps = con.prepareStatement(SQL);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 productos.add(mapProducto(rs));
             }
 
             return productos;
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -67,27 +62,22 @@ public class ProductoDaoMySql implements ProductoDao
     }
 
     @Override
-    public Producto buscarPorId(int id)
-    {
-        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, usado, edicion_especial FROM producto FROM cliente WHERE id = ?";
+    public Producto buscarPorId(int id) {
+        final String SQL = "SELECT id, id_tipo, nombre, sku, stock, estado, usado, edicion_especial FROM producto FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery())
-            {
+            try (ResultSet rs = ps.executeQuery()) {
                 conectado = true;
 
-                if (rs.next())
-                {
+                if (rs.next()) {
                     return mapProducto(rs);
                 }
             }
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -95,30 +85,25 @@ public class ProductoDaoMySql implements ProductoDao
     }
 
     @Override
-    public void insertar(Producto producto)
-    {
-        final String sql = "INSERT INTO producto(nombre) VALUES (?)";
+    public void insertar(Producto producto) {
+        final String SQL = "INSERT INTO producto(nombre) VALUES (?)";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, producto.getNombre());
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
     @Override
-    public void actualizar(Producto producto)
-    {
+    public void actualizar(Producto producto) {
         String sql = "UPDATE cliente SET id_tipo = ?, nombre  = ?, sku  = ?, stock  = ?, estado  = ?, usado  = ?, edicion_especial  = ? FROM producto WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, producto.getIdTipo());
             ps.setString(2, producto.getNombre());
             ps.setString(3, producto.getSku());
@@ -127,8 +112,7 @@ public class ProductoDaoMySql implements ProductoDao
             ps.setBoolean(6, producto.getUsado());
             ps.setBoolean(7, producto.getEdicionEspecial());
 
-            if (producto.getIdTipo().equals(ProductoConstants.ID_TIPO_JUEGO) || producto.getIdTipo().equals(ProductoConstants.ID_TIPO_ACCESORIO))
-            {
+            if (producto.getIdTipo().equals(ProductoConstants.ID_TIPO_JUEGO) || producto.getIdTipo().equals(ProductoConstants.ID_TIPO_ACCESORIO)) {
                 //switch ()
                 // vrg ahora como lo mapeo
             }
@@ -136,23 +120,19 @@ public class ProductoDaoMySql implements ProductoDao
 
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
     @Override
-    public void eliminar(int id)
-    {
+    public void eliminar(int id) {
         String sql = "DELETE FROM producto WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
@@ -160,8 +140,7 @@ public class ProductoDaoMySql implements ProductoDao
     /**
      * Crea y retorna un producto en base al resultado de los datos dentro de la base de datos.
      */
-    private Producto mapProducto(ResultSet rs) throws SQLException
-    {
+    private Producto mapProducto(ResultSet rs) throws SQLException {
         Integer id = rs.getInt("id");
         Integer idTipo = rs.getInt("id_tipo");
         String nombre = rs.getString("nombre");

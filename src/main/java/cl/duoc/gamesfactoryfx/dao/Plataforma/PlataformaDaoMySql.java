@@ -7,12 +7,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlataformaDaoMySql implements PlataformaDao
-{
+public class PlataformaDaoMySql implements PlataformaDao {
     private Boolean conectado;
     public Boolean getConectado() {
-        try (Connection con = DatabaseConnection.getConnection();)
-        {
+        try (Connection con = DatabaseConnection.getConnection();) {
             return true;
         }
         catch (SQLException e) { }
@@ -21,15 +19,13 @@ public class PlataformaDaoMySql implements PlataformaDao
     }
 
     @Override
-    public List<Plataforma> listarTodos()
-    {
+    public List<Plataforma> listarTodos() {
         List<Plataforma> plataformas = new ArrayList<>();
-        final String sql = "SELECT id, nombre FROM plataforma";
+        final String SQL = "SELECT id, nombre FROM plataforma";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery())
-        {
+             PreparedStatement ps = con.prepareStatement(SQL);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 plataformas.add(new Plataforma(
                         rs.getInt("id"),
@@ -39,8 +35,7 @@ public class PlataformaDaoMySql implements PlataformaDao
 
             return plataformas;
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -48,21 +43,17 @@ public class PlataformaDaoMySql implements PlataformaDao
     }
 
     @Override
-    public Plataforma buscarPorId(int id)
-    {
-        final String sql = "SELECT id, nombre FROM plataforma WHERE id = ?";
+    public Plataforma buscarPorId(int id) {
+        final String SQL = "SELECT id, nombre FROM plataforma WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery())
-            {
+            try (ResultSet rs = ps.executeQuery()) {
                 conectado = true;
 
-                if (rs.next())
-                {
+                if (rs.next()) {
                     return new Plataforma(
                             rs.getInt("id"),
                             rs.getString("nombre")
@@ -70,8 +61,7 @@ public class PlataformaDaoMySql implements PlataformaDao
                 }
             }
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -79,52 +69,43 @@ public class PlataformaDaoMySql implements PlataformaDao
     }
 
     @Override
-    public void insertar(Plataforma plataforma)
-    {
-        final String sql = "INSERT INTO plataforma(nombre) VALUES (?)";
+    public void insertar(Plataforma plataforma) {
+        final String SQL = "INSERT INTO plataforma(nombre) VALUES (?)";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(SQL)) {
             // ID se inserta automaticamente via AUTO_INCREMENT
             ps.setString(1, plataforma.getNombre());
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
     @Override
-    public void actualizar(Plataforma plataforma)
-    {
+    public void actualizar(Plataforma plataforma) {
         String sql = "UPDATE plataforma SET nombre = ? WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, plataforma.getNombre());
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
     @Override
-    public void eliminar(int id)
-    {
+    public void eliminar(int id) {
         String sql = "DELETE FROM plataforma WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             e.printStackTrace();
         }
     }

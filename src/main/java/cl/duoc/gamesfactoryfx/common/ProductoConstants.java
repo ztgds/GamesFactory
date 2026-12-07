@@ -1,7 +1,6 @@
 package cl.duoc.gamesfactoryfx.common;
 
-public final class ProductoConstants
-{
+public final class ProductoConstants {
     /**
      * Descuento calculable como porcentaje si el producto es usado.
      */

@@ -3,8 +3,7 @@ package cl.duoc.gamesfactoryfx.model.productos;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 
-public class Plataforma
-{
+public class Plataforma {
     /**
      * Identificador de la plataforma
      */
@@ -22,8 +21,7 @@ public class Plataforma
         return nombre;
     }
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isBlank() || nombre.length() > 30)
-        {
+        if (nombre == null || nombre.isBlank() || nombre.length() > 30) {
             throw new IllegalArgumentException("El limite de caracteres para la plataforma es de 30.");
         }
 
@@ -35,12 +33,9 @@ public class Plataforma
         this.setNombre(nombre);
     }
 
-    public static Plataforma getById(Integer id, ArrayList<Plataforma> plataformas)
-    {
-        for (Plataforma plataforma : plataformas)
-        {
-            if (plataforma.getId().equals(id))
-            {
+    public static Plataforma getById(Integer id, ArrayList<Plataforma> plataformas) {
+        for (Plataforma plataforma : plataformas) {
+            if (plataforma.getId().equals(id)) {
                 return plataforma;
             }
         }
@@ -48,12 +43,9 @@ public class Plataforma
         return null;
     }
 
-    public static Plataforma getByNombre(String nombre, ArrayList<Plataforma> plataformas)
-    {
-        for (Plataforma plataforma : plataformas)
-        {
-            if (plataforma.getNombre().equals(nombre))
-            {
+    public static Plataforma getByNombre(String nombre, ArrayList<Plataforma> plataformas) {
+        for (Plataforma plataforma : plataformas) {
+            if (plataforma.getNombre().equals(nombre)) {
                 return plataforma;
             }
         }
