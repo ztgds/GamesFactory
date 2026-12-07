@@ -13,15 +13,23 @@ import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
 public class Pedido implements PrecioCalculable
 {
-    /**
-     * Nada xdxd
-     */
     private final Integer id;
     public Integer getId() {
         return id;
     }
 
-    public Cliente clienteAsociado;
+    public Integer idCliente;
+    public Integer getIdCliente() {
+        return idCliente;
+    }
+    public void setIdCliente(Integer idCliente) {
+        if (idCliente == null)
+        {
+            throw new IllegalArgumentException("El Identificador del cliente no puede ser nulo.");
+        }
+
+        this.idCliente = idCliente;
+    }
 
     public ArrayList<Producto> productos = new ArrayList<>();
 
@@ -62,10 +70,23 @@ public class Pedido implements PrecioCalculable
         this.setEstado(ESTADOS_DISPONIBLES.get(0));
     }
 
+    /**
+     * Obteniene los precios en un ciclo con los precios finales de todos los productos en la lista
+     */
     @Override
     public Integer getPrecioFinal() {
-        // TODO:
-        // Obtener los precios en un ciclo con los precios finales de los productos en la lista productos
-        return 0;
+        Integer precio = 0;
+
+        for (Producto p : productos)
+        {
+            if (p == null)
+            {
+                continue;
+            }
+
+            precio += p.getPrecioFinal();
+        }
+
+        return precio;
     }
 }

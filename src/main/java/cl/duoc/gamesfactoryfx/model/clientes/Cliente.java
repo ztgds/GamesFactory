@@ -28,7 +28,7 @@ public class Cliente
         return rut;
     }
     public void setRut(String rut) {
-        if (rut == null || rut.isBlank() || rut.isEmpty())
+        if (rut == null || rut.isBlank())
         {
             throw new IllegalArgumentException("El rut no puede estar vacio");
         }
@@ -53,7 +53,25 @@ public class Cliente
     public String getDvRut()
     {
         Integer pos = getRut().indexOf("-");
-        return (pos != -1 ? getRut().substring(pos + 1) : "");
+        String dv = (pos != -1 ? getRut().substring(pos + 1) : null);
+        if (dv == null)
+        {
+            throw new IllegalArgumentException("El digito verificador se encuentra vacio.");
+        }
+
+        return dv;
+    }
+
+    public Integer getNumRut()
+    {
+        Integer pos = getRut().indexOf("-");
+        Integer r = Integer.parseInt((pos != -1 ? getRut().substring(0, pos) : null));
+        if (r == null)
+        {
+            throw new IllegalArgumentException("El rut es nulo.");
+        }
+
+        return r;
     }
 
     /**

@@ -75,7 +75,7 @@ public abstract class Producto implements PrecioCalculable
     public void setPrecioBase(Integer precioBase) {
         if (precioBase == null || precioBase <= 0)
         {
-            throw new IllegalArgumentException("El precio base debe ser positivo");
+            throw new IllegalArgumentException("El precio base no puede estar nulo y debe ser positivo");
         }
 
         this.precioBase = precioBase;

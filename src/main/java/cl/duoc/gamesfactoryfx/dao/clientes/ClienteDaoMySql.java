@@ -8,9 +8,6 @@ import java.util.List;
 
 public class ClienteDaoMySql implements ClienteDao
 {
-    /**
-     * Se asume que esta conectado con exito para correr el primer codigo.
-     */
     private Boolean conectado;
     public Boolean getConectado() {
         try (Connection con = DatabaseConnection.getConnection();)
@@ -56,7 +53,7 @@ public class ClienteDaoMySql implements ClienteDao
     @Override
     public Cliente buscarPorId(int id)
     {
-        final String sql = "SELECT id, rut, nombre, correo, ciudad FROM cliente WHERE id = ?";
+        final String sql = "SELECT id, rut, nombre, correo, direccion FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
@@ -90,7 +87,7 @@ public class ClienteDaoMySql implements ClienteDao
     @Override
     public void insertar(Cliente cliente)
     {
-        final String sql = "INSERT INTO cliente(rut, nombre, correo, ciudad) VALUES (?, ?, ?, ?)";
+        final String sql = "INSERT INTO cliente(rut, nombre, correo, direccion) VALUES (?, ?, ?, ?)";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
@@ -110,7 +107,7 @@ public class ClienteDaoMySql implements ClienteDao
     @Override
     public void actualizar(Cliente cliente)
     {
-        String sql = "UPDATE cliente SET nombre = ?, correo = ?, ciudad = ? WHERE id = ?";
+        String sql = "UPDATE cliente SET nombre = ?, correo = ?, direccion = ? WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
