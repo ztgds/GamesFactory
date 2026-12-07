@@ -17,7 +17,7 @@ public abstract class Producto implements PrecioCalculable {
     }
 
     /**
-     * Id del tipo de producto.
+     * Id del tipo de producto..
      */
     private Integer idTipo = null;
     public Integer getIdTipo() {
