@@ -1,5 +1,6 @@
 package cl.duoc.gamesfactoryfx.model.productos;
 
+import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 import cl.duoc.gamesfactoryfx.model.PrecioCalculable;
 
 import java.util.ArrayList;
@@ -8,19 +9,10 @@ import java.util.List;
 public abstract class Producto implements PrecioCalculable
 {
     /**
-     * Descuento calculable como porcentaje si el producto es usado.
-     */
-    private final Double descuentoUsado = 0.40;
-
-    /**
-     * Aumento calculable como porcentaje si el producto pertenece a una edicion especial
-     */
-    private final Double aumentoEdEspecial = 1.70;
-
-    /**
      * Identificador unico del producto
      */
     private final Integer id;
+
     public Integer getId() {
         return id;
     }
@@ -62,7 +54,7 @@ public abstract class Producto implements PrecioCalculable
             throw new IllegalArgumentException("El sku no puede estar vacio.");
         }
 
-        this.sku = getPrefix() + " " + sku;
+        this.sku = getPrefix() + "-" + sku;
     }
 
     /**
@@ -124,37 +116,50 @@ public abstract class Producto implements PrecioCalculable
         List.of("Disponible", "Agotado")
     );
 
-    public String estado;
-    public String getEstado() {
-        return estado;
+    private Integer stock;
+    public Integer getStock() {
+        return stock;
     }
-    public void setEstado(String estado) {
-        if (!ESTADOS_DISPONIBLES.contains(estado))
+    public void setStock(Integer stock) {
+        if (stock == null || stock < 0)
         {
-            throw new IllegalArgumentException("Estado '" + estado + "' invalido.\nSolo se admiten: " + ESTADOS_DISPONIBLES);
+            throw new IllegalArgumentException("El stock no puede ser nulo o negativo.");
         }
 
-        this.estado = estado;
+        this.stock = stock;
     }
 
-    public Producto(Integer id, String nombre, String sku, Integer precioBase, Boolean usado, Boolean edicionEspecial) {
-        this.id = id;
-        this.nombre = nombre;
-        this.sku = sku;
-        this.precioBase = precioBase;
-        this.usado = usado;
-        this.edicionEspecial = edicionEspecial;
+    public String estado;
+    public String getEstado() {
+        if (estado == null || estado.isBlank())
+        {
+            estado = (stock > 0 ? ESTADOS_DISPONIBLES.get(0) : ESTADOS_DISPONIBLES.get(1));
+        }
 
-        this.setEstado("Disponible");
+        return estado;
+    }
+
+    public Producto(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial) {
+        this.id = id;
+        this.setNombre(nombre);
+        this.setSku(sku);
+        this.setPrecioBase(precioBase);
+        this.setStock(stock);
+        this.setUsado(usado);
+        this.setEdicionEspecial(edicionEspecial);
     }
 
     @Override
     public Integer getPrecioFinal()
     {
-        Long precio = Math.round((precioBase * (edicionEspecial ? aumentoEdEspecial : 1.0)) * (usado ? descuentoUsado : 1.0));
+        Long precio = Math.round((precioBase
+            * (edicionEspecial ? ProductoConstants.AUMENTO_EDICION_ESPECIAL : 1.0))
+            * (usado ? ProductoConstants.DESCUENTO_USADO : 1.0)
+        );
         return precio.intValue();
     }
 
     public abstract String getPrefix();
+
     public abstract String getTipoString();
 }

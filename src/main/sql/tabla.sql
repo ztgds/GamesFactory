@@ -106,7 +106,7 @@ CREATE TABLE pedido
     id INT PRIMARY KEY AUTO_INCREMENT,
     cliente_id INT NOT NULL,
     fecha_pedido DATETIME DEFAULT CURRENT_TIMESTAMP,
-    estado VARCHAR(30) DEFAULT 'Pendiente', -- Ej: Pendiente, Pagado, Enviado, Cancelado
+    estado VARCHAR(30) DEFAULT 'Procesando',
     total INT NOT NULL DEFAULT 0,
 
     CONSTRAINT FK_PEDIDO_CLIENTE
@@ -115,7 +115,7 @@ CREATE TABLE pedido
             ON DELETE CASCADE,
 
     CONSTRAINT CHK_PEDIDO_ESTADO CHECK
-        (pedido IN ('Procesando', 'En espera', 'Confirmado', 'Listo para retiro', 'Cancelado'));
+        (pedido IN ('Procesando', 'Confirmado', 'Listo para retiro', 'Cancelado'))
 );
 
 -- Detalle Pedido
@@ -124,7 +124,7 @@ CREATE TABLE detalle_pedido
     id INT PRIMARY KEY AUTO_INCREMENT,
     pedido_id INT NOT NULL,
     producto_id INT NOT NULL,
-    cantidad INT NOT NULL DEFAULT 1,
+    stock INT NOT NULL DEFAULT 1,
     precio_unitario INT NOT NULL,
 
     CONSTRAINT FK_DETALLE_PEDIDO
@@ -135,7 +135,9 @@ CREATE TABLE detalle_pedido
     CONSTRAINT FK_DETALLE_PRODUCTO
         FOREIGN KEY (producto_id)
             REFERENCES producto(id)
-            ON DELETE RESTRICT
+            ON DELETE RESTRICT,
+
+    CONSTRAINT UQ_DETALLE_PRODUCTO UNIQUE (producto_id)
 );
 
 -- ===========

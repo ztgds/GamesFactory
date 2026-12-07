@@ -39,7 +39,7 @@ public class Plataforma
     {
         for (Plataforma plataforma : plataformas)
         {
-            if (plataforma.getId() == id)
+            if (plataforma.getId().equals(id))
             {
                 return plataforma;
             }
@@ -52,7 +52,7 @@ public class Plataforma
     {
         for (Plataforma plataforma : plataformas)
         {
-            if (plataforma.getNombre() == nombre)
+            if (plataforma.getNombre().equals(nombre))
             {
                 return plataforma;
             }

@@ -1,9 +1,9 @@
 package cl.duoc.gamesfactoryfx.model.productos;
 
+import cl.duoc.gamesfactoryfx.common.ProductoConstants;
+
 public class Accesorio extends Producto
 {
-    public final Integer ID_TIPO = 3;
-
     public Plataforma plataforma;
     public Plataforma getPlataforma() {
         return plataforma;
@@ -12,11 +12,10 @@ public class Accesorio extends Producto
         this.plataforma = plataforma;
     }
 
-
-    public Accesorio(Integer id, String nombre, String sku, Integer precioBase, Boolean usado, Boolean edicionEspecial, Plataforma plataforma)
+    public Accesorio(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial, Plataforma plataforma)
     {
-        super(id, nombre, sku, precioBase, usado, edicionEspecial);
-        this.setIdTipo(ID_TIPO);
+        super(id, nombre, sku, precioBase, stock, usado, edicionEspecial);
+        this.setIdTipo(ProductoConstants.ID_TIPO_ACCESORIO);
         this.setPlataforma(plataforma);
     }
 
