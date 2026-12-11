@@ -4,6 +4,7 @@ import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
 import java.util.List;
 
+// Interfaz con metodos
 public interface ClienteDao {
     List<Cliente> listarTodos();
     void insertar(Cliente cliente);

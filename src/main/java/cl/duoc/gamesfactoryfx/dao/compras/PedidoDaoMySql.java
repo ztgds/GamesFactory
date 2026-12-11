@@ -12,8 +12,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class PedidoDaoMySql implements PedidoDao {
     private Boolean conectado;
+    // Revisa si la base de datos responde
     public Boolean getConectado() {
         try (Connection con = DatabaseConnection.getConnection();) {
             return true;
@@ -23,6 +25,7 @@ public class PedidoDaoMySql implements PedidoDao {
 
         return false;
     }
+
 
     @Override
     public List<Pedido> listarTodos() {
@@ -51,6 +54,7 @@ public class PedidoDaoMySql implements PedidoDao {
         return null;
     }
 
+    // Buscar un pedido por su id
     @Override
     public Pedido buscarPorId(int id) {
         final String SQL = "SELECT id, cliente_id, fecha_pedido, estado, total FROM cliente WHERE id = ?";
@@ -76,6 +80,7 @@ public class PedidoDaoMySql implements PedidoDao {
         return null;
     }
 
+    // Meter un pedido nuevo
     @Override
     public void insertar(Pedido pedido) {
         final String SQL = "INSERT INTO pedido(cliente_id, fecha_pedido, estado, total) VALUES (?, ?, ?, ?)";
@@ -90,6 +95,7 @@ public class PedidoDaoMySql implements PedidoDao {
         }
     }
 
+    // Cambiar los datos de un pedido que ya existe
     @Override
     public void actualizar(Pedido pedido) {
         String sql = "UPDATE cliente SET, cliente_id = ?, fecha_pedido = ?, estado = ?, total = ? WHERE id = ?";
@@ -104,6 +110,8 @@ public class PedidoDaoMySql implements PedidoDao {
             e.printStackTrace();
         }
     }
+
+    // Borrar un pedido por su id
     @Override
     public void eliminar(int id) {
         String sql = "DELETE FROM pedido WHERE id = ?";

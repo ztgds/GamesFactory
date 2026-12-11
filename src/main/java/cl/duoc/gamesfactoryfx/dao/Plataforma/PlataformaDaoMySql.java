@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class PlataformaDaoMySql implements PlataformaDao {
     private Boolean conectado;
     public Boolean getConectado() {
@@ -23,6 +24,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
         List<Plataforma> plataformas = new ArrayList<>();
         final String SQL = "SELECT id, nombre FROM plataforma";
 
+        // Fila por fila, armar cada plataforma
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL);
              ResultSet rs = ps.executeQuery()) {
@@ -42,6 +44,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
         return null;
     }
 
+    // Busca una plataforma por su id
     @Override
     public Plataforma buscarPorId(int id) {
         final String SQL = "SELECT id, nombre FROM plataforma WHERE id = ?";
@@ -68,13 +71,14 @@ public class PlataformaDaoMySql implements PlataformaDao {
         return null;
     }
 
+
     @Override
     public void insertar(Plataforma plataforma) {
         final String SQL = "INSERT INTO plataforma(nombre) VALUES (?)";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL)) {
-            // ID se inserta automaticamente via AUTO_INCREMENT
+            // El id se arma solo (auto-incremento), solo se guarda el nombre
             ps.setString(1, plataforma.getNombre());
             ps.executeUpdate();
         }
@@ -83,6 +87,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
         }
     }
 
+    // Cambiar el nombre de una plataforma que ya existe
     @Override
     public void actualizar(Plataforma plataforma) {
         String sql = "UPDATE plataforma SET nombre = ? WHERE id = ?";
@@ -97,6 +102,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
         }
     }
 
+    // Borrar una plataforma por su id
     @Override
     public void eliminar(int id) {
         String sql = "DELETE FROM plataforma WHERE id = ?";

@@ -1,5 +1,6 @@
 package cl.duoc.gamesfactoryfx.model.clientes;
 
+// Un cliente: los datos compra en la tienda
 public class Cliente {
     /**
      * Identificador unico y primario del cliente.
@@ -9,6 +10,7 @@ public class Cliente {
         return id;
     }
 
+    // El id nunca puede estar vacio
     public void setId(Integer id) {
         if (id == null) {
             throw new IllegalArgumentException("El ID no puede estar vacio");
@@ -26,6 +28,7 @@ public class Cliente {
         return rut;
     }
 
+    // Revisa que el RUT no sea nulo o que este vacio
     public void setRut(String rut) {
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El rut no puede estar vacio");
@@ -33,6 +36,7 @@ public class Cliente {
 
         String error = "";
 
+        // Revisa que el rut tenga su guion
         if (!rut.contains("-")) {
             error += "El rut debe tener su numero verificador";
         }
@@ -48,6 +52,7 @@ public class Cliente {
         this.rut = rut;
     }
 
+    // Sacar solo el digito verificador (lo que va despues del guion)
     public String getDvRut() {
 
         Integer pos = getRut().indexOf("-");
@@ -60,6 +65,7 @@ public class Cliente {
         return dv;
     }
 
+    // Sacar solo la parte numerica (lo que va antes del guion)
     public Integer getNumRut() {
 
         Integer pos = getRut().indexOf("-");
@@ -80,6 +86,7 @@ public class Cliente {
         return nombre;
     }
 
+    // Revisa que el nombre no este vacio y que no se pase de 100 letras
     public void setNombre(String nombre) {
 
         if (nombre == null || nombre.isBlank() || nombre.length() > 100) {
@@ -97,6 +104,7 @@ public class Cliente {
         return correo;
     }
 
+    // Revisa que el correo tenga @ y punto
     public void setCorreo(String correo) {
 
         if (correo == null || correo.isBlank() || correo.length() > 120) {
@@ -118,6 +126,7 @@ public class Cliente {
         return direccion;
     }
 
+    // Revisa que la direccion no este vacia y que no se pase de 80 letras
     public void setDireccion(String direccion) {
 
         if (direccion == null || direccion.isBlank() || direccion.length() > 80) {
@@ -127,6 +136,7 @@ public class Cliente {
         this.direccion = direccion;
     }
 
+    // Constructor
     public Cliente(Integer id, String rut, String nombre, String correo, String direccion) {
         this.setId(id);
         this.setRut(rut);

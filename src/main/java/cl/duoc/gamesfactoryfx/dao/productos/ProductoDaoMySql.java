@@ -12,10 +12,13 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class ProductoDaoMySql implements ProductoDao {
+
     private static final int TIPO_CONSOLA = 1;
     private static final int TIPO_JUEGO = 2;
     private static final int TIPO_ACCESORIO = 3;
+
 
     private static final String SQL_SELECT_BASE = """
             SELECT p.id, p.id_tipo, p.nombre, p.sku, p.precio_base,
@@ -29,6 +32,7 @@ public class ProductoDaoMySql implements ProductoDao {
             """;
 
     private Boolean conectado;
+    // Ver si la base de datos responde
     public Boolean getConectado() {
         try (Connection con = DatabaseConnection.getConnection();) {
             return true;
@@ -39,6 +43,7 @@ public class ProductoDaoMySql implements ProductoDao {
         return false;
     }
 
+    // Traer la lista completa de productos
     @Override
     public List<Producto> listarTodos() {
         List<Producto> productos = new ArrayList<>();
@@ -61,6 +66,7 @@ public class ProductoDaoMySql implements ProductoDao {
         return null;
     }
 
+    // Buscar un producto por su id
     @Override
     public Producto buscarPorId(int id) {
         final String SQL = "SELECT id, id_tipo, nombre, sku, stock, estado, usado, edicion_especial FROM producto FROM cliente WHERE id = ?";
@@ -84,6 +90,7 @@ public class ProductoDaoMySql implements ProductoDao {
         return null;
     }
 
+    // Meter un producto nuevo a la base de datos
     @Override
     public void insertar(Producto producto) {
         final String SQL = "INSERT INTO producto(nombre) VALUES (?)";
@@ -98,6 +105,7 @@ public class ProductoDaoMySql implements ProductoDao {
         }
     }
 
+    // Cambiar los datos de un producto que ya existe
     @Override
     public void actualizar(Producto producto) {
         String sql = "UPDATE cliente SET id_tipo = ?, nombre  = ?, sku  = ?, stock  = ?, estado  = ?, usado  = ?, edicion_especial  = ? FROM producto WHERE id = ?";
@@ -124,6 +132,7 @@ public class ProductoDaoMySql implements ProductoDao {
             e.printStackTrace();
         }
     }
+    // Borrar un producto
     @Override
     public void eliminar(int id) {
         String sql = "DELETE FROM producto WHERE id = ?";
@@ -139,8 +148,11 @@ public class ProductoDaoMySql implements ProductoDao {
 
     /**
      * Crea y retorna un producto en base al resultado de los datos dentro de la base de datos.
+     * Mira el id_tipo y devuelve el objeto concreto correcto (Consola, Juego o Accesorio),
+     * agregando la plataforma cuando hace falta.
      */
     private Producto mapProducto(ResultSet rs) throws SQLException {
+        // Los datos comunes que toda clase de producto trae
         Integer id = rs.getInt("id");
         Integer idTipo = rs.getInt("id_tipo");
         String nombre = rs.getString("nombre");
@@ -153,11 +165,13 @@ public class ProductoDaoMySql implements ProductoDao {
         Producto producto;
         Plataforma plataforma;
 
+        // Mira el tipo que guardo la base y arma el objeto que corresponda
         producto = switch (idTipo) {
             case ProductoConstants.ID_TIPO_CONSOLA -> new Consola(
                     id, nombre, sku, precioBase, stock, usado, edicionEspecial
             );
             case ProductoConstants.ID_TIPO_JUEGO -> {
+                // Un juego siempre trae su plataforma de la query
                 plataforma = new Plataforma(rs.getInt("plataforma_id"), rs.getString("plataforma_nombre"));
 
                 yield new Juego(
@@ -165,12 +179,14 @@ public class ProductoDaoMySql implements ProductoDao {
                 );
             }
             case ProductoConstants.ID_TIPO_ACCESORIO -> {
+                // Igual que el juego, los accesorios van atados a una plataforma
                 plataforma = new Plataforma(rs.getInt("plataforma_id"), rs.getString("plataforma_nombre"));
 
                 yield new Accesorio(
                         id, nombre, sku, precioBase, stock, usado, edicionEspecial, plataforma
                 );
             }
+            // Tipo que no se reconoce: algo esta roto en la base
             default -> throw new SQLException("Tipo de producto desconocido: " + idTipo);
         };
 

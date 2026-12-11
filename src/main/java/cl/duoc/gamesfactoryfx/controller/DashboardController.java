@@ -12,7 +12,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.List;
 
+// El controller de la pantalla principal
+// (botones, tabla de clientes)
 public class DashboardController {
+    // Los @FXML son los campos que JavaFX "llena" al cargar el archivo FXML,
+    // los conecta por nombre. No se inicializan aqui, JavaFX lo hace solo.
     @FXML
     private TextField direccionField;
 
@@ -49,39 +53,44 @@ public class DashboardController {
     @FXML
     private TableView<Cliente> tablaClientes;
 
+    // El DAO que va a la base a buscar/guardar clientes, y la lista que alimenta la tabla
     private final ClienteDao CLIENTE_DAO = new ClienteDaoMySql();
     private final ObservableList<Cliente> DATOS = FXCollections.observableArrayList();
 
+    // JavaFX llama a esto solo una vez, justo despues de cargar el FXML
     @FXML
     public void initialize() {
+
+        // Le dice a cada columna de la tabla donde sacar su valor
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
         tablaClientes.setItems(DATOS);
 
+        // Que el ID solo deje escribir numeros
         restringirFieldIntegerPos(idField);
 
-        // Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio.
+        // Si escribes un ID, te selecciona ese cliente, si lo limpias, limpia el formulario
         idField.textProperty().addListener((obs, oldv, newv) -> {
             if (newv != null && !newv.isEmpty()) {
                 // Selecciona un Cliente en base al ID ingresado
                 seleccionarCliente(Integer.parseInt(newv));
-            } 
+            }
             else {
                 // Limpia el formulario cuando el usuario limpia el campo de ID
                 limpiarFormulario();
             }
         });
 
-        // Actualiza la seleccion en base a el elemento seleccionado por el usuario.
+        // Si se selecciona un cliente en la tabla, lo carga en el formulario
         tablaClientes.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
             if (news != null) {
                 seleccionarCliente(null);
             }
         });
 
-        // Quita la seleccion al item actual al hacer click fuera de este en la tabla.
+        // Si se selecciona una fila vacia (fuera de cualquier cliente), borra la seleccion
         tablaClientes.setRowFactory(tv -> {
             TableRow<Cliente> fila = new TableRow<>();
             fila.setOnMouseClicked(event -> {
@@ -92,10 +101,12 @@ public class DashboardController {
             return fila;
         });
 
+        // Arranca cargando los clientes que hay y deja el formulario limpio
         cargarClientes();
         limpiarFormulario();
     }
 
+    // Carga los clientes desde la base de datos y los deja listos para la tabla
     private void cargarClientes() {
         try {
             List<Cliente> clientes = CLIENTE_DAO.listarTodos();
@@ -104,19 +115,19 @@ public class DashboardController {
             }
         }
         catch (Exception e) {
-            // Si un valor en la base de DATOS es incorrecto
+            // Si la base de datos devuelve algo raro o no se pudo conectar
             mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de DATOS: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
         }
 
     }
 
+    // Agrega un cliente nuevo
     @FXML
     private void guardarCliente() {
         Cliente cliente = null;
 
         try {
             cliente = new Cliente (
-                    // El ID es asignado AUTOMATICAMENTE por la base de DATOS
                     null,
                     "00000000-0",
                     nombreField.getText().trim(),
@@ -125,6 +136,7 @@ public class DashboardController {
             );
 
             CLIENTE_DAO.insertar(cliente);
+            // Si no se pudo conectar, avisa y se queda ahi
             if (!CLIENTE_DAO.getConectado()) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
@@ -134,13 +146,15 @@ public class DashboardController {
             limpiarFormulario();
         }
         catch (IllegalArgumentException e) {
+            // nombre vacio, correo mal, etc
             mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar Cliente", e.getMessage());
         }
     }
 
+    // Actualiza el cliente con cualquier dato modificado
     @FXML
     private void actualizarCliente() {
-        // Obtener cliente por la seleccion
+        // Revisa si hay un cliente seleccionado en la tabla
         Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
 
         // Si no hay nada seleccionado, intenta obtenerlo por el campo de ID
@@ -148,7 +162,7 @@ public class DashboardController {
             seleccionado = DATOS.get(Integer.parseInt(idField.getText()));
         }
 
-        // Check final, si no existe en ambos no se procede.
+        // Si no hay ningun cliente no actualiza
         if (seleccionado == null) {
             return;
         }
@@ -216,7 +230,6 @@ public class DashboardController {
 
         tablaClientes.getSelectionModel().clearSelection();
 
-        // Solo permite agregar a menos que se seleccione un cliente.
         agregarClienteButton.setDisable(false);
         modificarClienteButton.setDisable(true);
         eliminarClienteButton.setDisable(true);
@@ -237,12 +250,12 @@ public class DashboardController {
             seleccionado = CLIENTE_DAO.buscarPorId(id);
         }
 
-        // Si no se encontro a un cliente con ambos metodos, el cliente no existe.
         if (seleccionado == null) {
             mostrarAlerta(Alert.AlertType.WARNING, "Cliente no encontrado", "El Cliente ingresado no existe en la base de DATOS.");
             return;
         }
 
+        // Lo carga en la tabla y en los campos del formulario
         tablaClientes.getSelectionModel().select(seleccionado);
 
         idField.setText(String.valueOf(seleccionado.getId()));
@@ -250,6 +263,7 @@ public class DashboardController {
         correoField.setText(seleccionado.getCorreo());
         direccionField.setText(seleccionado.getDireccion());
 
+        // Ya hay un cliente elegido, ahora se puede modificar y borrar
         agregarClienteButton.setDisable(true);
         modificarClienteButton.setDisable(false);
         eliminarClienteButton.setDisable(false);
@@ -263,6 +277,7 @@ public class DashboardController {
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
+        // Espera a que el usuario la cierre antes de seguir
         alerta.showAndWait();
     }
 
@@ -275,6 +290,7 @@ public class DashboardController {
         ));
     }
 
+    // metodos de los botones del dashView;
     @FXML
     void onAgregarCliente(ActionEvent event) {
         guardarCliente();

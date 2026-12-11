@@ -6,8 +6,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class ClienteDaoMySql implements ClienteDao {
     private Boolean conectado;
+    // Prueba si la base esta respondiendo
     public Boolean getConectado() {
         try (Connection con = DatabaseConnection.getConnection();) {
             return true;
@@ -18,6 +20,7 @@ public class ClienteDaoMySql implements ClienteDao {
         return false;
     }
 
+    // Saca la lista completa de clientes
     @Override
     public List<Cliente> listarTodos() {
         List<Cliente> clientes = new ArrayList<>();
@@ -27,6 +30,7 @@ public class ClienteDaoMySql implements ClienteDao {
              PreparedStatement ps = con.prepareStatement(SQL);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
+                // Arma el cliente
                 clientes.add(new Cliente(
                     rs.getInt("id"),
                     "0000000-0",
@@ -45,6 +49,7 @@ public class ClienteDaoMySql implements ClienteDao {
         return null;
     }
 
+    // Busca un cliente por su id
     @Override
     public Cliente buscarPorId(int id) {
         final String SQL = "SELECT id, rut, nombre, correo, direccion FROM cliente WHERE id = ?";
@@ -56,6 +61,7 @@ public class ClienteDaoMySql implements ClienteDao {
             try (ResultSet rs = ps.executeQuery()) {
                 conectado = true;
 
+                // Si hay fila, la devuelve, si no, no existe
                 if (rs.next()) {
                     return new Cliente(
                             rs.getInt("id"),
@@ -74,10 +80,12 @@ public class ClienteDaoMySql implements ClienteDao {
         return null;
     }
 
+    // Agregar cliente nuevo
     @Override
     public void insertar(Cliente cliente) {
         final String SQL = "INSERT INTO cliente(rut, nombre, correo, direccion) VALUES (?, ?, ?, ?)";
 
+        // El id lo inventa la base sola, no se le pasa
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, "0000000-0");
@@ -91,6 +99,7 @@ public class ClienteDaoMySql implements ClienteDao {
         }
     }
 
+    // Cambiar los datos de un cliente que ya existe
     @Override
     public void actualizar(Cliente cliente) {
         String sql = "UPDATE cliente SET nombre = ?, correo = ?, direccion = ? WHERE id = ?";
@@ -107,6 +116,7 @@ public class ClienteDaoMySql implements ClienteDao {
             e.printStackTrace();
         }
     }
+    // Borrar un cliente
     @Override
     public void eliminar(int id) {
         String sql = "DELETE FROM cliente WHERE id = ?";

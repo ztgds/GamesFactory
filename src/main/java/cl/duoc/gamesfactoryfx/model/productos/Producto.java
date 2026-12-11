@@ -6,12 +6,13 @@ import cl.duoc.gamesfactoryfx.model.PrecioCalculable;
 import java.util.ArrayList;
 import java.util.List;
 
+// Producto clase padre abstracta (plantilla que no se puede instanciar directamente) que implementa PrecioCalculable
 public abstract class Producto implements PrecioCalculable {
     /**
      * Identificador unico del producto
      */
     private final Integer ID;
-
+    // final (que no cambia)
     public Integer getId() {
         return ID;
     }
@@ -23,6 +24,7 @@ public abstract class Producto implements PrecioCalculable {
     public Integer getIdTipo() {
         return idTipo;
     }
+
     public void setIdTipo(Integer idTipo) {
         if (idTipo == null) {
             throw new IllegalArgumentException("El id del tipo no puede ser nulo");
@@ -44,6 +46,8 @@ public abstract class Producto implements PrecioCalculable {
     public String getSku() {
         return sku;
     }
+
+    // Al guardar el SKU lo guarda con el prefijo del tipo (CON-, JGO-, etc)
     public void setSku(String sku) {
         if (sku == null || sku.isEmpty() || sku.isBlank()) {
             throw new IllegalArgumentException("El sku no puede estar vacio.");
@@ -59,6 +63,7 @@ public abstract class Producto implements PrecioCalculable {
     public Integer getPrecioBase() {
         return precioBase;
     }
+    // El precio base no puede ser cero o negativo
     public void setPrecioBase(Integer precioBase) {
         if (precioBase == null || precioBase <= 0) {
             throw new IllegalArgumentException("El precio base no puede estar nulo y debe ser positivo");
@@ -74,6 +79,7 @@ public abstract class Producto implements PrecioCalculable {
     public Boolean getUsado() {
         return usado;
     }
+
     public void setUsado(Boolean usado) {
         this.usado = (usado == null ? false : usado);
     }
@@ -85,6 +91,7 @@ public abstract class Producto implements PrecioCalculable {
     public Boolean getEdicionEspecial() {
         return edicionEspecial;
     }
+
     public void setEdicionEspecial(Boolean edicionEspecial) {
         this.edicionEspecial = (edicionEspecial == null ? false : edicionEspecial);
     }
@@ -104,6 +111,7 @@ public abstract class Producto implements PrecioCalculable {
         this.nombre = nombre;
     }
 
+    // Los estados que puede tener
     public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(
         List.of("Disponible", "Agotado")
     );
@@ -112,6 +120,7 @@ public abstract class Producto implements PrecioCalculable {
     public Integer getStock() {
         return stock;
     }
+    // No puede haber stock negativo
     public void setStock(Integer stock) {
         if (stock == null || stock < 0) {
             throw new IllegalArgumentException("El stock no puede ser nulo o negativo.");
@@ -120,6 +129,7 @@ public abstract class Producto implements PrecioCalculable {
         this.stock = stock;
     }
 
+    // Estado actual
     public String estado;
     public String getEstado() {
         if (estado == null || estado.isBlank()) {
@@ -129,6 +139,7 @@ public abstract class Producto implements PrecioCalculable {
         return estado;
     }
 
+    // Constructor
     public Producto(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial) {
         this.ID = id;
         this.setNombre(nombre);
@@ -139,6 +150,7 @@ public abstract class Producto implements PrecioCalculable {
         this.setEdicionEspecial(edicionEspecial);
     }
 
+    // Cuanto vale al final, precio base, sube si es edicion especial, baja si esta usado
     @Override
     public Integer getPrecioFinal() {
         Long precio = Math.round((precioBase
@@ -148,7 +160,9 @@ public abstract class Producto implements PrecioCalculable {
         return precio.intValue();
     }
 
+    // Cada tipo de producto tiene su propio prefijo de SKU
     public abstract String getPrefix();
 
+    // nombre legible ("Consola", "Juego"...)
     public abstract String getTipoString();
 }

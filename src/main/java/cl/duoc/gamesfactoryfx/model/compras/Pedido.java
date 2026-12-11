@@ -13,7 +13,10 @@ import java.util.List;
 import cl.duoc.gamesfactoryfx.model.productos.Producto;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
+// Un pedido, lo que compro un cliente, cuando lo compro y en que estado esta
+// Implementa PrecioCalculable para poder saber cuanto va a costar al final
 public class Pedido implements PrecioCalculable {
+    // Los estados que puede tener un pedido en un ArrayList
     public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(List.of(
             "Procesando", "En espera", "Confirmado", "Listo para retiro", "Cancelado")
     );
@@ -22,6 +25,7 @@ public class Pedido implements PrecioCalculable {
     public Integer getId() {
         return ID;
     }
+
 
     private Integer idCliente;
     public Integer getIdCliente() {
@@ -35,6 +39,7 @@ public class Pedido implements PrecioCalculable {
         this.idCliente = idCliente;
     }
 
+    // Fecha del pedido
     private LocalDate fecha;
     public LocalDate getFecha() {
         return fecha;
@@ -46,11 +51,14 @@ public class Pedido implements PrecioCalculable {
         this.fecha = LocalDate.of(yyyy, mm, dd);
     }*/
 
+    // La lista de productos que lleva el pedido
     private ArrayList<Producto> productos = new ArrayList<>();
 
     public ArrayList<Producto> getProductos() {
         return productos;
     }
+
+
     public void setProductos(ArrayList<Producto> productos) {
         if (productos == null || productos.isEmpty()) {
             System.out.println("INFO: LISTA VACIA");
@@ -60,6 +68,7 @@ public class Pedido implements PrecioCalculable {
         this.productos = productos;
     }
 
+
     private Integer cantidad;
     public Integer getCantidad() {
         Integer len = productos != null ? productos.size() : 0;
@@ -67,10 +76,13 @@ public class Pedido implements PrecioCalculable {
     }
 
 
+    // Estado actual del pedido
     public String estado;
     public String getEstado() {
         return estado;
     }
+
+
     public void setEstado(String estado) {
         if (!ESTADOS_DISPONIBLES.contains(estado)) {
             throw new IllegalArgumentException("Estado '" + estado + "' invalido.\nSolo se admiten: " + ESTADOS_DISPONIBLES);
@@ -79,6 +91,7 @@ public class Pedido implements PrecioCalculable {
         this.estado = estado;
     }
 
+    // Constructor
     public Pedido(Integer id, Integer idCliente, ArrayList<Producto> productos, LocalDate fecha, String estado) {
         this.ID = id;
         this.setIdCliente(idCliente);
@@ -88,7 +101,8 @@ public class Pedido implements PrecioCalculable {
     }
 
     /**
-     * Obteniene los precios en un ciclo con los precios finales de todos los productos en la lista
+     * Obtiene la suma de los precios finales de todos los productos del pedido
+     * (ciclo simple por la lista, usando el getPrecioFinal de cada uno)
      */
     @Override
     public Integer getPrecioFinal() {
@@ -105,6 +119,7 @@ public class Pedido implements PrecioCalculable {
         return precio;
     }
 
+    // Le mete un producto al pedido
     public void addProducto(Producto producto) throws Exception {
         if (producto == null) {
             throw new Exception("El producto a agregar es nulo");
@@ -112,6 +127,8 @@ public class Pedido implements PrecioCalculable {
 
         productos.add(producto);
     }
+
+    // Le saca un producto al pedido
     public void removeProducto(Producto producto) throws Exception {
         if (producto == null || !productos.contains(producto)) {
             throw new Exception("El producto a remover es nulo o no esta en la lista.");
@@ -120,6 +137,7 @@ public class Pedido implements PrecioCalculable {
         productos.remove(producto);
     }
 
+    // Le saca un producto sabiendo solo su id
     public void removeProductoId(Integer idProducto) {
         for (Producto p : productos) {
             if (p == null) {

@@ -4,6 +4,7 @@ import cl.duoc.gamesfactoryfx.model.compras.Pedido;
 
 import java.util.List;
 
+// Lo que se puede hacer con los pedidos en la base de datos
 public interface PedidoDao {
     List<Pedido> listarTodos();
     void insertar(Pedido pedido);
