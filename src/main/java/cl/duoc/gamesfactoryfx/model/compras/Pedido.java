@@ -1,21 +1,13 @@
 package cl.duoc.gamesfactoryfx.model.compras;
 
-import cl.duoc.gamesfactoryfx.model.PrecioCalculable;
-import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.Producto;
-
-import java.io.IOException;
-import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import cl.duoc.gamesfactoryfx.model.productos.Producto;
-import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
-
 // Un pedido, lo que compro un cliente, cuando lo compro y en que estado esta
 // Implementa PrecioCalculable para poder saber cuanto va a costar al final
-public class Pedido implements PrecioCalculable {
+public class Pedido implements IPrecioCalculable {
     // Los estados que puede tener un pedido en un ArrayList
     public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(List.of(
             "Procesando", "En espera", "Confirmado", "Listo para retiro", "Cancelado")
@@ -105,15 +97,21 @@ public class Pedido implements PrecioCalculable {
      * (ciclo simple por la lista, usando el getPrecioFinal de cada uno)
      */
     @Override
-    public Integer getPrecioFinal() {
+    public Integer getPrecioFinal()
+    {
         Integer precio = 0;
 
-        for (Producto p : productos) {
-            if (p == null) {
-                continue;
-            }
+        if (productos != null && !productos.isEmpty())
+        {
+            for (Producto p : productos)
+            {
+                if (p == null)
+                {
+                    continue;
+                }
 
-            precio += p.getPrecioFinal();
+                precio += p.getPrecioFinal();
+            }
         }
 
         return precio;

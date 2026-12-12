@@ -108,6 +108,7 @@ CREATE TABLE pedido
     fecha_pedido DATETIME DEFAULT CURRENT_TIMESTAMP,
     estado VARCHAR(30) DEFAULT 'Procesando',
     total INT NOT NULL DEFAULT 0,
+    valor INT NOT NULL,
 
     CONSTRAINT FK_PEDIDO_CLIENTE
         FOREIGN KEY (cliente_id)
@@ -115,7 +116,7 @@ CREATE TABLE pedido
             ON DELETE CASCADE,
 
     CONSTRAINT CHK_PEDIDO_ESTADO CHECK
-        (pedido IN ('Procesando', 'Confirmado', 'Listo para retiro', 'Cancelado'))
+        (estado IN ('Procesando', 'Confirmado', 'Listo para retiro', 'Cancelado'))
 );
 
 -- Detalle Pedido
@@ -165,31 +166,11 @@ VALUES
 
 -- NINTENDO NOS DEMANDO
 
-
--- VALORES DE PRUEBA
-INSERT INTO producto (id, id_tipo, sku, nombre, precio_base)
-VALUES
-    -- PLAYSTATION
-    (1, 1, 'CON-000', 'PlayStation 1', 40000),
-    (2, 1, 'CON-001', 'PlayStation 2', 60000),
-    (3, 1, 'CON-002', 'PlayStation 3', 120000),
-    (4, 1, 'CON-003', 'PlayStation 4', 200000),
-    (5, 1, 'CON-004', 'PlayStation 5', 900000),
-
-    -- XBOX
-    (6, 1, 'CON-005', 'Xbox 360', 60000),
-    (7, 1, 'CON-006', 'Xbox One', 100000),
-    (8, 1,'CON-007', 'Xbox Series S', 350000),
-    (9, 1,'CON-008', 'Xbox Series X', 800000);
-
 -- Inserta los valores de prueba en consola
-INSERT INTO consola (id)
-SELECT id
-FROM producto
-WHERE id_tipo = 1;
-
--- INSERT INTO consola
--- NINTENDO NOS DEMANDO X2
+--INSERT INTO consola (id)
+--SELECT id
+--FROM producto
+--WHERE id_tipo = 1;
 
 
 

@@ -36,6 +36,7 @@ public class ClienteDaoMySql implements ClienteDao {
                     "0000000-0",
                     rs.getString("nombre"),
                     rs.getString("correo"),
+                    0,
                     rs.getString("direccion")
                 ));
             }
@@ -68,6 +69,7 @@ public class ClienteDaoMySql implements ClienteDao {
                             "0000000-0",
                             rs.getString("nombre"),
                             rs.getString("correo"),
+                            0,
                             rs.getString("direccion")
                     );
                 }

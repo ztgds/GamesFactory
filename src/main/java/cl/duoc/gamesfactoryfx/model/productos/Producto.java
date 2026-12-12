@@ -12,7 +12,6 @@ public abstract class Producto implements PrecioCalculable {
      * Identificador unico del producto
      */
     private final Integer ID;
-    // final (que no cambia)
     public Integer getId() {
         return ID;
     }

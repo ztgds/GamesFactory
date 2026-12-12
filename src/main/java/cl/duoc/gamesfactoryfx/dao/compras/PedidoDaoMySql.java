@@ -1,127 +1,250 @@
 package cl.duoc.gamesfactoryfx.dao.compras;
 
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
+import cl.duoc.gamesfactoryfx.dao.productos.ProductoDao;
+import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.compras.Pedido;
+import cl.duoc.gamesfactoryfx.model.productos.Producto;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+public class PedidoDaoMySql implements PedidoDao
+{
+    private final ProductoDao productoDao = new ProductoDaoMySql();
 
-public class PedidoDaoMySql implements PedidoDao {
     private Boolean conectado;
-    // Revisa si la base de datos responde
-    public Boolean getConectado() {
-        try (Connection con = DatabaseConnection.getConnection();) {
-            return true;
-        }
-
-        catch (SQLException e) { }
-
-        return false;
-    }
-
 
     @Override
-    public List<Pedido> listarTodos() {
+    public Boolean getConectado()
+    {
+        try (Connection con = DatabaseConnection.getConnection())
+        {
+            conectado = true;
+            return true;
+        }
+        catch (SQLException e)
+        {
+            conectado = false;
+            return false;
+        }
+    }
+
+    @Override
+    public List<Pedido> listarTodos()
+    {
+        final String sql = """
+            SELECT p.id, p.cliente_id, p.fecha_pedido, p.estado, p.total,
+                   c.rut, c.dv_rut, c.nombre AS cliente_nombre, c.correo, c.telefono, c.direccion
+            FROM pedido p
+            INNER JOIN cliente c ON p.cliente_id = c.id
+            """;
+
         List<Pedido> pedidos = new ArrayList<>();
-        final String SQL = "SELECT id, cliente_id, fecha_pedido, estado, total FROM pedido";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(SQL);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                pedidos.add(new Pedido(
-                        rs.getInt("id"),
-                        rs.getInt("cliente_id"),
-                        rs.getObject("fecha_pedido", LocalDate.class),
-                        rs.getString("estado")
-                        //rs.getString("total")
-                ));
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery())
+        {
+            conectado = true;
+            while (rs.next())
+            {
+                pedidos.add(mapPedido(con, rs));
             }
-
-            return pedidos;
         }
-        catch (SQLException e) {
+        catch (SQLException e)
+        {
             e.printStackTrace();
         }
 
-        return null;
+        return pedidos;
     }
 
-    // Buscar un pedido por su id
     @Override
-    public Pedido buscarPorId(int id) {
-        final String SQL = "SELECT id, cliente_id, fecha_pedido, estado, total FROM cliente WHERE id = ?";
+    public Pedido buscarPorId(int id)
+    {
+        final String s = """
+            SELECT p.id, p.cliente_id, p.fecha_pedido, p.estado, p.total,
+                   c.rut, c.dv_rut, c.nombre AS cliente_nombre, c.correo, c.telefono, c.direccion
+            FROM pedido p
+            INNER JOIN cliente c ON p.cliente_id = c.id
+            """;
+
+        final String sql = s + " WHERE p.id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(SQL)) {
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
             ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery())
+            {
                 conectado = true;
-
-                if (rs.next()) {
-                    return new Pedido(
-
-                    );
+                if (rs.next())
+                {
+                    return mapPedido(con, rs);
                 }
             }
         }
-        catch (SQLException e) {
+        catch (SQLException e)
+        {
             e.printStackTrace();
         }
 
         return null;
     }
 
-    // Meter un pedido nuevo
     @Override
-    public void insertar(Pedido pedido) {
-        final String SQL = "INSERT INTO pedido(cliente_id, fecha_pedido, estado, total) VALUES (?, ?, ?, ?)";
+    public void insertar(Pedido pedido)
+    {
+        final String sqlPedido = """
+                INSERT INTO pedido (cliente_id, fecha_pedido, estado, total)
+                VALUES (?, ?, ?, ?)
+                """;
 
-        try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(SQL)) {
-            ps.setString(1, 1);
-            ps.executeUpdate();
+        final String sqlDetalle = """
+                INSERT INTO detalle_pedido (pedido_id, producto_id, stock, precio_unitario)
+                VALUES (?, ?, ?, ?)
+                """;
+
+        try (Connection con = DatabaseConnection.getConnection())
+        {
+            final Integer idPedidoGenerado;
+
+            try (PreparedStatement ps = con.prepareStatement(sqlPedido, Statement.RETURN_GENERATED_KEYS))
+            {
+                ps.setInt(1, pedido.getIdCliente());
+                ps.setObject(2, pedido.getFecha());
+                ps.setString(3, pedido.getEstado());
+                ps.setInt(4, pedido.getCantidad());
+                ps.executeUpdate();
+
+                try (ResultSet rsKeys = ps.getGeneratedKeys())
+                {
+                    idPedidoGenerado = rsKeys.getInt(1);
+                }
+            }
+
+            if (idPedidoGenerado == null || pedido.getProductos() == null || pedido.getProductos().isEmpty())
+            {
+                throw new SQLException("Id generado vacio o Lista vacia.");
+            }
+
+            try (PreparedStatement psDet = con.prepareStatement(sqlDetalle))
+            {
+                for (Producto producto : pedido.getProductos())
+                {
+                    psDet.setInt(1, idPedidoGenerado);
+                    psDet.setInt(2, producto.getId());
+                    psDet.setInt(3, producto.getStock());
+                    psDet.setInt(4, producto.getPrecioFinal());
+                    psDet.addBatch();
+                }
+                psDet.executeBatch();
+            }
         }
-        catch (SQLException e) {
+        catch (SQLException e)
+        {
             e.printStackTrace();
         }
     }
 
-    // Cambiar los datos de un pedido que ya existe
     @Override
-    public void actualizar(Pedido pedido) {
-        String sql = "UPDATE cliente SET, cliente_id = ?, fecha_pedido = ?, estado = ?, total = ? WHERE id = ?";
+    public void actualizar(Pedido pedido)
+    {
+        final String sql = """
+                UPDATE pedido
+                SET cliente_id = ?, fecha_pedido = ?, estado = ?, total = ?
+                WHERE id = ?
+                """;
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
             ps.setInt(1, pedido.getIdCliente());
-
+            ps.setObject(2, pedido.getFecha());
+            ps.setString(3, pedido.getEstado());
+            ps.setInt(4, pedido.getCantidad());
+            ps.setInt(5, pedido.getId());
             ps.executeUpdate();
         }
-        catch (SQLException e) {
+        catch (SQLException e)
+        {
             e.printStackTrace();
         }
     }
 
-    // Borrar un pedido por su id
     @Override
-    public void eliminar(int id) {
-        String sql = "DELETE FROM pedido WHERE id = ?";
+    public void eliminar(int id)
+    {
+        final String sql = "DELETE FROM pedido WHERE id = ?";
+
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        catch (SQLException e) {
+        catch (SQLException e)
+        {
             e.printStackTrace();
         }
+    }
+
+    private Pedido mapPedido(Connection con, ResultSet rs) throws SQLException
+    {
+        Integer pedidoId = rs.getInt("id");
+
+        Cliente cliente = new Cliente(
+                rs.getInt("cliente_id"),
+                rs.getString("rut") + rs.getString("dv_rut"),
+                rs.getString("cliente_nombre"),
+                rs.getString("correo"),
+                rs.getInt("telefono"),
+                rs.getString("direccion")
+        );
+
+        ArrayList<Producto> productos = new ArrayList<>();
+        productos.addAll(listarProductosPedido(con, pedidoId));
+
+        return new Pedido(
+                pedidoId,
+                cliente.getId(),
+                productos,
+                rs.getObject("fecha_pedido", LocalDate.class),
+                rs.getString("estado")
+        );
+    }
+
+    private List<Producto> listarProductosPedido(Connection con, int pedidoId) throws SQLException
+    {
+        List<Producto> productos = new ArrayList<>();
+        final String sql = "SELECT producto_id FROM detalle_pedido WHERE pedido_id = ?";
+
+        try (PreparedStatement ps = con.prepareStatement(sql))
+        {
+            ps.setInt(1, pedidoId);
+
+            try (ResultSet rs = ps.executeQuery())
+            {
+                while (rs.next())
+                {
+                    Producto producto = productoDao.buscarPorId(rs.getInt("producto_id"));
+                    if (producto != null)
+                    {
+                        productos.add(producto);
+                    }
+                }
+            }
+        }
+
+        return productos;
     }
 }

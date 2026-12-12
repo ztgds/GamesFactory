@@ -136,12 +136,26 @@ public class Cliente {
         this.direccion = direccion;
     }
 
+    private Integer telefono;
+    public Integer getTelefono() {
+        return telefono;
+    }
+    public void setTelefono(Integer telefono) {
+        if (telefono == null)
+        {
+            throw new IllegalArgumentException("El telefono no puede estar vacio");
+        }
+
+        this.telefono = telefono;
+    }
+
     // Constructor
     public Cliente(Integer id, String rut, String nombre, String correo, String direccion) {
         this.setId(id);
         this.setRut(rut);
         this.setNombre(nombre);
         this.setCorreo(correo);
+        this.setTelefono(telefono);
         this.setDireccion(direccion);
     }
 }
