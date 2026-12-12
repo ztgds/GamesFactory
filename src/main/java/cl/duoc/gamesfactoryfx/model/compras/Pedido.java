@@ -21,9 +21,9 @@ public class Pedido implements IPrecioCalculable {
     /**
      * Identificador unico del pedido.
      */
-    private final Integer ID;
+    private Integer id;
     public Integer getId() {
-        return ID;
+        return id;
     }
 
     /**
@@ -93,7 +93,7 @@ public class Pedido implements IPrecioCalculable {
     }
 
     public Pedido(Integer id, Integer idCliente, ArrayList<Producto> productos, LocalDate fecha, String estado) {
-        this.ID = id;
+        this.id = id;
         this.setIdCliente(idCliente);
         this.setProductos(productos);
         this.setFecha(fecha);

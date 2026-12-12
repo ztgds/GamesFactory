@@ -24,7 +24,7 @@ public class ClienteDaoMySql implements ClienteDao {
     @Override
     public List<Cliente> listarTodos() {
         List<Cliente> clientes = new ArrayList<>();
-        final String SQL = "SELECT id, rut, nombre, correo, ciudad FROM cliente";
+        final String SQL = "SELECT id, rut, dv_rut, nombre, correo, telefono, ciudad FROM cliente";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL);
@@ -32,12 +32,12 @@ public class ClienteDaoMySql implements ClienteDao {
             while (rs.next()) {
                 // Arma el cliente
                 clientes.add(new Cliente(
-                    rs.getInt("id"),
-                    "0000000-0",
-                    rs.getString("nombre"),
-                    rs.getString("correo"),
-                    0,
-                    rs.getString("direccion")
+                        rs.getInt("id"),
+                        rs.getInt("rut") + "-" + rs.getString("dv_rut"),
+                        rs.getString("nombre"),
+                        rs.getString("correo"),
+                        rs.getInt("telefono"),
+                        rs.getString("direccion")
                 ));
             }
 
@@ -53,23 +53,22 @@ public class ClienteDaoMySql implements ClienteDao {
     // Busca un cliente por su id
     @Override
     public Cliente buscarPorId(int id) {
-        final String SQL = "SELECT id, rut, nombre, correo, direccion FROM cliente WHERE id = ?";
+        final String SQL = "SELECT id, rut, dv_rut, nombre, correo, telefono, direccion FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(SQL)) {
+             PreparedStatement ps = con.prepareStatement(SQL))
+        {
             ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery()) {
-                conectado = true;
-
-                // Si hay fila, la devuelve, si no, no existe
+            try (ResultSet rs = ps.executeQuery())
+            {
                 if (rs.next()) {
                     return new Cliente(
                             rs.getInt("id"),
-                            "0000000-0",
+                            rs.getInt("rut") + "-" + rs.getString("dv_rut"),
                             rs.getString("nombre"),
                             rs.getString("correo"),
-                            0,
+                            rs.getInt("telefono"),
                             rs.getString("direccion")
                     );
                 }
@@ -85,15 +84,17 @@ public class ClienteDaoMySql implements ClienteDao {
     // Agregar cliente nuevo
     @Override
     public void insertar(Cliente cliente) {
-        final String SQL = "INSERT INTO cliente(rut, nombre, correo, direccion) VALUES (?, ?, ?, ?)";
+        final String SQL = "INSERT INTO cliente(rut, dv_rut, nombre, correo, telefono, direccion) VALUES (?, ?, ?, ?)";
 
         // El id lo inventa la base sola, no se le pasa
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL)) {
-            ps.setString(1, "0000000-0");
-            ps.setString(2, cliente.getNombre());
-            ps.setString(3, cliente.getCorreo());
-            ps.setString(4, cliente.getDireccion());
+            ps.setInt(1, cliente.getNumRut());
+            ps.setString(2, cliente.getDvRut());
+            ps.setString(3, cliente.getNombre());
+            ps.setString(4, cliente.getCorreo());
+            ps.setInt(5, cliente.getTelefono());
+            ps.setString(6, cliente.getDireccion());
             ps.executeUpdate();
         }
         catch (SQLException e) {
@@ -104,14 +105,15 @@ public class ClienteDaoMySql implements ClienteDao {
     // Cambiar los datos de un cliente que ya existe
     @Override
     public void actualizar(Cliente cliente) {
-        String sql = "UPDATE cliente SET nombre = ?, correo = ?, direccion = ? WHERE id = ?";
+        String sql = "UPDATE cliente SET nombre = ?, correo = ?, telefono = ?, direccion = ? WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, cliente.getNombre());
             ps.setString(2, cliente.getCorreo());
-            ps.setString(3, cliente.getDireccion());
-            ps.setInt(4, cliente.getId());
+            ps.setInt(3, cliente.getTelefono());
+            ps.setString(4, cliente.getDireccion());
+            ps.setInt(5, cliente.getId());
             ps.executeUpdate();
         }
         catch (SQLException e) {

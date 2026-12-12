@@ -5,9 +5,9 @@ public class Cliente {
     /**
      * Identificador unico y primario del cliente.
      */
-    private final Integer ID;
+    private Integer id;
     public Integer getId() {
-        return ID;
+        return id;
     }
 
     /**
@@ -42,20 +42,6 @@ public class Cliente {
         this.rut = rut;
     }
 
-    /**
-     * Retorna solo el digito verificador del RUT (lo que va despues del guion)
-     */
-    public String getDvRut() {
-
-        Integer pos = getRut().indexOf("-");
-        String dv = (pos != -1 ? getRut().substring(pos + 1) : null);
-
-        if (dv == null) {
-            throw new IllegalArgumentException("El digito verificador se encuentra vacio.");
-        }
-
-        return dv;
-    }
 
     /**
      * Obtiene solo la parte numerica del RUT (Aquellos caracteres antes del guion)
@@ -70,6 +56,21 @@ public class Cliente {
         }
 
         return r;
+    }
+
+    /**
+     * Retorna solo el digito verificador del RUT (lo que va despues del guion)
+     */
+    public String getDvRut() {
+
+        Integer pos = getRut().indexOf("-");
+        String dv = (pos != -1 ? getRut().substring(pos + 1) : null);
+
+        if (dv == null) {
+            throw new IllegalArgumentException("El digito verificador se encuentra vacio.");
+        }
+
+        return dv;
     }
 
     /**
@@ -144,7 +145,7 @@ public class Cliente {
     }
 
     public Cliente(Integer id, String rut, String nombre, String correo, Integer telefono, String direccion) {
-        this.ID = id;
+        this.id = id;
         this.setRut(rut);
         this.setNombre(nombre);
         this.setCorreo(correo);

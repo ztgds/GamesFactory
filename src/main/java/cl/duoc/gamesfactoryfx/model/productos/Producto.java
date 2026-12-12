@@ -11,9 +11,9 @@ public abstract class Producto implements IPrecioCalculable {
     /**
      * Identificador unico del producto
      */
-    private final Integer ID;
+    private Integer id;
     public Integer getId() {
-        return ID;
+        return id;
     }
 
     /**
@@ -140,7 +140,7 @@ public abstract class Producto implements IPrecioCalculable {
 
     // Constructor
     public Producto(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial) {
-        this.ID = id;
+        this.id = id;
         this.setNombre(nombre);
         this.setSku(sku);
         this.setPrecioBase(precioBase);
