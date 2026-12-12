@@ -98,7 +98,7 @@
                         </Label>
                      </children>
                   </VBox>
-                  <TableView fx:id="tablaClientes" prefHeight="347.0" prefWidth="644.0">
+                  <TableView fx:id="tablaProductos" prefHeight="347.0" prefWidth="644.0">
                      <columns>
                         <TableColumn fx:id="colId" prefWidth="30.0" text="ID" />
                         <TableColumn fx:id="colSku" prefWidth="43.0" text="SKU" />

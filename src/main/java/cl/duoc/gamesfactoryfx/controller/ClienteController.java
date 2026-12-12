@@ -339,4 +339,9 @@ public class ClienteController
     void onModificarCliente(ActionEvent event) {
         actualizarCliente();
     }
+
+    @FXML
+    void onAgregarNuevoCliente(ActionEvent event) {
+        System.out.println("ABRIR VENTANA AQUI");
+    }
 }

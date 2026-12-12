@@ -46,21 +46,27 @@ public class PedidoController {
     private TextField productosField;
 
     @FXML
-    private TableView<?> tablaClientes;
+    private TableView<?> tablaPedidos;
 
     @FXML
-    void onAgregarCliente(ActionEvent event) {
+    void onAgregarPedido(ActionEvent event) {
+
 
     }
 
     @FXML
-    void onEliminarCliente(ActionEvent event) {
+    void onEliminarPedido(ActionEvent event) {
 
     }
 
     @FXML
-    void onModificarCliente(ActionEvent event) {
+    void onModificarPedido(ActionEvent event) {
 
+    }
+
+    @FXML
+    void onAgregarNuevoPedido(ActionEvent event) {
+        System.out.println("ABRIR VENTANA AQUI");
     }
 
 }

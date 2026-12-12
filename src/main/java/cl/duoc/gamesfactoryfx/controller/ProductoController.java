@@ -79,7 +79,7 @@ public class ProductoController {
     private TextField stockField;
 
     @FXML
-    private TableView<?> tablaClientes;
+    private TableView<?> tablaProductos;
 
     @FXML
     private ComboBox<?> tipoBox;
@@ -89,18 +89,22 @@ public class ProductoController {
 
 
     @FXML
-    void onAgregarCliente(ActionEvent event) {
+    void onAgregarProducto(ActionEvent event) {
+    }
+
+    @FXML
+    void onEliminarProducto(ActionEvent event) {
 
     }
 
     @FXML
-    void onEliminarCliente(ActionEvent event) {
+    void onModificarProducto(ActionEvent event) {
 
     }
 
     @FXML
-    void onModificarCliente(ActionEvent event) {
-
+    void onAgregarNuevoProducto(ActionEvent event) {
+        System.out.println("ABRIR VENTANA AQUI");
     }
 
 }
