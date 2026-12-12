@@ -1,16 +1,18 @@
 package cl.duoc.gamesfactoryfx.model.productos;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
-// Plataforma (Playstation o Xbox)
+/**
+ * Plataforma (Como PlayStation 5, o Xbox Series)
+ * Por ID, o por Nombre
+ */
 public class Plataforma {
     /**
      * Identificador de la plataforma
      */
-    private Integer id;
+    private Integer ID;
     public Integer getId() {
-        return id;
+        return ID;
     }
 
     /**
@@ -21,8 +23,8 @@ public class Plataforma {
     public String getNombre() {
         return nombre;
     }
-    // No puede ser vacio ni mas largo de 30 letras
     public void setNombre(String nombre) {
+        // No puede ser vacio ni mas largo de 30 letras
         if (nombre == null || nombre.isBlank() || nombre.length() > 30) {
             throw new IllegalArgumentException("El limite de caracteres para la plataforma es de 30.");
         }
@@ -30,13 +32,14 @@ public class Plataforma {
         this.nombre = nombre;
     }
 
-    // Constructor
     public Plataforma(Integer id, String nombre) {
-        this.id = id;
+        this.ID = id;
         this.setNombre(nombre);
     }
 
-    // Buscar una plataforma por su id dentro de una lista
+    /**
+     * Buscar una plataforma por su id dentro de una lista de plataformas
+     */
     public static Plataforma getById(Integer id, ArrayList<Plataforma> plataformas) {
         for (Plataforma plataforma : plataformas) {
             if (plataforma.getId().equals(id)) {
@@ -47,7 +50,9 @@ public class Plataforma {
         return null;
     }
 
-    // Buscar una plataforma por su nombre dentro de una lista
+    /**
+     * Buscar una plataforma por su nombre dentro de una lista de plataformas
+     */
     public static Plataforma getByNombre(String nombre, ArrayList<Plataforma> plataformas) {
         for (Plataforma plataforma : plataformas) {
             if (plataforma.getNombre().equals(nombre)) {

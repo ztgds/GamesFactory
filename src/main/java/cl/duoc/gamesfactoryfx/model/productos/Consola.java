@@ -2,7 +2,10 @@ package cl.duoc.gamesfactoryfx.model.productos;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 
-// Consola hereda atributos y metodos de Producto
+/**
+ * Consola de videojuegos.
+ * Consola hereda de producto.
+ */
 public class Consola extends Producto {
     public Consola(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial) {
         super(id, nombre, sku, precioBase, stock, usado, edicionEspecial);

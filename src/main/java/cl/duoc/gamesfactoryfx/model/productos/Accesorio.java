@@ -2,9 +2,14 @@ package cl.duoc.gamesfactoryfx.model.productos;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 
-// Accesorio hereda atributos y metodos de Producto
+/**
+ * Accesorio diseñado para una plataforma.
+ * hereda atributos y metodos de Producto, agregando plataforma compatible.
+ */
 public class Accesorio extends Producto {
-    // La plataforma a la que le sirve
+    /**
+     * Plataforma compatible con el accesorio
+     */
     public Plataforma plataforma;
     public Plataforma getPlataforma() {
         return plataforma;
@@ -13,7 +18,6 @@ public class Accesorio extends Producto {
         this.plataforma = plataforma;
     }
 
-    // Constructor
     public Accesorio(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial, Plataforma plataforma) {
         super(id, nombre, sku, precioBase, stock, usado, edicionEspecial);
         this.setIdTipo(ProductoConstants.ID_TIPO_ACCESORIO);
