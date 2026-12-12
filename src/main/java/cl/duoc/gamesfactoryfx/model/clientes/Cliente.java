@@ -5,18 +5,9 @@ public class Cliente {
     /**
      * Identificador unico y primario del cliente.
      */
-    private Integer id;
+    private final Integer ID;
     public Integer getId() {
-        return id;
-    }
-
-    // El id nunca puede estar vacio
-    public void setId(Integer id) {
-        if (id == null) {
-            throw new IllegalArgumentException("El ID no puede estar vacio");
-        }
-
-        this.id = id;
+        return ID;
     }
 
     /**
@@ -27,9 +18,8 @@ public class Cliente {
     public String getRut() {
         return rut;
     }
-
-    // Revisa que el RUT no sea nulo o que este vacio
     public void setRut(String rut) {
+        // Revisa que el RUT no sea nulo o que este vacio
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El rut no puede estar vacio");
         }
@@ -52,7 +42,9 @@ public class Cliente {
         this.rut = rut;
     }
 
-    // Sacar solo el digito verificador (lo que va despues del guion)
+    /**
+     * Retorna solo el digito verificador del RUT (lo que va despues del guion)
+     */
     public String getDvRut() {
 
         Integer pos = getRut().indexOf("-");
@@ -65,7 +57,9 @@ public class Cliente {
         return dv;
     }
 
-    // Sacar solo la parte numerica (lo que va antes del guion)
+    /**
+     * Obtiene solo la parte numerica del RUT (Aquellos caracteres antes del guion)
+      */
     public Integer getNumRut() {
 
         Integer pos = getRut().indexOf("-");
@@ -85,10 +79,9 @@ public class Cliente {
     public String getNombre() {
         return nombre;
     }
-
-    // Revisa que el nombre no este vacio y que no se pase de 100 letras
     public void setNombre(String nombre) {
 
+        // Revisa que el nombre no este vacio y que supere las 100 letras
         if (nombre == null || nombre.isBlank() || nombre.length() > 100) {
             throw new IllegalArgumentException("El nombre esta vacio\nO se supero limite de caracteres para el nombre es 100");
         }
@@ -103,10 +96,9 @@ public class Cliente {
     public String getCorreo() {
         return correo;
     }
-
-    // Revisa que el correo tenga @ y punto
     public void setCorreo(String correo) {
 
+        // Revisa que el correo sea valido y no supere la longitud de la base de datos.
         if (correo == null || correo.isBlank() || correo.length() > 120) {
             throw new IllegalArgumentException("El correo esta vacio\nO se supero limite de caracteres para el correo es 120");
         }
@@ -125,10 +117,9 @@ public class Cliente {
     public String getDireccion() {
         return direccion;
     }
-
-    // Revisa que la direccion no este vacia y que no se pase de 80 letras
-    public void setDireccion(String direccion) {
-
+    public void setDireccion(String direccion)
+    {
+        // Revisa que la direccion no este vacia y que supere el limite de la base de datos
         if (direccion == null || direccion.isBlank() || direccion.length() > 80) {
             throw new IllegalArgumentException("La direccion esta vacia\no se supero el limite de caracteres para la direccion de 80");
         }
@@ -136,6 +127,9 @@ public class Cliente {
         this.direccion = direccion;
     }
 
+    /**
+     * Numero telefonico del cliente como Inter
+     */
     private Integer telefono;
     public Integer getTelefono() {
         return telefono;
@@ -149,9 +143,8 @@ public class Cliente {
         this.telefono = telefono;
     }
 
-    // Constructor
-    public Cliente(Integer id, String rut, String nombre, String correo, String direccion) {
-        this.setId(id);
+    public Cliente(Integer id, String rut, String nombre, String correo, Integer telefono, String direccion) {
+        this.ID = id;
         this.setRut(rut);
         this.setNombre(nombre);
         this.setCorreo(correo);

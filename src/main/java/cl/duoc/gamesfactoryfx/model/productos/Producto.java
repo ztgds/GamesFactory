@@ -1,13 +1,13 @@
 package cl.duoc.gamesfactoryfx.model.productos;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
-import cl.duoc.gamesfactoryfx.model.PrecioCalculable;
+import cl.duoc.gamesfactoryfx.model.IPrecioCalculable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 // Producto clase padre abstracta (plantilla que no se puede instanciar directamente) que implementa PrecioCalculable
-public abstract class Producto implements PrecioCalculable {
+public abstract class Producto implements IPrecioCalculable {
     /**
      * Identificador unico del producto
      */

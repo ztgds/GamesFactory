@@ -1,5 +1,6 @@
 package cl.duoc.gamesfactoryfx.model.compras;
 
+import cl.duoc.gamesfactoryfx.model.IPrecioCalculable;
 import cl.duoc.gamesfactoryfx.model.productos.Producto;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -97,16 +98,12 @@ public class Pedido implements IPrecioCalculable {
      * (ciclo simple por la lista, usando el getPrecioFinal de cada uno)
      */
     @Override
-    public Integer getPrecioFinal()
-    {
+    public Integer getPrecioFinal() {
         Integer precio = 0;
 
-        if (productos != null && !productos.isEmpty())
-        {
-            for (Producto p : productos)
-            {
-                if (p == null)
-                {
+        if (productos != null && !productos.isEmpty()) {
+            for (Producto p : productos) {
+                if (p == null) {
                     continue;
                 }
 
