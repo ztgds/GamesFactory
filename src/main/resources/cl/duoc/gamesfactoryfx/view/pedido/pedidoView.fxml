@@ -13,45 +13,6 @@
 <?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="514.0" prefWidth="855.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.PedidoController">
-   <left>
-      <AnchorPane prefHeight="515.0" prefWidth="224.0" BorderPane.alignment="CENTER">
-         <children>
-            <VBox layoutY="1.0" prefHeight="514.0" prefWidth="230.0" spacing="2.0">
-               <padding>
-                  <Insets bottom="5.0" left="10.0" right="5.0" top="10.0" />
-               </padding>
-               <children>
-                  <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
-                     <children>
-                        <Label prefHeight="25.0" prefWidth="274.0" text="Añadir Nuevo Pedido">
-                           <font>
-                              <Font size="16.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </VBox>
-                  <VBox prefHeight="58.0" prefWidth="239.0" spacing="2.0">
-                     <children>
-                        <Label text="Cliente Asociado" />
-                        <TextField fx:id="idClienteField" promptText="ID de Cliente o correo" />
-                     </children>
-                  </VBox>
-                  <VBox prefHeight="58.0" prefWidth="239.0" spacing="2.0">
-                     <children>
-                        <Label text="Productos" />
-                        <TextField fx:id="productosField" prefHeight="82.0" prefWidth="279.0" promptText="(TEMP: ARRAYLIST ID) CAMBIAR ESTO CON UNA VISTA" />
-                     </children>
-                  </VBox>
-                  <VBox alignment="BOTTOM_CENTER" prefHeight="39.0" prefWidth="279.0" spacing="10.0">
-                     <children>
-                        <Button fx:id="agregarPedidoButton" mnemonicParsing="false" onAction="#onAgregarPedido" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Pedido" textFill="WHITE" />
-                     </children>
-                  </VBox>
-               </children>
-            </VBox>
-         </children>
-      </AnchorPane>
-   </left>
    <center>
       <AnchorPane prefHeight="514.0" prefWidth="622.0" BorderPane.alignment="CENTER">
          <children>

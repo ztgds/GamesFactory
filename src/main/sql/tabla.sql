@@ -167,10 +167,10 @@ VALUES
 -- NINTENDO NOS DEMANDO
 
 -- Inserta los valores de prueba en consola
---INSERT INTO consola (id)
---SELECT id
---FROM producto
---WHERE id_tipo = 1;
+-- INSERT INTO consola (id)
+-- SELECT id
+-- FROM producto
+-- WHERE id_tipo = 1;
 
 
 

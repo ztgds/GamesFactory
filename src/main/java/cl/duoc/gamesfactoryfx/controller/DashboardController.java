@@ -77,17 +77,17 @@ public class DashboardController
 
     @FXML
     void onClientes(ActionEvent event) {
-        cargarVista("clienteView", clientesButton);
+        cargarVista("cliente/clienteView", clientesButton);
     }
 
     @FXML
     void onPedidos(ActionEvent event) {
-        cargarVista("pedidoView", pedidosButton);
+        cargarVista("pedido/pedidoView", pedidosButton);
     }
 
     @FXML
     void onProductos(ActionEvent event) {
-        cargarVista("productoView", productosButton);
+        cargarVista("producto/productoView", productosButton);
     }
 
 }

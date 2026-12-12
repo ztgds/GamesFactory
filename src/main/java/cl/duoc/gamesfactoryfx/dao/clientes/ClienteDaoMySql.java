@@ -24,7 +24,7 @@ public class ClienteDaoMySql implements ClienteDao {
     @Override
     public List<Cliente> listarTodos() {
         List<Cliente> clientes = new ArrayList<>();
-        final String SQL = "SELECT id, rut, dv_rut, nombre, correo, telefono, ciudad FROM cliente";
+        final String SQL = "SELECT id, rut, dv_rut, nombre, correo, telefono, direccion FROM cliente";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL);
@@ -84,7 +84,7 @@ public class ClienteDaoMySql implements ClienteDao {
     // Agregar cliente nuevo
     @Override
     public void insertar(Cliente cliente) {
-        final String SQL = "INSERT INTO cliente(rut, dv_rut, nombre, correo, telefono, direccion) VALUES (?, ?, ?, ?)";
+        final String SQL = "INSERT INTO cliente(rut, dv_rut, nombre, correo, telefono, direccion) VALUES (?, ?, ?, ?, ?, ?)";
 
         // El id lo inventa la base sola, no se le pasa
         try (Connection con = DatabaseConnection.getConnection();
