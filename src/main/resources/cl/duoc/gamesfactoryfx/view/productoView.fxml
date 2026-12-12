@@ -25,17 +25,17 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
                      <children>
-                        <Label prefHeight="25.0" prefWidth="274.0" text="Gestor de Productos">
+                        <Label prefHeight="25.0" prefWidth="274.0" text="Añadir nuevo Producto">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <VBox prefHeight="58.0" prefWidth="239.0" spacing="2.0">
-                           <children>
-                              <Label text="Tipo de Producto" />
-                              <ComboBox fx:id="tipoBox" prefHeight="25.0" prefWidth="273.0" promptText="Seleccione el tipo de producto" />
-                           </children>
-                        </VBox>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="58.0" prefWidth="239.0" spacing="2.0">
+                     <children>
+                        <Label text="Tipo de Producto" />
+                        <ComboBox fx:id="tipoBox" prefHeight="25.0" prefWidth="273.0" promptText="Seleccione el tipo de producto" />
                      </children>
                   </VBox>
                   <VBox prefHeight="58.0" prefWidth="239.0" spacing="2.0">
@@ -74,9 +74,9 @@
                         <TextField fx:id="plataformaField" promptText="Ej: PlayStation 4, Xbox 360, etc" />
                      </children>
                   </VBox>
-                  <VBox alignment="BOTTOM_CENTER" prefHeight="39.0" prefWidth="279.0" spacing="10.0">
+                  <VBox alignment="BOTTOM_CENTER" prefHeight="3.0" prefWidth="234.0" spacing="10.0">
                      <children>
-                        <Button fx:id="agregarProductoButton" mnemonicParsing="false" onAction="#onAgregarCliente" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Producto" textFill="WHITE" />
+                        <Button fx:id="agregarProductoButton" mnemonicParsing="false" onAction="#onAgregarProducto" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Producto" textFill="WHITE" />
                      </children>
                   </VBox>
                </children>
@@ -84,12 +84,20 @@
          </children>
       </AnchorPane>
    </left>
-   <right>
+   <center>
       <AnchorPane prefHeight="514.0" prefWidth="651.0" BorderPane.alignment="CENTER">
          <children>
             <VBox fillWidth="false" layoutX="-4.0" layoutY="9.0" prefHeight="499.0" prefWidth="647.0" spacing="5.0">
                <children>
-                  <Label text="Mis clientes" />
+                  <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
+                     <children>
+                        <Label prefHeight="25.0" prefWidth="274.0" text="Gestor de Productos">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
                   <TableView fx:id="tablaClientes" prefHeight="347.0" prefWidth="644.0">
                      <columns>
                         <TableColumn fx:id="colId" prefWidth="30.0" text="ID" />
@@ -114,8 +122,9 @@
                   </VBox>
                   <HBox alignment="CENTER" prefHeight="56.0" prefWidth="649.0" spacing="20.0">
                      <children>
-                        <Button fx:id="modificarProductoButton" mnemonicParsing="false" onAction="#onModificarCliente" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: #4271FD;" text="Modificar Producto" textFill="WHITE" />
-                        <Button fx:id="eliminarProductoButton" mnemonicParsing="false" onAction="#onEliminarCliente" prefHeight="26.0" prefWidth="194.0" style="-fx-background-color: #CD1B17;" text="Eliminar Producto" textFill="WHITE" />
+                        <Button fx:id="eliminarProductoButton" mnemonicParsing="false" onAction="#onEliminarProducto" prefHeight="26.0" prefWidth="156.0" style="-fx-background-color: #CD1B17;" text="Eliminar Producto" textFill="WHITE" />
+                        <Button fx:id="modificarProductoButton" mnemonicParsing="false" onAction="#onModificarProducto" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: #4271FD;" text="Modificar Producto" textFill="WHITE" />
+                        <Button fx:id="agregarNuevoProductoButton" mnemonicParsing="false" onAction="#onAgregarNuevoProducto" prefHeight="26.0" prefWidth="192.0" style="-fx-background-color: #4CBB16;" text="Agregar Nuevo Producto" textFill="WHITE" />
                      </children>
                   </HBox>
                </children>
@@ -128,5 +137,5 @@
             </VBox>
          </children>
       </AnchorPane>
-   </right>
+   </center>
 </BorderPane>

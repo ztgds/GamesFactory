@@ -23,7 +23,7 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
                      <children>
-                        <Label prefHeight="25.0" prefWidth="274.0" text="Gestor de Pedidos">
+                        <Label prefHeight="25.0" prefWidth="274.0" text="Añadir Nuevo Pedido">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -44,7 +44,7 @@
                   </VBox>
                   <VBox alignment="BOTTOM_CENTER" prefHeight="39.0" prefWidth="279.0" spacing="10.0">
                      <children>
-                        <Button fx:id="agregarPedidoButton" mnemonicParsing="false" onAction="#onAgregarCliente" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Pedido" textFill="WHITE" />
+                        <Button fx:id="agregarPedidoButton" mnemonicParsing="false" onAction="#onAgregarPedido" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Pedido" textFill="WHITE" />
                      </children>
                   </VBox>
                </children>
@@ -52,12 +52,20 @@
          </children>
       </AnchorPane>
    </left>
-   <right>
+   <center>
       <AnchorPane prefHeight="514.0" prefWidth="622.0" BorderPane.alignment="CENTER">
          <children>
             <VBox fillWidth="false" layoutX="3.0" layoutY="9.0" prefHeight="499.0" prefWidth="619.0" spacing="5.0">
                <children>
-                  <Label text="Mis Pedidos" />
+                  <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
+                     <children>
+                        <Label prefHeight="25.0" prefWidth="274.0" text="Gestor de Pedidos">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
                   <TableView fx:id="tablaClientes" prefHeight="367.0" prefWidth="618.0">
                      <columns>
                         <TableColumn fx:id="colId" prefWidth="44.333343505859375" text="ID" />
@@ -79,8 +87,9 @@
                   </VBox>
                   <HBox alignment="CENTER" prefHeight="46.0" prefWidth="619.0" spacing="20.0">
                      <children>
-                        <Button fx:id="modificarPedidoButton" mnemonicParsing="false" onAction="#onModificarCliente" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: #4271FD;" text="Modificar Cliente" textFill="WHITE" />
-                        <Button fx:id="eliminarPedidoButton" mnemonicParsing="false" onAction="#onEliminarCliente" prefHeight="26.0" prefWidth="194.0" style="-fx-background-color: #CD1B17;" text="Eliminar Cliente" textFill="WHITE" />
+                        <Button fx:id="eliminarPedidoButton" mnemonicParsing="false" onAction="#onEliminarPedido" prefHeight="26.0" prefWidth="114.0" style="-fx-background-color: #CD1B17;" text="Eliminar Pedido" textFill="WHITE" />
+                        <Button fx:id="modificarPedidoButton" mnemonicParsing="false" onAction="#onModificarPedido" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: #4271FD;" text="Modificar Pedido" textFill="WHITE" />
+                        <Button fx:id="agregarNuevoPedidoButton" mnemonicParsing="false" onAction="#onAgregarNuevoPedido" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Nuevo Pedido" textFill="WHITE" />
                      </children>
                   </HBox>
                </children>
@@ -93,5 +102,5 @@
             </VBox>
          </children>
       </AnchorPane>
-   </right>
+   </center>
 </BorderPane>

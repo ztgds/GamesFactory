@@ -23,7 +23,7 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
                      <children>
-                        <Label prefHeight="25.0" prefWidth="274.0" text="Gestor de Clientes">
+                        <Label prefHeight="25.0" prefWidth="274.0" text="Añadir Nuevo Cliente">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -60,7 +60,7 @@
                         <TextField fx:id="direccionField" promptText="Ej: Antonio Varas 999, Providencia" />
                      </children>
                   </VBox>
-                  <VBox alignment="BOTTOM_CENTER" prefHeight="195.0" prefWidth="234.0" spacing="10.0">
+                  <VBox alignment="BOTTOM_CENTER" prefHeight="132.0" prefWidth="279.0" spacing="10.0">
                      <children>
                         <Button fx:id="agregarClienteButton" mnemonicParsing="false" onAction="#onAgregarCliente" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Cliente" textFill="WHITE" />
                      </children>
@@ -70,12 +70,20 @@
          </children>
       </AnchorPane>
    </left>
-   <right>
+   <center>
       <AnchorPane prefHeight="514.0" prefWidth="550.0" BorderPane.alignment="CENTER">
          <children>
             <VBox fillWidth="false" layoutX="3.0" layoutY="9.0" prefHeight="499.0" prefWidth="543.0" spacing="5.0">
                <children>
-                  <Label text="Mis clientes" />
+                  <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
+                     <children>
+                        <Label prefHeight="25.0" prefWidth="274.0" text="Gestor de Clientes">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
                   <TableView fx:id="tablaClientes" prefHeight="378.0" prefWidth="528.0">
                      <columns>
                         <TableColumn fx:id="colId" prefWidth="57.0" text="ID" />
@@ -97,8 +105,9 @@
                   </VBox>
                   <HBox alignment="CENTER" prefHeight="67.0" prefWidth="528.0" spacing="20.0">
                      <children>
-                        <Button fx:id="modificarClienteButton" mnemonicParsing="false" onAction="#onModificarCliente" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: #4271FD;" text="Modificar Cliente" textFill="WHITE" />
-                        <Button fx:id="eliminarClienteButton" mnemonicParsing="false" onAction="#onEliminarCliente" prefHeight="26.0" prefWidth="194.0" style="-fx-background-color: #CD1B17;" text="Eliminar Cliente" textFill="WHITE" />
+                        <Button fx:id="eliminarClienteButton" mnemonicParsing="false" onAction="#onEliminarCliente" prefHeight="26.0" prefWidth="137.0" style="-fx-background-color: #CD1B17;" text="Eliminar Cliente" textFill="WHITE" />
+                        <Button fx:id="modificarClienteButton" mnemonicParsing="false" onAction="#onModificarCliente" prefHeight="26.0" prefWidth="132.0" style="-fx-background-color: #4271FD;" text="Modificar Cliente" textFill="WHITE" />
+                        <Button fx:id="agregarNuevoClienteButton" mnemonicParsing="false" onAction="#onAgregarNuevoCliente" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Nuevo Cliente" textFill="WHITE" />
                      </children>
                   </HBox>
                </children>
@@ -111,5 +120,5 @@
             </VBox>
          </children>
       </AnchorPane>
-   </right>
+   </center>
 </BorderPane>
