@@ -31,7 +31,7 @@ public class ProductoDaoMySql implements ProductoDao
     {
         List<Producto> productos = new ArrayList<>();
 
-        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, usado, edicion_especial FROM producto";
+        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, precio_base, usado, edicion_especial FROM producto";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -55,7 +55,7 @@ public class ProductoDaoMySql implements ProductoDao
     @Override
     public Producto buscarPorId(int id)
     {
-        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, usado, edicion_especial FROM producto FROM cliente WHERE id = ?";
+        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, precio_base, usado, edicion_especial FROM producto FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
@@ -84,8 +84,8 @@ public class ProductoDaoMySql implements ProductoDao
     public void insertar(Producto producto)
     {
         String sql = (""
-                + "INSERT INTO producto (id_tipo, nombre, sku, precio_base, stock, estado, usado, edicion_especial) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                + "INSERT INTO producto (id_tipo, plataforma_id, nombre, sku, precio_base, stock, estado, usado, edicion_especial) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
         );
 
         try (Connection con = DatabaseConnection.getConnection();)
@@ -95,6 +95,7 @@ public class ProductoDaoMySql implements ProductoDao
             try (PreparedStatement ps = con.prepareStatement(sql);)
             {
                 ps.setInt(1, producto.getIdTipo());
+                //ps.setInt(1, producto.getPlataforma().getId());
                 ps.setString(2, producto.getNombre());
                 ps.setString(3, producto.getSku());
                 ps.setInt(4, producto.getPrecioBase());

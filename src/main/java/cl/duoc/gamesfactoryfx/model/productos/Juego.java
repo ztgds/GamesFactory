@@ -1,13 +1,15 @@
 package cl.duoc.gamesfactoryfx.model.productos;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
+import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
 
 /**
  * Juego compatible para una plataforma.
  * hereda atributos y metodos de Producto, agregando plataforma compatible.
  */
-public class Juego extends Producto {
+public class Juego extends Producto implements IPoseePlataforma {
     public Plataforma plataforma;
+    @Override
     public Plataforma getPlataforma() {
         return plataforma;
     }

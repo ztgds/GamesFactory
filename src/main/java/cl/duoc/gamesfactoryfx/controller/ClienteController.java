@@ -1,5 +1,6 @@
 package cl.duoc.gamesfactoryfx.controller;
 
+import cl.duoc.gamesfactoryfx.common.Utilidades;
 import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDao;
 import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDaoMySql;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
@@ -97,7 +98,7 @@ public class ClienteController
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
         tablaClientes.setItems(datos);
 
-        restringirFieldIntegerPos(idField);
+        Utilidades.restringirFieldIntegerPos(idField);
 
         // Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio.
         idField.textProperty().addListener((obs, oldv, newv) -> {
@@ -133,7 +134,7 @@ public class ClienteController
         });
 
         cargarClientes();
-        //limpiarFormulario();
+        limpiarFormulario();
     }
 
     private void cargarClientes()
@@ -149,7 +150,7 @@ public class ClienteController
         catch (Exception e)
         {
             // Si un valor en la base de datos es incorrecto
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
         }
 
     }
@@ -174,7 +175,7 @@ public class ClienteController
             clienteDao.insertar(cliente);
             if (!clienteDao.getConectado())
             {
-                mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
+                Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
 
@@ -187,7 +188,7 @@ public class ClienteController
         }
         catch (IllegalArgumentException e)
         {
-            mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar Cliente", e.getMessage());
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar Cliente", e.getMessage());
         }
     }
 
@@ -212,7 +213,7 @@ public class ClienteController
             clienteDao.actualizar(cliente);
             if (!clienteDao.getConectado())
             {
-                mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
+                Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
 
@@ -225,7 +226,7 @@ public class ClienteController
         }
         catch (IllegalArgumentException e)
         {
-            mostrarAlerta(Alert.AlertType.WARNING, "Error al actualizar Cliente", e.getMessage());
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Error al actualizar Cliente", e.getMessage());
         }
     }
 
@@ -251,7 +252,7 @@ public class ClienteController
         clienteDao.eliminar(seleccionado.getId());
         if (!clienteDao.getConectado())
         {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
             return;
         }
 
@@ -297,7 +298,7 @@ public class ClienteController
         // Si no se encontro a un cliente con ambos metodos, el cliente no existe.
         if (seleccionado == null)
         {
-            mostrarAlerta(Alert.AlertType.WARNING, "Cliente no encontrado", "El Cliente ingresado no existe en la base de datos.");
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Cliente no encontrado", "El Cliente ingresado no existe en la base de datos.");
             return;
         }
 
@@ -316,28 +317,6 @@ public class ClienteController
 
         modificarClienteButton.setDisable(false);
         eliminarClienteButton.setDisable(false);
-    }
-
-    /**
-     * Muestra una alerta en pantalla.
-     */
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje)
-    {
-        Alert alerta = new Alert(tipo);
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
-    }
-
-    /**
-     * Restringe un TextField para que solo permita valores numericos Integer positivos.
-     */
-    private void restringirFieldIntegerPos(TextField field)
-    {
-        field.setTextFormatter(new TextFormatter<>(change ->
-            change.getControlNewText().matches("^(0|[1-9]\\d*)?$") ? change : null
-        ));
     }
 
     @FXML
@@ -403,7 +382,7 @@ public class ClienteController
         }
         catch (IOException e)
         {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage());
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage());
         }
     }
 
@@ -429,6 +408,6 @@ public class ClienteController
 
     private void cerrarFormulario()
     {
-        rutField.getScene().getWindow().hide();
+        ventana.close();
     }
 }

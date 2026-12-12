@@ -17,7 +17,7 @@ public abstract class Producto implements IPrecioCalculable {
     }
 
     /**
-     * Id del tipo de producto..
+     * Id del tipo de producto.
      */
     private Integer idTipo = null;
     public Integer getIdTipo() {
@@ -35,6 +35,12 @@ public abstract class Producto implements IPrecioCalculable {
 
         this.idTipo = idTipo;
     }
+
+    /**
+     * Nombre de presentacion del tipo del producto (Ej "Consola", "Juego"...)
+     */
+    private String tipoString;
+    public abstract String getTipoString();
 
     /**
      * SKU del producto, unico a un modelo especifico de producto
@@ -138,6 +144,17 @@ public abstract class Producto implements IPrecioCalculable {
         return estado;
     }
 
+    // Cuanto vale al final, precio base, sube si es edicion especial, baja si esta usado
+    private Integer precioFinal;
+    @Override
+    public Integer getPrecioFinal() {
+        Long precio = Math.round((precioBase
+            * (edicionEspecial ? ProductoConstants.AUMENTO_EDICION_ESPECIAL : 1.0))
+            * (usado ? ProductoConstants.DESCUENTO_USADO : 1.0)
+        );
+        return precioFinal = precio.intValue();
+    }
+
     // Constructor
     public Producto(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial) {
         this.id = id;
@@ -149,19 +166,6 @@ public abstract class Producto implements IPrecioCalculable {
         this.setEdicionEspecial(edicionEspecial);
     }
 
-    // Cuanto vale al final, precio base, sube si es edicion especial, baja si esta usado
-    @Override
-    public Integer getPrecioFinal() {
-        Long precio = Math.round((precioBase
-            * (edicionEspecial ? ProductoConstants.AUMENTO_EDICION_ESPECIAL : 1.0))
-            * (usado ? ProductoConstants.DESCUENTO_USADO : 1.0)
-        );
-        return precio.intValue();
-    }
-
     // Cada tipo de producto tiene su propio prefijo de SKU
     public abstract String getPrefix();
-
-    // nombre legible ("Consola", "Juego"...)
-    public abstract String getTipoString();
 }
