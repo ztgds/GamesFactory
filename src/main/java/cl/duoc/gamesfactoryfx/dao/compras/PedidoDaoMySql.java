@@ -105,8 +105,8 @@ public class PedidoDaoMySql implements PedidoDao
     public void insertar(Pedido pedido)
     {
         final String sqlPedido = """
-                INSERT INTO pedido (cliente_id, fecha_pedido, estado, total)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO pedido (cliente_id, fecha_pedido, estado, total, valor)
+                VALUES (?, ?, ?, ?, ?)
                 """;
 
         final String sqlDetalle = """
@@ -123,7 +123,8 @@ public class PedidoDaoMySql implements PedidoDao
                 ps.setInt(1, pedido.getIdCliente());
                 ps.setObject(2, pedido.getFecha());
                 ps.setString(3, pedido.getEstado());
-                ps.setInt(4, pedido.getPrecioFinal());
+                ps.setInt(4, pedido.getCantidad());
+                ps.setInt(5, pedido.getPrecioFinal());
                 ps.executeUpdate();
 
                 try (ResultSet key = ps.getGeneratedKeys())
@@ -165,7 +166,7 @@ public class PedidoDaoMySql implements PedidoDao
     {
         final String sql = """
                 UPDATE pedido
-                SET cliente_id = ?, fecha_pedido = ?, estado = ?, total = ?
+                SET cliente_id = ?, fecha_pedido = ?, estado = ?, total = ?, precio_final = ?
                 WHERE id = ?
                 """;
 
@@ -176,7 +177,7 @@ public class PedidoDaoMySql implements PedidoDao
             ps.setObject(2, pedido.getFecha());
             ps.setString(3, pedido.getEstado());
             ps.setInt(4, pedido.getCantidad());
-            ps.setInt(5, pedido.getId());
+            ps.setInt(5, pedido.getPrecioFinal());
             ps.executeUpdate();
         }
         catch (SQLException e)

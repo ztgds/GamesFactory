@@ -1,4 +1,4 @@
-module cl.duoc.gestorclientesfx {
+module cl.duoc.gamesfactoryfx {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
@@ -19,6 +19,8 @@ module cl.duoc.gestorclientesfx {
     exports cl.duoc.gamesfactoryfx.controller;
     opens cl.duoc.gamesfactoryfx.controller to javafx.fxml;
 
+    exports cl.duoc.gamesfactoryfx.model.compras;
+    opens cl.duoc.gamesfactoryfx.model.compras to javafx.base;
     exports cl.duoc.gamesfactoryfx.model.productos;
     opens cl.duoc.gamesfactoryfx.model.productos to javafx.base;
     exports cl.duoc.gamesfactoryfx.model.clientes;
