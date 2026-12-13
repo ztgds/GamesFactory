@@ -166,7 +166,7 @@ public class PedidoDaoMySql implements PedidoDao
     {
         final String sql = """
                 UPDATE pedido
-                SET cliente_id = ?, fecha_pedido = ?, estado = ?, total = ?, precio_final = ?
+                SET cliente_id = ?, fecha_pedido = ?, estado = ?, total = ?, valor = ?
                 WHERE id = ?
                 """;
 
@@ -178,6 +178,7 @@ public class PedidoDaoMySql implements PedidoDao
             ps.setString(3, pedido.getEstado());
             ps.setInt(4, pedido.getCantidad());
             ps.setInt(5, pedido.getPrecioFinal());
+            ps.setInt(6, pedido.getId());
             ps.executeUpdate();
         }
         catch (SQLException e)

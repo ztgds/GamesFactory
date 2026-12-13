@@ -9,7 +9,9 @@ import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
 import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.*;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,6 +27,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Predicate;
 
 public class ProductoController
 {
@@ -92,6 +96,9 @@ public class ProductoController
     private TextField skuField;
 
     @FXML
+    private TextField skuSeleccionField;
+
+    @FXML
     private TextField stockField;
 
     @FXML
@@ -143,24 +150,31 @@ public class ProductoController
         tablaProductos.setItems(datos);
         Utilidades.restringirFieldIntegerPos(idField);
 
-        // Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio.
+        ObservableList<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems();
+        tablaProductos.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        eliminarProductoButton.disableProperty().bind(Bindings.isEmpty(seleccion));
+        modificarProductoButton.disableProperty().bind(Bindings.size(seleccion).isNotEqualTo(1));
+
         idField.textProperty().addListener((obs, oldv, newv) -> {
-            if (newv != null && !newv.isEmpty())
+            if (idField.isFocused())
             {
-                // Selecciona un Cliente en base al ID ingresado
-                seleccionarProducto(Integer.parseInt(newv));
-            }
-            else
-            {
-                // Limpia el formulario cuando el usuario limpia el campo de ID
-                limpiarFormulario();
+                seleccionarProductos(p -> String.valueOf(p.getId()).equals(newv));
             }
         });
 
-        // Actualiza la seleccion en base a el elemento seleccionado por el usuario.
-        tablaProductos.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
-            if (news != null) {
-                seleccionarProducto(null);
+        skuSeleccionField.textProperty().addListener((obs, oldv, newv) -> {
+            if (skuSeleccionField.isFocused())
+            {
+                List<String> skus = List.of(newv.toUpperCase().split("[,\\s]+"));
+                seleccionarProductos(p -> skus.contains(p.getSku().toUpperCase()));
+            }
+        });
+
+        seleccion.addListener((ListChangeListener<Producto>) cambio -> {
+            if (!idField.isFocused())
+            {
+                boolean unico = seleccion.size() == 1 && seleccion.get(0) != null;
+                idField.setText(unico ? String.valueOf(seleccion.get(0).getId()) : "");
             }
         });
 
@@ -217,43 +231,10 @@ public class ProductoController
 
     }
 
-    /**
-     * Selecciona a un cliente en base a un ID, o la seleccion de la tabla.
-     */
-    void seleccionarProducto(Integer id)
+    private void seleccionarProductos(Predicate<Producto> criterio)
     {
-        Producto seleccionado = null;
-
-        if (id == null)
-        {
-            seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
-        }
-        else if (id > 0)
-        {
-            seleccionado = productoDao.buscarPorId(id);
-        }
-
-        // Si no se encontro a un cliente con ambos metodos, el cliente no existe.
-        if (seleccionado == null)
-        {
-            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Producto no encontrado", "El Cliente ingresado no existe en la base de datos.");
-            return;
-        }
-
-        tablaProductos.getSelectionModel().select(seleccionado);
-
-        idField.setText(String.valueOf(seleccionado.getId()));
-
-        /*rutField.setText(String.valueOf(seleccionado.getRut()));
-        nombreField.setText(seleccionado.getNombre());
-        correoField.setText(seleccionado.getCorreo());
-        telefonoField.setText(String.valueOf(seleccionado.getTelefono()));
-        direccionField.setText(seleccionado.getDireccion());
-
-        agregarClienteButton.setDisable(true);*/
-
-        modificarProductoButton.setDisable(false);
-        eliminarProductoButton.setDisable(false);
+        tablaProductos.getSelectionModel().clearSelection();
+        datos.stream().filter(criterio).forEach(p -> tablaProductos.getSelectionModel().select(p));
     }
 
     @FXML
@@ -275,10 +256,10 @@ public class ProductoController
 
     @FXML
     void onModificarProducto(ActionEvent event) {
-        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
-        if (seleccionado != null)
+        List<Producto> seleccionados = tablaProductos.getSelectionModel().getSelectedItems();
+        if (seleccionados.size() == 1)
         {
-            abrirFormulario(seleccionado);
+            abrirFormulario(seleccionados.get(0));
         }
     }
 
@@ -523,20 +504,9 @@ public class ProductoController
     @FXML
     private void eliminarProducto()
     {
-        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+        List<Producto> seleccionados = new ArrayList<>(tablaProductos.getSelectionModel().getSelectedItems());
+        seleccionados.stream().filter(Objects::nonNull).forEach(p -> productoDao.eliminar(p.getId()));
 
-        if (seleccionado == null)
-        {
-            final Integer id = Integer.parseInt(idField.getText());
-            seleccionado = datos.get(id);
-        }
-
-        if (seleccionado == null)
-        {
-            return;
-        }
-
-        productoDao.eliminar(seleccionado.getId());
         if (!productoDao.getConectado())
         {
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
@@ -557,10 +527,8 @@ public class ProductoController
 
         tablaProductos.getSelectionModel().clearSelection();
 
-        modificarProductoButton.setDisable(true);
-        eliminarProductoButton.setDisable(true);
-
         idField.clear();
+        skuSeleccionField.clear();
     }
 
 }

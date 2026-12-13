@@ -12,11 +12,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="514.0" prefWidth="900.0" scaleShape="false" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.ProductoController">
+<BorderPane prefHeight="700.0" prefWidth="1115.0" VBox.vgrow="ALWAYS" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.ProductoController">
    <center>
-      <AnchorPane prefHeight="514.0" prefWidth="0.0" BorderPane.alignment="CENTER">
-         <children>
-            <VBox fillWidth="false" layoutX="3.0" prefHeight="514.0" prefWidth="900.0" spacing="5.0">
+            <VBox spacing="5.0">
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="34.0" prefWidth="157.0">
                      <children>
@@ -27,7 +25,7 @@
                         </Label>
                      </children>
                   </VBox>
-                  <TableView fx:id="tablaProductos" prefHeight="340.0" prefWidth="908.0">
+                  <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS" prefHeight="340.0" prefWidth="908.0">
                      <columns>
                         <TableColumn fx:id="colId" editable="false" prefWidth="30.0" text="ID" />
                         <TableColumn fx:id="colNombre" editable="false" prefWidth="220.0" text="Nombre" />
@@ -49,6 +47,12 @@
                         <TextField fx:id="idField" promptText="Ingrese el ID aqui o seleccione el Producto a modificar en la tabla" />
                      </children>
                   </VBox>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label text="Seleccion por SKU" />
+                        <TextField fx:id="skuSeleccionField" promptText="Uno o varios SKU separados por coma (Ej: CON-001, JGO-002)" />
+                     </children>
+                  </VBox>
                   <HBox alignment="CENTER" prefHeight="48.0" prefWidth="942.0" spacing="20.0">
                      <children>
                         <Button fx:id="eliminarProductoButton" mnemonicParsing="false" onAction="#onEliminarProducto" prefHeight="26.0" prefWidth="156.0" style="-fx-background-color: #CD1B17;" text="Eliminar Producto" textFill="WHITE" />
@@ -64,7 +68,5 @@
                   <Insets />
                </opaqueInsets>
             </VBox>
-         </children>
-      </AnchorPane>
    </center>
 </BorderPane>

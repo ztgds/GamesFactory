@@ -63,11 +63,21 @@ public class PedidoController
     @FXML private TableColumn<Producto, Integer> colStock;
     @FXML private TableColumn<Producto, Boolean> colUsado;
     @FXML private TableColumn<Producto, Boolean> colEspecial;
-    @FXML private TextField idClienteField;
+    @FXML private TableView<Cliente> tablaClientes;
+    @FXML private TableColumn<Cliente, Integer> colClienteId;
+    @FXML private TableColumn<Cliente, String> colRut;
+    @FXML private TableColumn<Cliente, String> colClienteNombre;
+    @FXML private TableColumn<Cliente, String> colCorreo;
+    @FXML private TableColumn<Cliente, Integer> colTelefono;
+    @FXML private TableColumn<Cliente, String> colDireccion;
+    @FXML private Label clienteLabel;
+    @FXML private ComboBox<String> estadoBox;
     @FXML private Button agregarProductoButton;
     @FXML private Button agregarPedidoButton;
 
     private Stage ventana;
+    private Cliente clienteSeleccionado;
+    private Pedido pedidoEnEdicion;
 
     private final PedidoDao pedidoDao = new PedidoDaoMySql();
     private final ProductoDao productoDao = new ProductoDaoMySql();
@@ -153,9 +163,8 @@ public class PedidoController
 
         eliminarPedidoButton.disableProperty().bind(
                 tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
-
-        // La modificacion de pedidos todavia no esta implementada.
-        modificarPedidoButton.setDisable(true);
+        modificarPedidoButton.disableProperty().bind(
+                tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
 
         cargarPedidos();
     }
@@ -177,6 +186,14 @@ public class PedidoController
         tablaProductos.setItems(productos);
 
         cargarProductos();
+
+        colClienteId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        colClienteNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
+        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
+        cargarClientes();
     }
 
     private void cargarPedidos()
@@ -198,21 +215,20 @@ public class PedidoController
         }
     }
 
-    /**
-     * Busca un cliente por su ID o por su correo. Retorna null si no existe.
-     */
-    private Cliente buscarCliente(String texto)
+    private void cargarClientes()
     {
-        List<Cliente> clientes = clienteDao.listarTodos();
-        if (clientes == null)
+        try
         {
-            return null;
+            List<Cliente> clientes = clienteDao.listarTodos();
+            if (clientes != null)
+            {
+                tablaClientes.getItems().setAll(clientes);
+            }
         }
-
-        return clientes.stream()
-                .filter(c -> String.valueOf(c.getId()).equals(texto) || c.getCorreo().equalsIgnoreCase(texto))
-                .findFirst()
-                .orElse(null);
+        catch (Exception e)
+        {
+            mostrarErrorCarga(e);
+        }
     }
 
     private void cargarProductos()
@@ -246,23 +262,41 @@ public class PedidoController
             FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "agregarPedidoView.fxml"));
             Parent root = loader.load();
 
-            PedidoController formulario = loader.getController();
-
-            Stage nuevaVentana = new Stage();
-            formulario.ventana = nuevaVentana;
-
-            nuevaVentana.setTitle("Agregar Pedido");
-            nuevaVentana.setScene(new Scene(root));
-            nuevaVentana.initOwner(tablaPedidos.getScene().getWindow());
-            nuevaVentana.initModality(Modality.WINDOW_MODAL);
-            nuevaVentana.showAndWait();
-
-            cargarPedidos();
+            mostrarVentana(loader.getController(), root, "Agregar Pedido");
         }
         catch (IOException e)
         {
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage());
         }
+    }
+
+    private void mostrarVentana(PedidoController formulario, Parent root, String titulo)
+    {
+        Stage nuevaVentana = new Stage();
+        formulario.ventana = nuevaVentana;
+
+        nuevaVentana.setTitle(titulo);
+        nuevaVentana.setScene(new Scene(root));
+        nuevaVentana.initOwner(tablaPedidos.getScene().getWindow());
+        nuevaVentana.initModality(Modality.WINDOW_MODAL);
+        nuevaVentana.showAndWait();
+
+        cargarPedidos();
+    }
+
+    @FXML
+    void onConfirmarCliente(ActionEvent event)
+    {
+        Cliente cliente = tablaClientes.getSelectionModel().getSelectedItem();
+
+        if (cliente == null)
+        {
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin seleccion", "Seleccione un cliente en la tabla.");
+            return;
+        }
+
+        clienteSeleccionado = cliente;
+        clienteLabel.setText("Cliente seleccionado: " + cliente.getNombre() + " (" + cliente.getRut() + ")");
     }
 
     /**
@@ -308,22 +342,10 @@ public class PedidoController
     @FXML
     void onAgregarPedido(ActionEvent event)
     {
-        Cliente cliente;
-
-        try
-        {
-            cliente = buscarCliente(idClienteField.getText().trim());
-        }
-        catch (Exception e)
-        {
-            mostrarErrorCarga(e);
-            return;
-        }
-
-        if (cliente == null || productosPedido.isEmpty())
+        if (clienteSeleccionado == null || productosPedido.isEmpty())
         {
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar el Pedido",
-                    "Ingrese un cliente existente y agregue al menos un producto.");
+                    "Confirme un cliente y agregue al menos un producto.");
             return;
         }
 
@@ -338,7 +360,7 @@ public class PedidoController
         {
             Pedido pedido = new Pedido(
                     null,
-                    cliente.getId(),
+                    clienteSeleccionado.getId(),
                     new ArrayList<>(productosPedido),
                     LocalDate.now(),
                     "Procesando"
@@ -360,7 +382,50 @@ public class PedidoController
     @FXML
     void onModificarPedido(ActionEvent event)
     {
-        // Pendiente. La vista lo referencia, el boton esta deshabilitado.
+        Pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null)
+        {
+            return;
+        }
+
+        try
+        {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "modificarPedidoView.fxml"));
+            Parent root = loader.load();
+
+            PedidoController formulario = loader.getController();
+            formulario.cargarEstado(seleccionado);
+
+            mostrarVentana(formulario, root, "Modificar Pedido");
+        }
+        catch (IOException e)
+        {
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage());
+        }
+    }
+
+    private void cargarEstado(Pedido pedido)
+    {
+        pedidoEnEdicion = pedido;
+        estadoBox.getItems().setAll(pedido.ESTADOS_DISPONIBLES);
+        estadoBox.getItems().remove("En espera");
+        estadoBox.setValue(pedido.getEstado());
+    }
+
+    @FXML
+    void onGuardarEstado(ActionEvent event)
+    {
+        if (!pedidoDao.getConectado())
+        {
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos",
+                    "Error de conexion, no se pudieron guardar los cambios.");
+            return;
+        }
+
+        pedidoEnEdicion.setEstado(estadoBox.getValue());
+        pedidoDao.actualizar(pedidoEnEdicion);
+        ventana.close();
     }
 
     @FXML

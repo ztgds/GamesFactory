@@ -12,11 +12,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="514.0" prefWidth="855.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.ClienteController">
+<BorderPane prefHeight="700.0" prefWidth="1115.0" VBox.vgrow="ALWAYS" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.ClienteController">
    <center>
-      <AnchorPane prefHeight="514.0" prefWidth="550.0" BorderPane.alignment="CENTER">
-         <children>
-            <VBox fillWidth="false" layoutX="3.0" layoutY="9.0" prefHeight="499.0" prefWidth="855.0" spacing="5.0">
+            <VBox spacing="5.0">
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="234.0">
                      <children>
@@ -27,7 +25,7 @@
                         </Label>
                      </children>
                   </VBox>
-                  <TableView fx:id="tablaClientes" prefHeight="353.0" prefWidth="848.0">
+                  <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS" prefHeight="353.0" prefWidth="848.0">
                      <columns>
                         <TableColumn fx:id="colId" prefWidth="57.0" text="ID" />
                         <TableColumn fx:id="colRut" prefWidth="101.66665649414062" text="RUT" />
@@ -61,7 +59,5 @@
                   <Insets />
                </opaqueInsets>
             </VBox>
-         </children>
-      </AnchorPane>
    </center>
 </BorderPane>
