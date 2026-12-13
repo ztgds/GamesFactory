@@ -123,16 +123,20 @@ public class PedidoDaoMySql implements PedidoDao
                 ps.setInt(1, pedido.getIdCliente());
                 ps.setObject(2, pedido.getFecha());
                 ps.setString(3, pedido.getEstado());
-                ps.setInt(4, pedido.getCantidad());
+                ps.setInt(4, pedido.getPrecioFinal());
                 ps.executeUpdate();
 
-                try (ResultSet rsKeys = ps.getGeneratedKeys())
+                try (ResultSet key = ps.getGeneratedKeys())
                 {
-                    idPedidoGenerado = rsKeys.getInt(1);
+                    if (!key.next())
+                    {
+                        throw new SQLException("No se pudo obtener el ID generado.");
+                    }
+                    idPedidoGenerado = key.getInt(1);
                 }
             }
 
-            if (idPedidoGenerado == null || pedido.getProductos() == null || pedido.getProductos().isEmpty())
+            if (pedido.getProductos() == null || pedido.getProductos().isEmpty())
             {
                 throw new SQLException("Id generado vacio o Lista vacia.");
             }
@@ -143,7 +147,7 @@ public class PedidoDaoMySql implements PedidoDao
                 {
                     psDet.setInt(1, idPedidoGenerado);
                     psDet.setInt(2, producto.getId());
-                    psDet.setInt(3, producto.getStock());
+                    psDet.setInt(3, 1);
                     psDet.setInt(4, producto.getPrecioFinal());
                     psDet.addBatch();
                 }
@@ -204,7 +208,7 @@ public class PedidoDaoMySql implements PedidoDao
 
         Cliente cliente = new Cliente(
                 rs.getInt("cliente_id"),
-                rs.getString("rut") + rs.getString("dv_rut"),
+                rs.getString("rut") + "-" + rs.getString("dv_rut"),
                 rs.getString("cliente_nombre"),
                 rs.getString("correo"),
                 rs.getInt("telefono"),

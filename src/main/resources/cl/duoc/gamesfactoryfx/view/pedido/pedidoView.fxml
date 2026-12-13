@@ -29,7 +29,7 @@
                   </VBox>
                   <TableView fx:id="tablaPedidos" prefHeight="356.0" prefWidth="840.0">
                      <columns>
-                        <TableColumn fx:id="colId" prefWidth="44.333343505859375" text="ID" />
+                        <TableColumn fx:id="colIdPedido" prefWidth="44.333343505859375" text="ID" />
                         <TableColumn fx:id="colCliente" prefWidth="130.0" text="Cliente Asociado" />
                         <TableColumn fx:id="colProductos" prefWidth="171.0" text="Productos" />
                         <TableColumn fx:id="colFechas" prefWidth="110.0" text="Fecha" />
