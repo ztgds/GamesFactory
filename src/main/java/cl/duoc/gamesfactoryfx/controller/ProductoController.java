@@ -45,6 +45,9 @@ public class ProductoController
     private TableColumn<Producto, Boolean> colEspecial;
 
     @FXML
+    private TableColumn<Producto, String> colEstado;
+
+    @FXML
     private TableColumn<Producto, Integer> colId;
 
     @FXML
@@ -143,6 +146,7 @@ public class ProductoController
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precioFinal"));
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colUsado.setCellValueFactory(new PropertyValueFactory<>("usado"));
         colEspecial.setCellValueFactory(new PropertyValueFactory<>("edicionEspecial"));
         colAdicional.setCellValueFactory(new PropertyValueFactory<>("informacionAdicional"));
@@ -217,9 +221,11 @@ public class ProductoController
     {
         try
         {
+            productoDao.actualizarEstados();
             List<Producto> productos = productoDao.listarTodos();
             if (productos != null)
             {
+                productos.forEach(p -> p.calcularStock(productos));
                 datos.setAll(productos);
             }
         }
@@ -342,6 +348,7 @@ public class ProductoController
         skuField.setText(producto.getSkuSufijo());
         precioField.setText(String.valueOf(producto.getPrecioBase()));
         stockField.setText(String.valueOf(producto.getStock()));
+        stockField.setDisable(true);
         usadoCheck.setSelected(producto.getUsado());
         especialCheck.setSelected(producto.getEdicionEspecial());
 
@@ -362,6 +369,10 @@ public class ProductoController
         {
             Integer tipo = getTipoFromString(tipoBox.getValue().toString());
             Integer stock = Integer.parseInt(stockField.getText().trim());
+            if (stock < 1)
+            {
+                throw new IllegalArgumentException("El stock debe ser al menos 1.");
+            }
 
             producto = switch (tipo)
             {
@@ -409,7 +420,7 @@ public class ProductoController
             }
 
             // Agrega el mismo producto con su SKU correspondiente segun su stock.
-            for (int i = 0; i <= stock; i++)
+            for (int i = 0; i < stock; i++)
             {
                 productoDao.insertar(producto);
             }
@@ -483,6 +494,7 @@ public class ProductoController
                 return;
             }
 
+            producto.setEstado(productoEnEdicion.getEstado());
             productoDao.actualizar(producto);
 
             cargarProductos();
@@ -505,7 +517,9 @@ public class ProductoController
     private void eliminarProducto()
     {
         List<Producto> seleccionados = new ArrayList<>(tablaProductos.getSelectionModel().getSelectedItems());
-        seleccionados.stream().filter(Objects::nonNull).forEach(p -> productoDao.eliminar(p.getId()));
+        seleccionados.removeIf(Objects::isNull);
+        boolean enPedido = seleccionados.removeIf(p -> !p.getEstado().equals("Disponible"));
+        seleccionados.forEach(p -> productoDao.eliminar(p.getId()));
 
         if (!productoDao.getConectado())
         {
@@ -515,6 +529,11 @@ public class ProductoController
 
         cargarProductos();
         limpiarFormulario();
+
+        if (enPedido)
+        {
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "No se pudo eliminar", "No se puede eliminar un producto que esta en un pedido");
+        }
     }
 
     private void limpiarFormulario()

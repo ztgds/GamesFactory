@@ -258,6 +258,36 @@ public class ProductoDaoMySql implements ProductoDao
         }
     }
 
+    @Override
+    public void actualizarEstados()
+    {
+        final String sql = """
+            UPDATE producto p
+            LEFT JOIN detalle_pedido d ON d.producto_id = p.id
+            LEFT JOIN (
+                SELECT p2.sku FROM producto p2
+                LEFT JOIN detalle_pedido d2 ON d2.producto_id = p2.id
+                GROUP BY p2.sku
+                HAVING COUNT(*) = COUNT(d2.id)
+            ) agotados ON agotados.sku = p.sku
+            SET p.estado = CASE
+                WHEN d.id IS NULL THEN 'Disponible'
+                WHEN agotados.sku IS NULL THEN 'No disponible'
+                ELSE 'Agotado'
+            END
+            """;
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
+            ps.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /**
      * Crea y retorna un producto en base al resultado de los datos dentro de la base de datos.
      */
@@ -298,6 +328,8 @@ public class ProductoDaoMySql implements ProductoDao
             }
             default -> throw new SQLException("Tipo de producto desconocido: " + idTipo);
         };
+
+        producto.setEstado(rs.getString("estado"));
 
         return producto;
     }

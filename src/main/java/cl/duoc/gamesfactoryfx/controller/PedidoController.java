@@ -235,11 +235,12 @@ public class PedidoController
     {
         try
         {
+            productoDao.actualizarEstados();
             List<Producto> lista = productoDao.listarTodos();
             if (lista != null)
             {
-                // Solo se ofrecen productos con stock.
-                productos.setAll(lista.stream().filter(p -> p.getStock() > 0).toList());
+                lista.forEach(p -> p.calcularStock(lista));
+                productos.setAll(lista.stream().filter(p -> p.getEstado().equals("Disponible")).toList());
             }
         }
         catch (Exception e)
@@ -367,6 +368,7 @@ public class PedidoController
             );
 
             pedidoDao.insertar(pedido);
+            productoDao.actualizarEstados();
 
             if (ventana != null)
             {
@@ -446,6 +448,7 @@ public class PedidoController
         }
 
         pedidoDao.eliminar(seleccionado.getId());
+        productoDao.actualizarEstados();
         idField.clear();
         cargarPedidos();
     }

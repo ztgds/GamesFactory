@@ -13,4 +13,5 @@ public interface ProductoDao {
     Producto buscarPorId(int id);
     List<Producto> buscarPorSku(String sku);
     Boolean getConectado();
+    void actualizarEstados();
 }

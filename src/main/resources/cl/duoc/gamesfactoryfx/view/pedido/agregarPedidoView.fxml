@@ -10,57 +10,57 @@
 <?import javafx.scene.text.Font?>
 
 <VBox prefHeight="660.0" prefWidth="1000.0" spacing="6.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.PedidoController">
-   <padding>
-      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-   </padding>
-   <children>
-      <Label text="Añadir Nuevo Pedido">
-         <font>
-            <Font size="16.0" />
-         </font>
-      </Label>
-      <Label text="Cliente Asociado" />
-      <Label fx:id="clienteLabel" text="Cliente seleccionado: ninguno" />
-      <TableView fx:id="tablaClientes" minHeight="100.0" prefHeight="160.0">
-         <columns>
-            <TableColumn fx:id="colClienteId" prefWidth="40" text="ID" />
-            <TableColumn fx:id="colRut" prefWidth="100" text="RUT" />
-            <TableColumn fx:id="colClienteNombre" prefWidth="180" text="Nombre" />
-            <TableColumn fx:id="colCorreo" prefWidth="200" text="Correo" />
-            <TableColumn fx:id="colTelefono" prefWidth="100" text="Telefono" />
-            <TableColumn fx:id="colDireccion" prefWidth="220" text="Direccion" />
-         </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
-      </TableView>
-      <HBox alignment="CENTER_LEFT" prefHeight="41.0" prefWidth="980.0">
-         <children>
-            <Button mnemonicParsing="false" onAction="#onConfirmarCliente" prefWidth="293.0" style="-fx-background-color: #4271FD;" text="Asociar Cliente Seleccionado" textFill="WHITE" />
-         </children>
-      </HBox>
-      <Label text="Productos Asociados" />
-      <TableView fx:id="tablaProductos" prefHeight="260.0" VBox.vgrow="ALWAYS">
-         <columns>
-                       <TableColumn fx:id="colId" editable="false" prefWidth="30.0" text="ID" />
-                       <TableColumn fx:id="colNombre" editable="false" prefWidth="154.0" text="Nombre" />
-                       <TableColumn fx:id="colSku" editable="false" prefWidth="69.0" text="SKU" />
-                       <TableColumn fx:id="colTipo" editable="false" prefWidth="86.0" text="Tipo" />
-                       <TableColumn fx:id="colPrecio" editable="false" prefWidth="72.0" text="Precio" />
-                       <TableColumn fx:id="colStock" editable="false" prefWidth="69.0" text="Stock" />
-                       <TableColumn fx:id="colUsado" editable="false" prefWidth="49.0" text="Usado" />
-                       <TableColumn fx:id="colEspecial" editable="false" prefWidth="99.0" text="Edicion Especial" />
-                       <TableColumn fx:id="colAdicional" editable="false" prefWidth="169.0" text="Informacion Adicional" />
-                    </columns>
-                    <columnResizePolicy>
-                       <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                    </columnResizePolicy>
-      </TableView>
-      <HBox alignment="CENTER" prefHeight="30.0" prefWidth="980.0" spacing="400.0">
-         <children>
-            <Button fx:id="agregarProductoButton" mnemonicParsing="false" onAction="#onAgregarProducto" prefHeight="25.0" prefWidth="268.0" style="-fx-background-color: #4271FD;" text="Agregar Productos seleccionados a pedido" textFill="WHITE" />
-            <Button fx:id="agregarPedidoButton" mnemonicParsing="false" onAction="#onAgregarPedido" prefHeight="25.0" prefWidth="280.0" style="-fx-background-color: #4CBB16;" text="Agregar Pedido" textFill="WHITE" />
-         </children>
-      </HBox>
-   </children>
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <children>
+        <Label text="Añadir Nuevo Pedido">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Label text="Cliente Asociado" />
+        <Label fx:id="clienteLabel" text="Cliente seleccionado: ninguno" />
+        <TableView fx:id="tablaClientes" minHeight="100.0" prefHeight="160.0">
+            <columns>
+                <TableColumn fx:id="colClienteId" prefWidth="40" text="ID" />
+                <TableColumn fx:id="colRut" prefWidth="100" text="RUT" />
+                <TableColumn fx:id="colClienteNombre" prefWidth="180" text="Nombre" />
+                <TableColumn fx:id="colCorreo" prefWidth="200" text="Correo" />
+                <TableColumn fx:id="colTelefono" prefWidth="100" text="Telefono" />
+                <TableColumn fx:id="colDireccion" prefWidth="220" text="Direccion" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+        <HBox alignment="CENTER_LEFT" prefHeight="41.0" prefWidth="980.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#onConfirmarCliente" prefWidth="293.0" style="-fx-background-color: #4271FD;" text="Asociar Cliente Seleccionado" textFill="WHITE" />
+            </children>
+        </HBox>
+        <Label text="Productos Asociados" />
+        <TableView fx:id="tablaProductos" prefHeight="260.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" editable="false" prefWidth="30.0" text="ID" />
+                <TableColumn fx:id="colNombre" editable="false" prefWidth="154.0" text="Nombre" />
+                <TableColumn fx:id="colSku" editable="false" prefWidth="69.0" text="SKU" />
+                <TableColumn fx:id="colTipo" editable="false" prefWidth="86.0" text="Tipo" />
+                <TableColumn fx:id="colPrecio" editable="false" prefWidth="72.0" text="Precio" />
+                <TableColumn fx:id="colStock" editable="false" prefWidth="69.0" text="Stock" />
+                <TableColumn fx:id="colUsado" editable="false" prefWidth="49.0" text="Usado" />
+                <TableColumn fx:id="colEspecial" editable="false" prefWidth="99.0" text="Edicion Especial" />
+                <TableColumn fx:id="colAdicional" editable="false" prefWidth="169.0" text="Informacion Adicional" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+        <HBox alignment="CENTER" prefHeight="30.0" prefWidth="980.0" spacing="400.0">
+            <children>
+                <Button fx:id="agregarProductoButton" mnemonicParsing="false" onAction="#onAgregarProducto" prefHeight="25.0" prefWidth="268.0" style="-fx-background-color: #4271FD;" text="Agregar Productos seleccionados a pedido" textFill="WHITE" />
+                <Button fx:id="agregarPedidoButton" mnemonicParsing="false" onAction="#onAgregarPedido" prefHeight="25.0" prefWidth="280.0" style="-fx-background-color: #4CBB16;" text="Agregar Pedido" textFill="WHITE" />
+            </children>
+        </HBox>
+    </children>
 </VBox>

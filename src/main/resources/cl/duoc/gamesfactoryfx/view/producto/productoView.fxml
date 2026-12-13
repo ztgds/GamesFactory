@@ -33,6 +33,7 @@
                         <TableColumn fx:id="colTipo" editable="false" prefWidth="84.0" text="Tipo" />
                         <TableColumn fx:id="colPrecio" editable="false" prefWidth="74.0" text="Precio" />
                         <TableColumn fx:id="colStock" editable="false" prefWidth="63.0" text="Stock" />
+                        <TableColumn fx:id="colEstado" editable="false" prefWidth="100.0" text="Estado" />
                         <TableColumn fx:id="colUsado" editable="false" prefWidth="49.0" text="Usado" />
                         <TableColumn fx:id="colEspecial" editable="false" prefWidth="99.0" text="Edicion Especial" />
                         <TableColumn fx:id="colAdicional" editable="false" prefWidth="183.0" text="Informacion Adicional" />

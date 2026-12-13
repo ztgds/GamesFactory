@@ -127,7 +127,7 @@ public abstract class Producto implements IPrecioCalculable {
 
     // Los estados que puede tener
     public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(
-        List.of("Disponible", "Agotado")
+        List.of("Disponible", "Agotado", "No disponible")
     );
 
     private Integer stock;
@@ -143,14 +143,29 @@ public abstract class Producto implements IPrecioCalculable {
         this.stock = stock;
     }
 
+    public void calcularStock(List<Producto> productos) {
+        setStock(productos.stream()
+            .filter(p -> p.getSku().equals(getSku()) && p.getEstado().equals("Disponible"))
+            .toList()
+            .size());
+    }
+
     // Estado actual
-    public String estado;
+    private String estado;
     public String getEstado() {
         if (estado == null || estado.isBlank()) {
             estado = (stock > 0 ? ESTADOS_DISPONIBLES.get(0) : ESTADOS_DISPONIBLES.get(1));
         }
 
         return estado;
+    }
+
+    public void setEstado(String estado) {
+        if (!ESTADOS_DISPONIBLES.contains(estado)) {
+            throw new IllegalArgumentException("Estado '" + estado + "' invalido.\nSolo se admiten: " + ESTADOS_DISPONIBLES);
+        }
+
+        this.estado = estado;
     }
 
     // Cuanto vale al final, precio base, sube si es edicion especial, baja si esta usado
