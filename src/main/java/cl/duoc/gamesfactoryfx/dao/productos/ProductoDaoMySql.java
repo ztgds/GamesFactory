@@ -88,6 +88,35 @@ public class ProductoDaoMySql implements ProductoDao
     }
 
     @Override
+    public List<Producto> buscarPorSku(String sku)
+    {
+        final String sql = consulta + " WHERE p.sku = ?";
+        List<Producto> productos = new ArrayList<>();
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
+            ps.setString(1, sku);
+
+            try (ResultSet rs = ps.executeQuery())
+            {
+                conectado = true;
+
+                if (rs.next())
+                {
+                    productos.add(mapProducto(rs));
+                }
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return !productos.isEmpty() ? productos : null;
+    }
+
+    @Override
     public void insertar(Producto producto)
     {
         String sql = (""

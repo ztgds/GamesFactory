@@ -380,6 +380,7 @@ public class ProductoController
         try
         {
             Integer tipo = getTipoFromString(tipoBox.getValue().toString());
+            Integer stock = Integer.parseInt(stockField.getText().trim());
 
             producto = switch (tipo)
             {
@@ -388,7 +389,7 @@ public class ProductoController
                         nombreField.getText().trim(),
                         skuField.getText().trim(),
                         Integer.parseInt(precioField.getText().trim()),
-                        Integer.parseInt(stockField.getText().trim()),
+                        stock,
                         usadoCheck.isSelected(),
                         especialCheck.isSelected()
                 );
@@ -397,7 +398,7 @@ public class ProductoController
                         nombreField.getText().trim(),
                         skuField.getText().trim(),
                         Integer.parseInt(precioField.getText().trim()),
-                        Integer.parseInt(stockField.getText().trim()),
+                        stock,
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
                         Plataforma.get(plataformaField.getText().trim(), plataformas)
@@ -407,7 +408,7 @@ public class ProductoController
                         nombreField.getText().trim(),
                         skuField.getText().trim(),
                         Integer.parseInt(precioField.getText().trim()),
-                        Integer.parseInt(stockField.getText().trim()),
+                        stock,
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
                         Plataforma.get(plataformaField.getText().trim(), plataformas)
@@ -426,7 +427,11 @@ public class ProductoController
                 return;
             }
 
-            productoDao.insertar(producto);
+            // Agrega el mismo producto con su SKU correspondiente segun su stock.
+            for (int i = 0; i <= stock; i++)
+            {
+                productoDao.insertar(producto);
+            }
 
             cargarProductos();
             limpiarFormulario();

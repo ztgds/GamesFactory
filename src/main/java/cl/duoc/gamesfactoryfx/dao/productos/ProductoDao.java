@@ -11,6 +11,6 @@ public interface ProductoDao {
     void actualizar(Producto producto);
     void eliminar(int id);
     Producto buscarPorId(int id);
-
+    List<Producto> buscarPorSku(String sku);
     Boolean getConectado();
 }
