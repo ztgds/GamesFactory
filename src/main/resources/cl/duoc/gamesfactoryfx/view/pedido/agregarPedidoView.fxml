@@ -3,15 +3,13 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" prefHeight="660.0" prefWidth="1000.0" spacing="6.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.PedidoController">
+<VBox prefHeight="660.0" prefWidth="1000.0" spacing="6.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.PedidoController">
    <padding>
       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
    </padding>
@@ -22,6 +20,7 @@
          </font>
       </Label>
       <Label text="Cliente Asociado" />
+      <Label fx:id="clienteLabel" text="Cliente seleccionado: ninguno" />
       <TableView fx:id="tablaClientes" minHeight="100.0" prefHeight="160.0">
          <columns>
             <TableColumn fx:id="colClienteId" prefWidth="40" text="ID" />
@@ -35,9 +34,12 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button mnemonicParsing="false" onAction="#onConfirmarCliente" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Confirmar Cliente" textFill="WHITE" />
-      <Label fx:id="clienteLabel" text="Cliente seleccionado: ninguno" />
-      <Label text="Producto Asociado" />
+      <HBox alignment="CENTER_LEFT" prefHeight="41.0" prefWidth="980.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#onConfirmarCliente" prefWidth="293.0" style="-fx-background-color: #4271FD;" text="Asociar Cliente Seleccionado" textFill="WHITE" />
+         </children>
+      </HBox>
+      <Label text="Productos Asociados" />
       <TableView fx:id="tablaProductos" prefHeight="260.0" VBox.vgrow="ALWAYS">
          <columns>
                        <TableColumn fx:id="colId" editable="false" prefWidth="30.0" text="ID" />
@@ -54,7 +56,11 @@
                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
       </TableView>
-      <Button fx:id="agregarProductoButton" mnemonicParsing="false" onAction="#onAgregarProducto" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Producto a pedido" textFill="WHITE" />
-      <Button fx:id="agregarPedidoButton" mnemonicParsing="false" onAction="#onAgregarPedido" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Pedido" textFill="WHITE" />
+      <HBox alignment="CENTER" prefHeight="30.0" prefWidth="980.0" spacing="400.0">
+         <children>
+            <Button fx:id="agregarProductoButton" mnemonicParsing="false" onAction="#onAgregarProducto" prefHeight="25.0" prefWidth="268.0" style="-fx-background-color: #4271FD;" text="Agregar Productos seleccionados a pedido" textFill="WHITE" />
+            <Button fx:id="agregarPedidoButton" mnemonicParsing="false" onAction="#onAgregarPedido" prefHeight="25.0" prefWidth="280.0" style="-fx-background-color: #4CBB16;" text="Agregar Pedido" textFill="WHITE" />
+         </children>
+      </HBox>
    </children>
 </VBox>
