@@ -207,8 +207,6 @@ public class ProductoController
             {
                 this.plataformas.addAll(plataformas);
             }
-
-            System.out.println(plataformas);
         }
         catch (Exception e)
         {
