@@ -47,7 +47,7 @@ public class ProductoController
     private TableColumn<Producto, String> colNombre;
 
     @FXML
-    private TableColumn<Producto, String> colPlataforma;
+    private TableColumn<Producto, String> colAdicional;
 
     @FXML
     private TableColumn<Producto, Integer> colPrecio;
@@ -116,11 +116,11 @@ public class ProductoController
     @FXML
     public void initialize()
     {
+        cargarPlataformas();
+
         // FORMULARIO
         if (tipoBox != null)
         {
-            System.out.println("Que");
-
             tipoBox.setItems(FXCollections.observableArrayList("Consola", "Juego", "Accesorio"));
         }
 
@@ -138,14 +138,9 @@ public class ProductoController
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
         colUsado.setCellValueFactory(new PropertyValueFactory<>("usado"));
         colEspecial.setCellValueFactory(new PropertyValueFactory<>("edicionEspecial"));
-
-        colPlataforma.setCellValueFactory(new PropertyValueFactory<>("plataforma"));
+        colAdicional.setCellValueFactory(new PropertyValueFactory<>("informacionAdicional"));
 
         tablaProductos.setItems(datos);
-
-
-
-
         Utilidades.restringirFieldIntegerPos(idField);
 
         // Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio.
@@ -181,7 +176,6 @@ public class ProductoController
             return fila;
         });
 
-        cargarPlataformas();
         cargarProductos();
         limpiarFormulario();
     }
@@ -195,6 +189,8 @@ public class ProductoController
             {
                 this.plataformas.addAll(plataformas);
             }
+
+            System.out.println(plataformas);
         }
         catch (Exception e)
         {
@@ -356,14 +352,13 @@ public class ProductoController
         productoEnEdicion = producto;
 
         nombreField.getText().trim();
-        tipoBox.getValue();
-        skuField.getText().trim();
+        tipoBox.setDisable(true);
         precioField.getText().trim();
         stockField.getText().trim();
 
         nombreField.setText(producto.getNombre());
         tipoBox.setValue(producto.getTipoString());
-        skuField.setText(producto.getSku());
+        skuField.setText(producto.getSkuSufijo());
         precioField.setText(String.valueOf(producto.getPrecioBase()));
         stockField.setText(String.valueOf(producto.getStock()));
         usadoCheck.setSelected(producto.getUsado());
@@ -405,7 +400,7 @@ public class ProductoController
                         Integer.parseInt(stockField.getText().trim()),
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.getByNombre(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaField.getText().trim(), plataformas)
                 );
                 case ProductoConstants.ID_TIPO_ACCESORIO -> new Accesorio(
                         null,
@@ -415,10 +410,15 @@ public class ProductoController
                         Integer.parseInt(stockField.getText().trim()),
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.getByNombre(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaField.getText().trim(), plataformas)
                 );
                 default -> null;
             };
+
+            if (producto instanceof IPoseePlataforma p && p.getPlataforma() == null)
+            {
+                throw new IllegalArgumentException("Plataforma no encontrada");
+            }
 
             if (!productoDao.getConectado())
             {
@@ -471,7 +471,7 @@ public class ProductoController
                         Integer.parseInt(stockField.getText().trim()),
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.getByNombre(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaField.getText().trim(), plataformas)
                 );
                 case ProductoConstants.ID_TIPO_ACCESORIO -> new Accesorio(
                         ID,
@@ -481,10 +481,15 @@ public class ProductoController
                         Integer.parseInt(stockField.getText().trim()),
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.getByNombre(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaField.getText().trim(), plataformas)
                 );
                 default -> null;
             };
+
+            if (producto instanceof IPoseePlataforma p && p.getPlataforma() == null)
+            {
+                throw new IllegalArgumentException("Plataforma no encontrada");
+            }
 
             if (!productoDao.getConectado())
             {

@@ -34,4 +34,10 @@ public class Juego extends Producto implements IPoseePlataforma {
     public String getTipoString() {
         return "Juego";
     }
+
+    // Retorna la plataforma del Juego
+    @Override
+    public String getInformacionAdicional() {
+        return informacionAdicional = getPlataforma().toString();
+    }
 }

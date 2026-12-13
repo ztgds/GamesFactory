@@ -45,11 +45,20 @@ public abstract class Producto implements IPrecioCalculable {
     /**
      * SKU del producto, unico a un modelo especifico de producto
      * Por ejemplo: PS4 = CON-004
-     * (No es unico al producto como el ID).
+     * (No es unico a la instancia del producto como el ID).
      */
     private String sku;
     public String getSku() {
         return sku;
+    }
+
+    /**
+     * Retorna el SKU sin su prefijo.
+     */
+    public String getSkuSufijo() {
+        Integer pos = getSku().indexOf("-");
+        String dv = (pos != -1 ? getSku().substring(pos + 1) : null);
+        return dv;
     }
 
     // Al guardar el SKU lo guarda con el prefijo del tipo (CON-, JGO-, etc)
@@ -155,6 +164,15 @@ public abstract class Producto implements IPrecioCalculable {
         return precioFinal = precio.intValue();
     }
 
+    /**
+     * Usado internamente por el programa para mostrar informacion adicional de una subclase
+     * (Como Plataforma para aquellos que lo implementen)
+     */
+    public String informacionAdicional;
+    public String getInformacionAdicional() {
+        return informacionAdicional = "";
+    }
+
     // Constructor
     public Producto(Integer id, String nombre, String sku, Integer precioBase, Integer stock, Boolean usado, Boolean edicionEspecial) {
         this.id = id;
@@ -168,4 +186,9 @@ public abstract class Producto implements IPrecioCalculable {
 
     // Cada tipo de producto tiene su propio prefijo de SKU
     public abstract String getPrefix();
+
+    @Override
+    public String toString() {
+        return getNombre() + " - (ID " + getId() + ") - (SKU: " + getSku() + ")";
+    }
 }

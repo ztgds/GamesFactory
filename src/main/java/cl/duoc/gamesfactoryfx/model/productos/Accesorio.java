@@ -37,4 +37,10 @@ public class Accesorio extends Producto implements IPoseePlataforma {
     public String getTipoString() {
         return "Accesorio";
     }
+
+    // Retorna la plataforma del Juego
+    @Override
+    public String getInformacionAdicional() {
+        return informacionAdicional = getPlataforma().toString();
+    }
 }

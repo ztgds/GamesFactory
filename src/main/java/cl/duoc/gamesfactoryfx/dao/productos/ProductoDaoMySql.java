@@ -5,15 +5,22 @@ import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.*;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ProductoDaoMySql implements ProductoDao
 {
+    final String consulta = """
+        SELECT p.id, p.id_tipo, p.nombre, p.sku, p.stock, p.estado,
+               p.precio_base, p.usado, p.edicion_especial,
+               plataforma.id AS plataforma_id, plataforma.nombre AS plataforma_nombre
+        FROM producto p
+        LEFT JOIN juego ON juego.id = p.id
+        LEFT JOIN accesorio ON accesorio.id = p.id
+        LEFT JOIN plataforma ON plataforma.id = COALESCE(juego.plataforma_id, accesorio.plataforma_id)
+        """;
+
     private Boolean conectado;
     public Boolean getConectado() {
         try (Connection con = DatabaseConnection.getConnection();)
@@ -31,7 +38,7 @@ public class ProductoDaoMySql implements ProductoDao
     {
         List<Producto> productos = new ArrayList<>();
 
-        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, precio_base, usado, edicion_especial FROM producto";
+        final String sql = consulta;
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -55,7 +62,7 @@ public class ProductoDaoMySql implements ProductoDao
     @Override
     public Producto buscarPorId(int id)
     {
-        final String sql = "SELECT id, id_tipo, nombre, sku, stock, estado, precio_base, usado, edicion_especial FROM producto FROM cliente WHERE id = ?";
+        final String sql = consulta + " WHERE p.id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
@@ -84,18 +91,17 @@ public class ProductoDaoMySql implements ProductoDao
     public void insertar(Producto producto)
     {
         String sql = (""
-                + "INSERT INTO producto (id_tipo, plataforma_id, nombre, sku, precio_base, stock, estado, usado, edicion_especial) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                + "INSERT INTO producto (id_tipo, nombre, sku, precio_base, stock, estado, usado, edicion_especial) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
         );
 
         try (Connection con = DatabaseConnection.getConnection();)
         {
             final Integer idGenerado;
 
-            try (PreparedStatement ps = con.prepareStatement(sql);)
+            try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS))
             {
                 ps.setInt(1, producto.getIdTipo());
-                //ps.setInt(1, producto.getPlataforma().getId());
                 ps.setString(2, producto.getNombre());
                 ps.setString(3, producto.getSku());
                 ps.setInt(4, producto.getPrecioBase());
@@ -107,13 +113,12 @@ public class ProductoDaoMySql implements ProductoDao
 
                 try (ResultSet key = ps.getGeneratedKeys())
                 {
+                    if (!key.next())
+                    {
+                        throw new SQLException("No se pudo obtener el ID generado.");
+                    }
                     idGenerado = key.getInt(1);
                 }
-            }
-
-            if (idGenerado == null)
-            {
-                throw new SQLException("No se pudo obtener el ID generado.");
             }
 
             // Juego
@@ -136,6 +141,16 @@ public class ProductoDaoMySql implements ProductoDao
                     psAccesorio.setInt(1, idGenerado);
                     psAccesorio.setInt(2, accesorio.getPlataforma().getId());
                     psAccesorio.executeUpdate();
+                }
+            }
+            // Consola
+            else if (producto instanceof Consola)
+            {
+                String sqlConsola = "INSERT INTO consola (id) VALUES (?)";
+                try (PreparedStatement psConsola = con.prepareStatement(sqlConsola))
+                {
+                    psConsola.setInt(1, idGenerado);
+                    psConsola.executeUpdate();
                 }
             }
         }
@@ -222,7 +237,10 @@ public class ProductoDaoMySql implements ProductoDao
         Integer id = rs.getInt("id");
         Integer idTipo = rs.getInt("id_tipo");
         String nombre = rs.getString("nombre");
+
         String sku = rs.getString("sku");
+        sku = sku.substring(sku.indexOf('-') + 1);
+
         Integer precioBase = rs.getInt("precio_base");
         Integer stock = rs.getInt("stock");
         Boolean usado = rs.getBoolean("usado");

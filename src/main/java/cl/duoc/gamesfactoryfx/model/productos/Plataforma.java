@@ -40,7 +40,7 @@ public class Plataforma {
     /**
      * Buscar una plataforma por su id dentro de una lista de plataformas
      */
-    public static Plataforma getById(Integer id, ArrayList<Plataforma> plataformas) {
+    public static Plataforma get(Integer id, ArrayList<Plataforma> plataformas) {
         for (Plataforma plataforma : plataformas) {
             if (plataforma.getId().equals(id)) {
                 return plataforma;
@@ -53,7 +53,7 @@ public class Plataforma {
     /**
      * Buscar una plataforma por su nombre dentro de una lista de plataformas
      */
-    public static Plataforma getByNombre(String nombre, ArrayList<Plataforma> plataformas) {
+    public static Plataforma get(String nombre, ArrayList<Plataforma> plataformas) {
         for (Plataforma plataforma : plataformas) {
             if (plataforma.getNombre().equals(nombre)) {
                 return plataforma;
@@ -61,5 +61,10 @@ public class Plataforma {
         }
 
         return null;
+    }
+
+    @Override
+    public String toString() {
+        return this.getNombre() + " (ID " + ID + ")";
     }
 }
