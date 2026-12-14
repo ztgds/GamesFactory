@@ -136,8 +136,7 @@ public class Cliente {
         return telefono;
     }
     public void setTelefono(Integer telefono) {
-        if (telefono == null)
-        {
+        if (telefono == null) {
             throw new IllegalArgumentException("El telefono no puede estar vacio");
         }
 

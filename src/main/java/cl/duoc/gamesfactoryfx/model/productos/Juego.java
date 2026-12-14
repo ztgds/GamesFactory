@@ -8,7 +8,10 @@ import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
  * hereda atributos y metodos de Producto, agregando plataforma compatible.
  */
 public class Juego extends Producto implements IPoseePlataforma {
-    public Plataforma plataforma;
+    /**
+     * Plataforma compatible con el juego
+     */
+    private Plataforma plataforma;
     @Override
     public Plataforma getPlataforma() {
         return plataforma;
@@ -38,6 +41,6 @@ public class Juego extends Producto implements IPoseePlataforma {
     // Retorna la plataforma del Juego
     @Override
     public String getInformacionAdicional() {
-        return informacionAdicional = getPlataforma().toString();
+        return getPlataforma().toString();
     }
 }

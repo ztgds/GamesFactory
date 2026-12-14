@@ -44,6 +44,12 @@
                   </TableView>
                   <VBox prefHeight="45.0" prefWidth="897.0" spacing="2.0">
                      <children>
+                        <Label text="Busca productos" />
+                        <TextField fx:id="buscarField" promptText="Filtra en tiempo real por nombre, SKU, tipo o estado" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="45.0" prefWidth="897.0" spacing="2.0">
+                     <children>
                         <Label text="Seleccion por ID" />
                         <TextField fx:id="idField" promptText="Ingrese el ID aqui o seleccione el Producto a modificar en la tabla" />
                      </children>

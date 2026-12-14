@@ -1,9 +1,10 @@
 package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.Utilidades;
-import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDao;
 import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDaoMySql;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
+import cl.duoc.gamesfactoryfx.repository.ClienteRepository;
+import cl.duoc.gamesfactoryfx.repository.MySqlClienteRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -102,6 +103,11 @@ public class ClienteController {
      */
     private final ObservableList<Cliente> datos = FXCollections.observableArrayList();
 
+    // El controlador consume SOLO el Repository (capa que centraliza el
+    // acceso a datos). La implementacion concreta del DAO se inyecta aqui,
+    // de modo que la logica no depende de como se guardan los datos.
+    private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql());
+  
     /**
      * Guarda el cliente que se esta editando
      */

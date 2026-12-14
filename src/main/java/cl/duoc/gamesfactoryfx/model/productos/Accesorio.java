@@ -11,7 +11,7 @@ public class Accesorio extends Producto implements IPoseePlataforma {
     /**
      * Plataforma compatible con el accesorio
      */
-    public Plataforma plataforma;
+    private Plataforma plataforma;
     @Override
     public Plataforma getPlataforma() {
         return plataforma;
@@ -38,9 +38,9 @@ public class Accesorio extends Producto implements IPoseePlataforma {
         return "Accesorio";
     }
 
-    // Retorna la plataforma del Juego
+    // Retorna la plataforma del Accesorio
     @Override
     public String getInformacionAdicional() {
-        return informacionAdicional = getPlataforma().toString();
+        return getPlataforma().toString();
     }
 }

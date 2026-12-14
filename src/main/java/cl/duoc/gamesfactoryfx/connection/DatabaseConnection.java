@@ -14,4 +14,20 @@ public class DatabaseConnection {
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
+
+    /**
+     * Cierra una conexion de forma segura.
+     * La usan los flujos que necesitan liberar el recurso de manera explicita;
+     * el resto usa try-with-resources y el SGBD la libera solo al salir del bloque.
+     */
+    public static void close(Connection con) {
+        if (con != null) {
+            try {
+                con.close();
+            }
+            catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 }

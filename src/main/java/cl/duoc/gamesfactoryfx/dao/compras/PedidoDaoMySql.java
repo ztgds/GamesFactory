@@ -125,7 +125,11 @@ public class PedidoDaoMySql implements PedidoDao
                 ps.setString(3, pedido.getEstado());
                 ps.setInt(4, pedido.getCantidad());
                 ps.setInt(5, pedido.getPrecioFinal());
-                ps.executeUpdate();
+                // Se verifica que la insercion del pedido afecto una fila
+                int filasAfectadas = ps.executeUpdate();
+                if (filasAfectadas < 1) {
+                    System.out.println("Advertencia: el insert del Pedido no afecto ninguna fila.");
+                }
 
                 try (ResultSet key = ps.getGeneratedKeys())
                 {
@@ -152,7 +156,11 @@ public class PedidoDaoMySql implements PedidoDao
                     psDet.setInt(4, producto.getPrecioFinal());
                     psDet.addBatch();
                 }
-                psDet.executeBatch();
+                // Se verifica que todas las filas del detalle se insertaron
+                int[] resultado = psDet.executeBatch();
+                if (resultado.length != pedido.getProductos().size()) {
+                    System.out.println("Advertencia: no se insertaron todos los detalles del pedido.");
+                }
             }
         }
         catch (SQLException e)
@@ -179,7 +187,10 @@ public class PedidoDaoMySql implements PedidoDao
             ps.setInt(4, pedido.getCantidad());
             ps.setInt(5, pedido.getPrecioFinal());
             ps.setInt(6, pedido.getId());
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: el update del Pedido " + pedido.getId() + " no afecto ninguna fila.");
+            }
         }
         catch (SQLException e)
         {
@@ -196,7 +207,10 @@ public class PedidoDaoMySql implements PedidoDao
              PreparedStatement ps = con.prepareStatement(sql))
         {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: no se encontro el Pedido " + id + " para eliminarlo.");
+            }
         }
         catch (SQLException e)
         {
