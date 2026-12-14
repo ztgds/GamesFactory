@@ -33,8 +33,7 @@ public class DashboardController
     private ArrayList<Button> botonesMenu = new ArrayList<>();
 
     @FXML
-    public void initialize()
-    {
+    public void initialize() {
         botonesMenu.addAll(List.of(pedidosButton, clientesButton, productosButton));
     }
 
@@ -43,34 +42,31 @@ public class DashboardController
      * @param fxml Vista a cargar
      * @param boton Boton que realiza la accion, usado para agregar feedback visual
      */
-    private void cargarVista(String fxml, Button boton)
-    {
-        try
-        {
-            if (!fxml.endsWith(".fxml"))
-            {
+    private void cargarVista(String fxml, Button boton) {
+
+        try {
+
+            if (!fxml.endsWith(".fxml")) {
                 fxml +=  ".fxml";
             }
 
             URL vista = getClass().getResource(RUTA_VISTAS + fxml);
 
-            if (vista == null)
-            {
+            if (vista == null) {
                 throw new IllegalArgumentException("Vista no encontrada: " + RUTA_VISTAS + fxml);
             }
 
             Parent vistaCargada = FXMLLoader.load(vista);
             vboxVista.getChildren().setAll(vistaCargada);
 
-            for (Button b : botonesMenu)
-            {
+            for (Button b : botonesMenu) {
+
                 Boolean bold = (b == boton);
 
                 b.setFont(Font.font(b.getFont().getFamily(), (bold ? FontWeight.BOLD : FontWeight.NORMAL), b.getFont().getSize()));
             }
         }
-        catch (IOException e)
-        {
+        catch (IOException e) {
             throw new RuntimeException("Error cargando la vista " + fxml, e);
         }
     }

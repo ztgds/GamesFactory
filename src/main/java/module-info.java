@@ -6,9 +6,9 @@ module cl.duoc.gamesfactoryfx {
     requires java.sql;
     requires java.desktop;
 
-  //  requires net.synedra.validatorfx;
-   // requires org.kordamp.ikonli.javafx;
-    //requires eu.hansolo.tilesfx;
+    // requires net.synedra.validatorfx;
+    // requires org.kordamp.ikonli.javafx;
+    // requires eu.hansolo.tilesfx;
 
     exports cl.duoc.gamesfactoryfx.model;
     opens cl.duoc.gamesfactoryfx.model to javafx.base;

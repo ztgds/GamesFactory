@@ -95,7 +95,11 @@ public class ClienteDaoMySql implements ClienteDao {
             ps.setString(4, cliente.getCorreo());
             ps.setInt(5, cliente.getTelefono());
             ps.setString(6, cliente.getDireccion());
-            ps.executeUpdate();
+            // Se verifica que la insercion realmente afecto una fila
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: el insert de Cliente no afecto ninguna fila.");
+            }
         }
         catch (SQLException e) {
             e.printStackTrace();
@@ -114,7 +118,10 @@ public class ClienteDaoMySql implements ClienteDao {
             ps.setInt(3, cliente.getTelefono());
             ps.setString(4, cliente.getDireccion());
             ps.setInt(5, cliente.getId());
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: el update del Cliente " + cliente.getId() + " no afecto ninguna fila.");
+            }
         }
         catch (SQLException e) {
             e.printStackTrace();
@@ -127,7 +134,10 @@ public class ClienteDaoMySql implements ClienteDao {
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: no se encontro el Cliente " + id + " para eliminarlo.");
+            }
         }
         catch (SQLException e) {
             e.printStackTrace();

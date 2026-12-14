@@ -138,7 +138,11 @@ public class ProductoDaoMySql implements ProductoDao
                 ps.setString(6, producto.getEstado());
                 ps.setBoolean(7, producto.getUsado());
                 ps.setBoolean(8, producto.getEdicionEspecial());
-                ps.executeUpdate();
+                // Se verifica que la insercion realmente afecto una fila
+                int filasAfectadas = ps.executeUpdate();
+                if (filasAfectadas < 1) {
+                    System.out.println("Advertencia: el insert del Producto no afecto ninguna fila.");
+                }
 
                 try (ResultSet key = ps.getGeneratedKeys())
                 {
@@ -158,7 +162,9 @@ public class ProductoDaoMySql implements ProductoDao
                 {
                     psJuego.setInt(1, idGenerado);
                     psJuego.setInt(2, juego.getPlataforma().getId());
-                    psJuego.executeUpdate();
+                    if (psJuego.executeUpdate() < 1) {
+                        System.out.println("Advertencia: no se inserto la fila hijo de juego.");
+                    }
                 }
             }
             // Accesorio
@@ -169,7 +175,9 @@ public class ProductoDaoMySql implements ProductoDao
                 {
                     psAccesorio.setInt(1, idGenerado);
                     psAccesorio.setInt(2, accesorio.getPlataforma().getId());
-                    psAccesorio.executeUpdate();
+                    if (psAccesorio.executeUpdate() < 1) {
+                        System.out.println("Advertencia: no se inserto la fila hijo de accesorio.");
+                    }
                 }
             }
             // Consola
@@ -179,7 +187,9 @@ public class ProductoDaoMySql implements ProductoDao
                 try (PreparedStatement psConsola = con.prepareStatement(sqlConsola))
                 {
                     psConsola.setInt(1, idGenerado);
-                    psConsola.executeUpdate();
+                    if (psConsola.executeUpdate() < 1) {
+                        System.out.println("Advertencia: no se inserto la fila hijo de consola.");
+                    }
                 }
             }
         }
@@ -211,7 +221,10 @@ public class ProductoDaoMySql implements ProductoDao
                 ps.setBoolean(7, producto.getUsado());
                 ps.setBoolean(8, producto.getEdicionEspecial());
                 ps.setInt(9, producto.getId());
-                ps.executeUpdate();
+                int filasAfectadas = ps.executeUpdate();
+                if (filasAfectadas < 1) {
+                    System.out.println("Advertencia: el update del Producto " + producto.getId() + " no afecto ninguna fila.");
+                }
             }
 
             // Producto de tipo Juego
@@ -250,7 +263,10 @@ public class ProductoDaoMySql implements ProductoDao
              PreparedStatement ps = con.prepareStatement(sql))
         {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: no se encontro el Producto " + id + " para eliminarlo.");
+            }
         }
         catch (SQLException e)
         {

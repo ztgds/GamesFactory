@@ -180,12 +180,12 @@ public abstract class Producto implements IPrecioCalculable {
     }
 
     /**
-     * Usado internamente por el programa para mostrar informacion adicional de una subclase
-     * (Como Plataforma para aquellos que lo implementen)
+     * Informacion adicional de una subclase (ej: la Plataforma para un
+     * Juego o un Accesorio). En la clase base no hay nada, se devuelve
+     * cadena vacia; cada subclase que lo tenga lo sobrecarga.
      */
-    public String informacionAdicional;
     public String getInformacionAdicional() {
-        return informacionAdicional = "";
+        return "";
     }
 
     // Constructor

@@ -1,12 +1,15 @@
 package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.Utilidades;
-import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDao;
 import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDaoMySql;
-import cl.duoc.gamesfactoryfx.dao.compras.PedidoDao;
 import cl.duoc.gamesfactoryfx.dao.compras.PedidoDaoMySql;
-import cl.duoc.gamesfactoryfx.dao.productos.ProductoDao;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
+import cl.duoc.gamesfactoryfx.repository.MySqlClienteRepository;
+import cl.duoc.gamesfactoryfx.repository.MySqlPedidoRepository;
+import cl.duoc.gamesfactoryfx.repository.MySqlProductoRepository;
+import cl.duoc.gamesfactoryfx.repository.ClienteRepository;
+import cl.duoc.gamesfactoryfx.repository.PedidoRepository;
+import cl.duoc.gamesfactoryfx.repository.ProductoRepository;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.compras.Pedido;
 import cl.duoc.gamesfactoryfx.model.productos.Producto;
@@ -79,9 +82,12 @@ public class PedidoController
     private Cliente clienteSeleccionado;
     private Pedido pedidoEnEdicion;
 
-    private final PedidoDao pedidoDao = new PedidoDaoMySql();
-    private final ProductoDao productoDao = new ProductoDaoMySql();
-    private final ClienteDao clienteDao = new ClienteDaoMySql();
+    // El controlador consume SOLO los Repositories (capa que centraliza el
+    // acceso a datos). Las implementaciones concretas de los DAO se inyectan
+    // aqui, de modo que la logica no depende de como se guardan los datos.
+    private final PedidoRepository pedidoDao = new MySqlPedidoRepository(new PedidoDaoMySql());
+    private final ProductoRepository productoDao = new MySqlProductoRepository(new ProductoDaoMySql());
+    private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql());
 
     private final ObservableList<Pedido> pedidos = FXCollections.observableArrayList();
     private final ObservableList<Producto> productos = FXCollections.observableArrayList();

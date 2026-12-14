@@ -2,10 +2,12 @@ package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 import cl.duoc.gamesfactoryfx.common.Utilidades;
-import cl.duoc.gamesfactoryfx.dao.plataforma.PlataformaDao;
 import cl.duoc.gamesfactoryfx.dao.plataforma.PlataformaDaoMySql;
-import cl.duoc.gamesfactoryfx.dao.productos.ProductoDao;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
+import cl.duoc.gamesfactoryfx.repository.MySqlPlataformaRepository;
+import cl.duoc.gamesfactoryfx.repository.MySqlProductoRepository;
+import cl.duoc.gamesfactoryfx.repository.PlataformaRepository;
+import cl.duoc.gamesfactoryfx.repository.ProductoRepository;
 import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.*;
@@ -13,6 +15,7 @@ import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -99,6 +102,9 @@ public class ProductoController
     private TextField skuField;
 
     @FXML
+    private TextField buscarField;
+
+    @FXML
     private TextField skuSeleccionField;
 
     @FXML
@@ -115,11 +121,15 @@ public class ProductoController
 
     private Stage ventana;
 
-    private final ProductoDao productoDao = new ProductoDaoMySql();
-    private final PlataformaDao plataformaDao = new PlataformaDaoMySql();
+    // El controlador consume SOLO los Repositories (capa que centraliza el
+    // acceso a datos). Las implementaciones concretas de los DAO se inyectan
+    // aqui, de modo que la logica no depende de como se guardan los datos.
+    private final ProductoRepository productoDao = new MySqlProductoRepository(new ProductoDaoMySql());
+    private final PlataformaRepository plataformaDao = new MySqlPlataformaRepository(new PlataformaDaoMySql());
 
     private final ObservableList<Producto> datos = FXCollections.observableArrayList();
     private final ArrayList<Plataforma> plataformas = new ArrayList<>();
+    private FilteredList<Producto> productosFiltrados;
 
     private Producto productoEnEdicion;
 
@@ -151,8 +161,26 @@ public class ProductoController
         colEspecial.setCellValueFactory(new PropertyValueFactory<>("edicionEspecial"));
         colAdicional.setCellValueFactory(new PropertyValueFactory<>("informacionAdicional"));
 
-        tablaProductos.setItems(datos);
+        // La tabla se respalda por una coleccion observable (datos) y un
+        // filtro que se recalcula con cada cambio del campo de busqueda,
+        // asi la vista se actualiza en tiempo real sin boton de confirmar.
+        productosFiltrados = new FilteredList<>(datos, p -> true);
+        tablaProductos.setItems(productosFiltrados);
         Utilidades.restringirFieldIntegerPos(idField);
+
+        // Filtro dinamico: actualiza la tabla con cada letra escriida.
+        if (buscarField != null)
+        {
+            buscarField.textProperty().addListener((obs, oldv, newv) ->
+            {
+                final String criterio = (newv == null ? "" : newv).trim().toLowerCase();
+                productosFiltrados.setPredicate(p ->
+                    criterio.isEmpty() || p.getNombre().toLowerCase().contains(criterio)
+                        || p.getSku().toLowerCase().contains(criterio)
+                        || p.getTipoString().toLowerCase().contains(criterio)
+                        || p.getEstado().toLowerCase().contains(criterio));
+            });
+        }
 
         ObservableList<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems();
         tablaProductos.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
@@ -546,6 +574,7 @@ public class ProductoController
 
         tablaProductos.getSelectionModel().clearSelection();
 
+        buscarField.clear();
         idField.clear();
         skuSeleccionField.clear();
     }
