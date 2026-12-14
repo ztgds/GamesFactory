@@ -31,4 +31,6 @@ module cl.duoc.gamesfactoryfx {
     opens cl.duoc.gamesfactoryfx.dao.compras to javafx.fxml;
     exports cl.duoc.gamesfactoryfx.dao.productos;
     opens cl.duoc.gamesfactoryfx.dao.productos to javafx.fxml;
+    exports cl.duoc.gamesfactoryfx.dao;
+    opens cl.duoc.gamesfactoryfx.dao to javafx.fxml;
 }

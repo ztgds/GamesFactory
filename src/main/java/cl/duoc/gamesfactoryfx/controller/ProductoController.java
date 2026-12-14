@@ -142,6 +142,15 @@ public class ProductoController
         if (tipoBox != null)
         {
             tipoBox.setItems(FXCollections.observableArrayList("Consola", "Juego", "Accesorio"));
+
+            tipoBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+                Boolean tienePlataforma = "Juego".equals(newVal) || "Accesorio".equals(newVal);
+                plataformaField.setDisable(!tienePlataforma);
+
+                if (tienePlataforma) {
+                    plataformaField.clear();
+                }
+            });
         }
 
         // VISTA DE TABLA
@@ -168,19 +177,16 @@ public class ProductoController
         tablaProductos.setItems(productosFiltrados);
         Utilidades.restringirFieldIntegerPos(idField);
 
-        // Filtro dinamico: actualiza la tabla con cada letra escriida.
-        if (buscarField != null)
+        // Filtro dinamico
+        buscarField.textProperty().addListener((obs, oldv, newv) ->
         {
-            buscarField.textProperty().addListener((obs, oldv, newv) ->
-            {
-                final String criterio = (newv == null ? "" : newv).trim().toLowerCase();
-                productosFiltrados.setPredicate(p ->
-                    criterio.isEmpty() || p.getNombre().toLowerCase().contains(criterio)
-                        || p.getSku().toLowerCase().contains(criterio)
-                        || p.getTipoString().toLowerCase().contains(criterio)
-                        || p.getEstado().toLowerCase().contains(criterio));
-            });
-        }
+            final String criterio = (newv == null ? "" : newv).trim().toLowerCase();
+            productosFiltrados.setPredicate(p ->
+                criterio.isEmpty() || p.getNombre().toLowerCase().contains(criterio)
+                    || p.getSku().toLowerCase().contains(criterio)
+                    || p.getTipoString().toLowerCase().contains(criterio)
+                    || p.getEstado().toLowerCase().contains(criterio));
+        });
 
         ObservableList<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems();
         tablaProductos.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
@@ -235,6 +241,8 @@ public class ProductoController
             {
                 this.plataformas.addAll(plataformas);
             }
+
+            System.out.println(plataformas);
         }
         catch (Exception e)
         {
@@ -314,7 +322,7 @@ public class ProductoController
 
             ProductoController formulario = loader.getController();
 
-            // Modificacion de cliente.
+            // Modificacion de producto.
             if (producto != null)
             {
                 formulario.cargarFormulario(producto);

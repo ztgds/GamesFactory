@@ -1,7 +1,9 @@
 package cl.duoc.gamesfactoryfx.dao.plataforma;
 
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.productos.Plataforma;
+import cl.duoc.gamesfactoryfx.dao.plataforma.PlataformaDao;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -20,7 +22,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
     }
 
     @Override
-    public List<Plataforma> listarTodos() {
+    public List<Plataforma> listarTodos() throws PersistenciaException {
         List<Plataforma> plataformas = new ArrayList<>();
         final String SQL = "SELECT id, nombre FROM plataforma";
 
@@ -39,14 +41,13 @@ public class PlataformaDaoMySql implements PlataformaDao {
         }
         catch (SQLException e) {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
-
-        return null;
     }
 
     // Busca una plataforma por su id
     @Override
-    public Plataforma buscarPorId(int id) {
+    public Plataforma buscarPorId(int id) throws PersistenciaException {
         final String SQL = "SELECT id, nombre FROM plataforma WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -66,6 +67,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
         }
         catch (SQLException e) {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return null;
@@ -73,7 +75,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
 
 
     @Override
-    public void insertar(Plataforma plataforma) {
+    public void insertar(Plataforma plataforma) throws PersistenciaException {
         final String SQL = "INSERT INTO plataforma(nombre) VALUES (?)";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -84,12 +86,13 @@ public class PlataformaDaoMySql implements PlataformaDao {
         }
         catch (SQLException e) {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     // Cambiar el nombre de una plataforma que ya existe
     @Override
-    public void actualizar(Plataforma plataforma) {
+    public void actualizar(Plataforma plataforma) throws PersistenciaException {
         String sql = "UPDATE plataforma SET nombre = ? WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -99,12 +102,13 @@ public class PlataformaDaoMySql implements PlataformaDao {
         }
         catch (SQLException e) {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     // Borrar una plataforma por su id
     @Override
-    public void eliminar(int id) {
+    public void eliminar(int id) throws PersistenciaException {
         String sql = "DELETE FROM plataforma WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -113,6 +117,7 @@ public class PlataformaDaoMySql implements PlataformaDao {
         }
         catch (SQLException e) {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 }

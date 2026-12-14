@@ -1,6 +1,7 @@
 package cl.duoc.gamesfactoryfx.dao.compras;
 
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDao;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
@@ -38,7 +39,7 @@ public class PedidoDaoMySql implements PedidoDao
     }
 
     @Override
-    public List<Pedido> listarTodos()
+    public List<Pedido> listarTodos() throws PersistenciaException
     {
         final String sql = """
             SELECT p.id, p.cliente_id, p.fecha_pedido, p.estado, p.total,
@@ -62,13 +63,14 @@ public class PedidoDaoMySql implements PedidoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return pedidos;
     }
 
     @Override
-    public Pedido buscarPorId(int id)
+    public Pedido buscarPorId(int id) throws PersistenciaException
     {
         final String s = """
             SELECT p.id, p.cliente_id, p.fecha_pedido, p.estado, p.total,
@@ -96,13 +98,14 @@ public class PedidoDaoMySql implements PedidoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return null;
     }
 
     @Override
-    public void insertar(Pedido pedido)
+    public void insertar(Pedido pedido) throws PersistenciaException
     {
         final String sqlPedido = """
                 INSERT INTO pedido (cliente_id, fecha_pedido, estado, total, valor)
@@ -166,11 +169,12 @@ public class PedidoDaoMySql implements PedidoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     @Override
-    public void actualizar(Pedido pedido)
+    public void actualizar(Pedido pedido) throws PersistenciaException
     {
         final String sql = """
                 UPDATE pedido
@@ -195,11 +199,12 @@ public class PedidoDaoMySql implements PedidoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     @Override
-    public void eliminar(int id)
+    public void eliminar(int id) throws PersistenciaException
     {
         final String sql = "DELETE FROM pedido WHERE id = ?";
 
@@ -215,6 +220,7 @@ public class PedidoDaoMySql implements PedidoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
@@ -263,6 +269,16 @@ public class PedidoDaoMySql implements PedidoDao
                     }
                 }
             }
+            catch (SQLException e)
+            {
+                e.printStackTrace();
+                throw new PersistenciaException(e.getMessage());
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return productos;

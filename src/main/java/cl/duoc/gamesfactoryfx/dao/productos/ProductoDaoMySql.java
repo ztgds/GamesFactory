@@ -2,6 +2,7 @@ package cl.duoc.gamesfactoryfx.dao.productos;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.*;
 
@@ -34,7 +35,7 @@ public class ProductoDaoMySql implements ProductoDao
     }
 
     @Override
-    public List<Producto> listarTodos()
+    public List<Producto> listarTodos() throws PersistenciaException
     {
         List<Producto> productos = new ArrayList<>();
 
@@ -54,13 +55,12 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
-
-        return null;
     }
 
     @Override
-    public Producto buscarPorId(int id)
+    public Producto buscarPorId(int id) throws PersistenciaException
     {
         final String sql = consulta + " WHERE p.id = ?";
 
@@ -82,13 +82,14 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return null;
     }
 
     @Override
-    public List<Producto> buscarPorSku(String sku)
+    public List<Producto> buscarPorSku(String sku) throws PersistenciaException
     {
         final String sql = consulta + " WHERE p.sku = ?";
         List<Producto> productos = new ArrayList<>();
@@ -111,13 +112,14 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return !productos.isEmpty() ? productos : null;
     }
 
     @Override
-    public void insertar(Producto producto)
+    public void insertar(Producto producto) throws PersistenciaException
     {
         String sql = (""
                 + "INSERT INTO producto (id_tipo, nombre, sku, precio_base, stock, estado, usado, edicion_especial) "
@@ -196,11 +198,12 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     @Override
-    public void actualizar(Producto producto)
+    public void actualizar(Producto producto) throws PersistenciaException
     {
         String sql = (""
                 + "UPDATE producto "
@@ -252,11 +255,12 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     @Override
-    public void eliminar(int id)
+    public void eliminar(int id) throws PersistenciaException
     {
         String sql = "DELETE FROM producto WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
@@ -271,6 +275,7 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 

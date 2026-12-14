@@ -99,6 +99,7 @@ public class PedidoController
     @FXML
     public void initialize()
     {
+        // La misma clase controla ambas vistas, cada una inyecta solo sus propios elementos.
         if (tablaPedidos != null)
         {
             iniciarTablaPedidos();
@@ -121,15 +122,19 @@ public class PedidoController
                 nombresClientes.getOrDefault(c.getValue().getIdCliente(), "Desconocido")));
 
         colProductos.setCellValueFactory(c -> new ReadOnlyStringWrapper(
-                c.getValue().getProductos().stream().map(Producto::getNombre).collect(Collectors.joining(", "))));
+                c.getValue().getProductos().stream()
+                        .map(Producto::getNombre)
+                        .collect(Collectors.joining(", "))));
 
         tablaPedidos.setItems(pedidos);
         Utilidades.restringirFieldIntegerPos(idField);
 
         // Selecciona el pedido cuyo ID se escribe en el campo.
         idField.textProperty().addListener((obs, oldv, newv) -> {
-            Pedido encontrado = pedidos.stream().filter(p -> String.valueOf(p.getId()).equals(newv))
-                    .findFirst().orElse(null);
+            Pedido encontrado = pedidos.stream()
+                    .filter(p -> String.valueOf(p.getId()).equals(newv))
+                    .findFirst()
+                    .orElse(null);
 
             if (encontrado == null)
             {
@@ -142,7 +147,6 @@ public class PedidoController
             }
         });
 
-        // Usa el ID de la seleccion en el field de ID.
         tablaPedidos.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
             if (news != null)
             {
@@ -163,8 +167,10 @@ public class PedidoController
             return fila;
         });
 
-        eliminarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
-        modificarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
+        eliminarPedidoButton.disableProperty().bind(
+                tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
+        modificarPedidoButton.disableProperty().bind(
+                tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
 
         cargarPedidos();
     }
@@ -181,6 +187,7 @@ public class PedidoController
         colEspecial.setCellValueFactory(new PropertyValueFactory<>("edicionEspecial"));
         colAdicional.setCellValueFactory(new PropertyValueFactory<>("informacionAdicional"));
 
+        // Seleccion multiple con Ctrl + click o Shift + click.
         tablaProductos.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         tablaProductos.setItems(productos);
 
@@ -250,7 +257,8 @@ public class PedidoController
 
     private void mostrarErrorCarga(Exception e)
     {
-        Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", e + "\n\nPor favor, comuniquese con el administrador");
+        Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ",
+                e + "\n\nPor favor, comuniquese con el administrador");
     }
 
     @FXML
@@ -304,7 +312,9 @@ public class PedidoController
     @FXML
     void onAgregarProducto(ActionEvent event)
     {
-        List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream().filter(Objects::nonNull).toList();
+        List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream()
+                .filter(Objects::nonNull)
+                .toList();
 
         if (seleccion.isEmpty())
         {
