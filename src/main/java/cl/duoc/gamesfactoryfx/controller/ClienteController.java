@@ -293,21 +293,24 @@ public class ClienteController {
      * Elimina a un cliente en base a su ID o a la seleccion
      */
     @FXML
-    private void eliminarCliente()
-    {
+    private void eliminarCliente() {
+
+        // Busca el cliente seleccionado en la tabla
         Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
 
-        if (seleccionado == null)
-        {
+        // Si no hay nada seleccionado intenta buscarlo por ID
+        if (seleccionado == null) {
+
             final Integer id = Integer.parseInt(idField.getText());
             seleccionado = datos.get(id);
         }
 
-        if (seleccionado == null)
-        {
+        if (seleccionado == null) {
+
             return;
         }
 
+        // Borra el cliente de la base de datos y actualiza la tabla
         clienteDao.eliminar(seleccionado.getId());
         if (!clienteDao.getConectado())
         {
@@ -320,13 +323,12 @@ public class ClienteController {
     }
 
     /**
-     * Limpia selecciones e input del usuario
+     * Limpia selecciones e input del usuario (Borra el ID buscado y desactiva los botones de eliminar/modificar)
      */
-    private void limpiarFormulario()
-    {
+    private void limpiarFormulario() {
+
         // La instancia es parte de la ventana del formulario y no contiene los items a limpiar.
-        if (tablaClientes == null)
-        {
+        if (tablaClientes == null) {
             return;
         }
 
@@ -341,69 +343,83 @@ public class ClienteController {
     /**
      * Selecciona a un cliente en base a un ID, o la seleccion de la tabla
      */
-    void seleccionarCliente(Integer id)
-    {
+    void seleccionarCliente(Integer id) {
+
         Cliente seleccionado = null;
 
-        if (id == null)
-        {
+        // Toma la fila seleccionada si viene de la tabla, si viene del ID lo busca en la base de datos
+        if (id == null) {
+
             seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
         }
-        else if (id > 0)
-        {
+        else if (id > 0) {
+
             seleccionado = clienteDao.buscarPorId(id);
         }
 
         // Si no se encontro a un cliente con ambos metodos, el cliente no existe.
-        if (seleccionado == null)
-        {
+        if (seleccionado == null) {
+
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Cliente no encontrado", "El Cliente ingresado no existe en la base de datos.");
             return;
         }
 
+        // Marca el cliente en la tabla, muestra su ID y activa los botones de accion
         tablaClientes.getSelectionModel().select(seleccionado);
 
-
         idField.setText(String.valueOf(seleccionado.getId()));
+
+        modificarClienteButton.setDisable(false);
+        eliminarClienteButton.setDisable(false);
 
         /*rutField.setText(String.valueOf(seleccionado.getRut()));
         nombreField.setText(seleccionado.getNombre());
         correoField.setText(seleccionado.getCorreo());
         telefonoField.setText(String.valueOf(seleccionado.getTelefono()));
         direccionField.setText(seleccionado.getDireccion());
-
         agregarClienteButton.setDisable(true);*/
 
-        modificarClienteButton.setDisable(false);
-        eliminarClienteButton.setDisable(false);
     }
 
+    /**
+     * Boton para guardar dentro del formulario (si guarda o actualiza)
+     */
     @FXML
     void onAgregarCliente(ActionEvent event) {
-        if (clienteEnEdicion == null)
-        {
+        if (clienteEnEdicion == null) {
+
             guardarCliente();
         }
-        else
-        {
+        else {
+
             actualizarCliente();
         }
     }
 
+
+    /**
+     * Boton para eliminar cliente
+     */
     @FXML
     void onEliminarCliente(ActionEvent event) {
         eliminarCliente();
     }
 
+    /**
+     * Boton para modificar cliente
+     */
     @FXML
     void onModificarCliente(ActionEvent event) {
         Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
-        if (seleccionado != null)
-        {
+        if (seleccionado != null) {
+
             abrirFormulario(seleccionado);
         }
     }
 
+    /**
+     * Boton para agregar nuevo cliente
+     */
     @FXML
     void onAgregarNuevoCliente(ActionEvent event) {
         abrirFormulario(null);
@@ -413,21 +429,23 @@ public class ClienteController {
      * Abre la ventana del formulario.
      * @param cliente permite cargar un cliente para permitir la modificacion.
      */
-    private void abrirFormulario(Cliente cliente)
-    {
-        try
-        {
+    private void abrirFormulario(Cliente cliente) {
+
+        try {
+
+            // Carga la vista del formulario
             FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "agregarClienteView.fxml"));
             Parent root = loader.load();
 
             ClienteController formulario = loader.getController();
 
-            // Modificacion de cliente.
-            if (cliente != null)
-            {
+            // Si se paso un cliente rellena el formulario
+            if (cliente != null) {
+
                 formulario.cargarFormulario(cliente);
             }
 
+            // Configura y muestra la ventana bloqueando la de atras
             Stage ventana = new Stage();
             formulario.ventana = ventana;
 
@@ -437,21 +455,23 @@ public class ClienteController {
             ventana.initModality(Modality.WINDOW_MODAL);
             ventana.showAndWait();
 
+            // Al cerrar el formulario actualiza la tabla con los cambios
             cargarClientes();
         }
-        catch (IOException e)
-        {
+        catch (IOException e) {
+
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage());
         }
     }
 
     /**
-     * Rellena el formulario con los datos del Cliente a modificar.
+     * Rellena el formulario con los datos del cliente a modificar.
      */
-    private void cargarFormulario(Cliente cliente)
-    {
+    private void cargarFormulario(Cliente cliente) {
+
         clienteEnEdicion = cliente;
 
+        // Bloquea el rut para que no se pueda cambiar al editar
         if (cliente != null) {
             rutField.setDisable(true);
         }
@@ -465,8 +485,11 @@ public class ClienteController {
         agregarClienteButton.setText("Modificar Cliente");
     }
 
-    private void cerrarFormulario()
-    {
+    /**
+     * Cierra la ventana del formulario
+     */
+    private void cerrarFormulario() {
+
         ventana.close();
     }
 }
