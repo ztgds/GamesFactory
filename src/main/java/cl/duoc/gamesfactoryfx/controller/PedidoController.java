@@ -340,10 +340,13 @@ public class PedidoController
         int total = productosPedido.stream().mapToInt(Producto::getPrecioFinal).sum();
         agregarPedidoButton.setText("Agregar Pedido (" + productosPedido.size() + " productos, $" + total + ")");
 
-        String nombres = productosPedido.stream()
-                .map(Producto::getNombre)
-                .collect(Collectors.joining("\n"));
-        Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Productos en el pedido", nombres);
+        String nombres = "";
+        for (Integer i = 0; i < productosPedido.size(); i++)
+        {
+            nombres += productosPedido.get(i).getNombre() + " - ID: " +  productosPedido.get(i).getId() + "\n";
+        }
+
+        Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Productos en el pedido: ", nombres);
     }
 
     @FXML
