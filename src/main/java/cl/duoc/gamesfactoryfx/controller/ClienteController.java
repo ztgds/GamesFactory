@@ -20,16 +20,15 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 
-public class ClienteController
-{
+public class ClienteController {
     /**
      * Ruta de la vista actual.
      */
     private static final String RUTA = "/cl/duoc/gamesfactoryfx/view/cliente/";
 
-    @FXML
-    private TextField direccionField;
-
+    /**
+     * Columnas de la tabla cliente
+     */
     @FXML
     private TableColumn<Cliente, Integer> colTelefono;
 
@@ -48,6 +47,13 @@ public class ClienteController
     @FXML
     private TableColumn<Cliente, String> colNombre;
 
+    /**
+     * Campos de texto del formulario y buscador por ID
+     */
+
+    @FXML
+    private TextField direccionField;
+
     @FXML
     private TextField correoField;
 
@@ -58,38 +64,66 @@ public class ClienteController
     private TextField telefonoField;
 
     @FXML
+    private TextField idField;
+
+    @FXML
+    private TextField nombreField;
+
+    /**
+     * Botones de accion de la interfaz
+     */
+    @FXML
     private Button agregarClienteButton;
 
     @FXML
     private Button eliminarClienteButton;
 
     @FXML
-    private TextField idField;
-
-    @FXML
     private Button modificarClienteButton;
 
-    @FXML
-    private TextField nombreField;
-
+    /**
+     * Tabla donde se muestran los clientes
+     */
     @FXML
     private TableView<Cliente> tablaClientes;
 
+    /**
+     * Guarda la ventana para poder cerrarla despues
+     */
     private Stage ventana;
 
+    /**
+     * Un objeto que guarda, busca, edita y borra en la base de datos
+     */
     private final ClienteDao clienteDao = new ClienteDaoMySql();
+
+    /**
+     * Lista que carga a los clientes en la tabla
+     */
     private final ObservableList<Cliente> datos = FXCollections.observableArrayList();
 
+    /**
+     * Guarda el cliente que se esta editando
+     */
     private Cliente clienteEnEdicion;
 
+    /**
+     * Metodo que se ejecuta automaticamente para configurar la tabla y sus eventos
+     */
     @FXML
     public void initialize()
     {
+        /**
+         * Si no tiene tabla no hace nada
+         */
         if (tablaClientes == null)
         {
             return;
         }
 
+        /**
+         * Conecta cada columna de la tabla con los datos del cliente
+         */
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
@@ -98,9 +132,14 @@ public class ClienteController
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
         tablaClientes.setItems(datos);
 
+        /**
+         * Que solo se pueda escribir numeros positivos en el campo ID
+         */
         Utilidades.restringirFieldIntegerPos(idField);
 
-        // Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio.
+        /**
+         * Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio
+         */
         idField.textProperty().addListener((obs, oldv, newv) -> {
             if (newv != null && !newv.isEmpty())
             {
@@ -114,14 +153,18 @@ public class ClienteController
             }
         });
 
-        // Actualiza la seleccion en base a el elemento seleccionado por el usuario.
+        /**
+         * Actualiza la seleccion en base al elemento seleccionado en la tabla
+         */
         tablaClientes.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
             if (news != null) {
                 seleccionarCliente(null);
             }
         });
 
-        // Quita la seleccion al item actual al hacer click fuera de este en la tabla.
+        /**
+         * Quita la seleccion al item actual al hacer click en un espacio vacio de la tabla
+         */
         tablaClientes.setRowFactory(tv -> {
             TableRow<Cliente> fila = new TableRow<>();
             fila.setOnMouseClicked(event -> {
@@ -133,37 +176,44 @@ public class ClienteController
             return fila;
         });
 
+        // Carga los clientes iniciales y limpia el formulario
         cargarClientes();
         limpiarFormulario();
     }
 
-    private void cargarClientes()
-    {
-        try
-        {
+    /**
+     * Metodo que trae todos los clientes de la base de datos y los muestra en la tabla
+     */
+    private void cargarClientes() {
+        try {
+
             List<Cliente> clientes = clienteDao.listarTodos();
-            if (clientes != null)
-            {
+            if (clientes != null) {
+
                 datos.setAll(clientes);
             }
         }
-        catch (Exception e)
-        {
+        catch (Exception e) {
+
             // Si un valor en la base de datos es incorrecto
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
         }
 
     }
 
+    /**
+     * Metodo que permite guardar un cliente nuevo y guardarlo en la base de datos
+     */
     @FXML
     private void guardarCliente()
     {
         Cliente cliente = null;
 
-        try
-        {
+        try {
+
+            // Objeto Cliente que toma lo escrito en los campos de texto
             cliente = new Cliente (
-                    // El ID es asignado AUTOMATICAMENTE por la base de datos
+                    // El ID es asignado automaticamente por la base de datos
                     null,
                     rutField.getText().trim(),
                     nombreField.getText().trim(),
@@ -172,9 +222,10 @@ public class ClienteController
                     direccionField.getText().trim()
             );
 
+            // Guarda el cliente y verifica si hubo conexion con la base de datos
             clienteDao.insertar(cliente);
-            if (!clienteDao.getConectado())
-            {
+            if (!clienteDao.getConectado()) {
+
                 Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
@@ -182,25 +233,31 @@ public class ClienteController
             cargarClientes();
             limpiarFormulario();
 
+            // Cierra la ventana del formulario si esta abierta
             if (ventana != null) {
                 ventana.close();
             }
         }
-        catch (IllegalArgumentException e)
-        {
+        catch (IllegalArgumentException e) {
+
+            // Muestra una alerta si algun dato ingresado no es valido
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar Cliente", e.getMessage());
         }
     }
 
+    /**
+     * Metodo que guarda los cambios realizados a un cliente
+     */
     @FXML
     private void actualizarCliente()
     {
+        // Se queda el mismo ID del cliente que se esta editando
         final Integer ID = clienteEnEdicion.getId();
 
         Cliente cliente = null;
 
-        try
-        {
+        try {
+
             cliente = new Cliente (
                     ID,
                     rutField.getText().trim(),
@@ -210,9 +267,10 @@ public class ClienteController
                     direccionField.getText().trim()
             );
 
+            // Actualiza el registro en la base de datos y comprueba la conexion
             clienteDao.actualizar(cliente);
-            if (!clienteDao.getConectado())
-            {
+            if (!clienteDao.getConectado()) {
+
                 Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
@@ -220,18 +278,19 @@ public class ClienteController
             cargarClientes();
             limpiarFormulario();
 
+            // Cierra la ventana al terminar
             if (ventana != null) {
                 ventana.close();
             }
         }
-        catch (IllegalArgumentException e)
-        {
+        catch (IllegalArgumentException e) {
+
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Error al actualizar Cliente", e.getMessage());
         }
     }
 
     /**
-     * Elimina a un cliente en base a su ID o a la seleccion.
+     * Elimina a un cliente en base a su ID o a la seleccion
      */
     @FXML
     private void eliminarCliente()
@@ -261,7 +320,7 @@ public class ClienteController
     }
 
     /**
-     * Limpia selecciones e input del usuario.
+     * Limpia selecciones e input del usuario
      */
     private void limpiarFormulario()
     {
@@ -280,7 +339,7 @@ public class ClienteController
     }
 
     /**
-     * Selecciona a un cliente en base a un ID, o la seleccion de la tabla.
+     * Selecciona a un cliente en base a un ID, o la seleccion de la tabla
      */
     void seleccionarCliente(Integer id)
     {
