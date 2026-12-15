@@ -74,6 +74,9 @@ public class ClienteController {
     private TextField nombreField;
 
     @FXML
+    private Label errorLabel;
+
+    @FXML
     private TableView<Cliente> tablaClientes;
 
     private Stage ventana;
@@ -86,11 +89,19 @@ public class ClienteController {
 
     private Cliente clienteEnEdicion;
 
+    private Cliente clienteSample;
+
     @FXML
     public void initialize() {
+        if (errorLabel != null)
+        {
+            errorLabel.setText("");
+            inicializarValidacion();
+        }
 
-        if (tablaClientes == null) {
 
+        if (tablaClientes == null)
+        {
             return;
         }
 
@@ -411,5 +422,21 @@ public class ClienteController {
     @FXML
     void onAgregarNuevoCliente(ActionEvent event) {
         abrirFormulario(null);
+    }
+
+    /**
+     * Comprueba la validez de campos en tiempo real utilizando una instancia del objeto para comprobacion.
+     */
+    private void inicializarValidacion()
+    {
+        clienteSample = new Cliente();
+        errorLabel.setText("");
+
+        Utilidades.validarCampo(rutField, errorLabel, t -> clienteSample.setRut(t));
+        Utilidades.validarCampo(nombreField, errorLabel, t -> clienteSample.setNombre(t));
+        Utilidades.validarCampo(correoField, errorLabel, t -> clienteSample.setCorreo(t));
+        Utilidades.validarCampo(telefonoField, errorLabel, t -> clienteSample.setTelefono(Integer.valueOf(t)));
+        Utilidades.validarCampo(direccionField, errorLabel, t -> clienteSample.setDireccion(t));
+
     }
 }

@@ -114,6 +114,9 @@ public class ProductoController
     @FXML
     private CheckBox usadoCheck;
 
+    @FXML
+    private Label errorLabel;
+
     private Stage ventana;
 
     // El controlador consume SOLO los Repositories (capa que centraliza el
@@ -127,6 +130,7 @@ public class ProductoController
     private FilteredList<Producto> productosFiltrados;
 
     private Producto productoEnEdicion;
+    private ProductoSample productoSample;
 
     @FXML
     public void initialize()
@@ -157,6 +161,8 @@ public class ProductoController
                     plataformaBox.getSelectionModel().clearSelection();
                 }
             });
+
+            inicializarValidacion();
         }
 
         // VISTA DE TABLA
@@ -591,4 +597,17 @@ public class ProductoController
         skuSeleccionField.clear();
     }
 
+    /**
+     * Comprueba la validez de campos en tiempo real utilizando una instancia del objeto para comprobacion.
+     */
+    private void inicializarValidacion()
+    {
+        productoSample = new ProductoSample();
+        errorLabel.setText("");
+
+        Utilidades.validarCampo(nombreField, errorLabel, t -> productoSample.setNombre(t));
+        Utilidades.validarCampo(skuField, errorLabel, t -> productoSample.setSku(t));
+        Utilidades.validarCampo(stockField, errorLabel, t -> productoSample.setStock(Integer.parseInt(t)));
+        Utilidades.validarCampo(precioField, errorLabel, t -> productoSample.setPrecioBase(Integer.parseInt(t)));
+    }
 }

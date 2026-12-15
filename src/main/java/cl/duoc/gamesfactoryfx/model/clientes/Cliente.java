@@ -32,7 +32,7 @@ public class Cliente {
         }
 
         if (rut.length() < 8 || rut.length() > 10) {
-            error += "\nEl rut debe tener su numero verificador";
+            error += "\nLa longitud del rut no es valida.";
         }
 
         if (error != "") {
@@ -83,9 +83,14 @@ public class Cliente {
     public void setNombre(String nombre) {
 
         // Revisa que el nombre no este vacio y que supere las 100 letras
-        if (nombre == null || nombre.isBlank() || nombre.length() > 100) {
-            throw new IllegalArgumentException("El nombre esta vacio\nO se supero limite de caracteres para el nombre es 100");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre esta vacio");
         }
+
+        if (nombre.length() > 100) {
+            throw new IllegalArgumentException("El nombre solo puede contener\n100 caracteres.");
+        }
+
 
         this.nombre = nombre;
     }
@@ -100,13 +105,17 @@ public class Cliente {
     public void setCorreo(String correo) {
 
         // Revisa que el correo sea valido y no supere la longitud de la base de datos.
-        if (correo == null || correo.isBlank() || correo.length() > 120) {
-            throw new IllegalArgumentException("El correo esta vacio\nO se supero limite de caracteres para el correo es 120");
+        if (correo == null || correo.isBlank()) {
+            throw new IllegalArgumentException("El correo esta vacio");
         }
 
         // Si no contiene @ o el punto tira un mensaje de error
         if (!correo.contains("@") || !correo.contains(".")) {
-            throw new IllegalArgumentException("El correo no es valido.");
+            throw new IllegalArgumentException("El correo es invalido.");
+        }
+
+        if (correo.length() > 120) {
+            throw new IllegalArgumentException("El correo solo puede contener\n120 caracteres.");
         }
 
         this.correo = correo.trim();
@@ -122,8 +131,12 @@ public class Cliente {
     public void setDireccion(String direccion)
     {
         // Revisa que la direccion no este vacia y que supere el limite de la base de datos
-        if (direccion == null || direccion.isBlank() || direccion.length() > 80) {
-            throw new IllegalArgumentException("La direccion esta vacia\no se supero el limite de caracteres para la direccion de 80");
+        if (direccion == null || direccion.isBlank()) {
+            throw new IllegalArgumentException("La direccion esta vacia");
+        }
+
+        if (direccion.length() > 80) {
+            throw new IllegalArgumentException("La direccion solo puede\ncontener 80 caracteres.");
         }
 
         this.direccion = direccion;
@@ -152,4 +165,7 @@ public class Cliente {
         this.setTelefono(telefono);
         this.setDireccion(direccion);
     }
+
+    // Constructor vacio, usado unicamente para crear instancias vacias con fines de validar valores.
+    public Cliente() { }
 }

@@ -63,8 +63,12 @@ public abstract class Producto implements IPrecioCalculable {
 
     // Al guardar el SKU lo guarda con el prefijo del tipo (CON-, JGO-, etc)
     public void setSku(String sku) {
-        if (sku == null || sku.isEmpty() || sku.isBlank()) {
+        if (sku == null || sku.isBlank()) {
             throw new IllegalArgumentException("El sku no puede estar vacio.");
+        }
+
+        if (sku.length() > 12) {
+            throw new IllegalArgumentException("El sku solo puede contener\n12 caracteres.");
         }
 
         this.sku = getPrefix() + "-" + sku;
@@ -77,10 +81,11 @@ public abstract class Producto implements IPrecioCalculable {
     public Integer getPrecioBase() {
         return precioBase;
     }
-    // El precio base no puede ser cero o negativo
     public void setPrecioBase(Integer precioBase) {
+
+        // El precio base no puede ser cero o negativo
         if (precioBase == null || precioBase <= 0) {
-            throw new IllegalArgumentException("El precio base no puede estar nulo y debe ser positivo");
+            throw new IllegalArgumentException("El precio base no puede ser nulo\ny debe ser positivo");
         }
 
         this.precioBase = precioBase;
@@ -107,7 +112,7 @@ public abstract class Producto implements IPrecioCalculable {
     }
 
     public void setEdicionEspecial(Boolean edicionEspecial) {
-        this.edicionEspecial = (edicionEspecial == null ? false : edicionEspecial);
+        this.edicionEspecial = (edicionEspecial != null && edicionEspecial);
     }
 
     /**
@@ -118,7 +123,7 @@ public abstract class Producto implements IPrecioCalculable {
         return nombre;
     }
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isEmpty() || nombre.isBlank()) {
+        if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar en blanco");
         }
 
@@ -144,10 +149,16 @@ public abstract class Producto implements IPrecioCalculable {
     }
 
     public void calcularStock(List<Producto> productos) {
-        setStock(productos.stream()
-            .filter(p -> p.getSku().equals(getSku()) && p.getEstado().equals("Disponible"))
-            .toList()
-            .size());
+        Integer stock = 0;
+        for (Producto producto : productos)
+        {
+            if (producto.getSku().equals(getSku()) && producto.getEstado().equals("Disponible"))
+            {
+                stock++;
+            }
+        }
+
+        setStock(stock);
     }
 
     // Estado actual
@@ -180,9 +191,7 @@ public abstract class Producto implements IPrecioCalculable {
     }
 
     /**
-     * Informacion adicional de una subclase (ej: la Plataforma para un
-     * Juego o un Accesorio). En la clase base no hay nada, se devuelve
-     * cadena vacia; cada subclase que lo tenga lo sobrecarga.
+     * Informacion adicional de una subclase (ej: la Plataforma para un juego o un accesorio).
      */
     public String getInformacionAdicional() {
         return "";
@@ -198,6 +207,9 @@ public abstract class Producto implements IPrecioCalculable {
         this.setUsado(usado);
         this.setEdicionEspecial(edicionEspecial);
     }
+
+    // Constructor vacio, usado solo para el Sample usado para validaciones.
+    public Producto() {}
 
     // Cada tipo de producto tiene su propio prefijo de SKU
     public abstract String getPrefix();

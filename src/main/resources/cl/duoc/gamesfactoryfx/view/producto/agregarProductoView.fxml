@@ -68,8 +68,13 @@
                   <ComboBox fx:id="plataformaBox" prefHeight="25.0" prefWidth="263.0" promptText="Seleccione plataforma" />
                </children>
             </VBox>
-            <VBox alignment="BOTTOM_CENTER" prefHeight="3.0" prefWidth="234.0" spacing="10.0">
+            <VBox alignment="BOTTOM_CENTER" prefHeight="62.0" prefWidth="229.0" spacing="10.0">
                <children>
+                  <Label fx:id="errorLabel" prefHeight="38.0" prefWidth="229.0" text="Las alertas se ven aqui" textFill="#b50034">
+                     <font>
+                        <Font size="10.0" />
+                     </font>
+                  </Label>
                   <Button fx:id="agregarProductoButton" mnemonicParsing="false" onAction="#onAgregarProducto" prefHeight="26.0" prefWidth="293.0" style="-fx-background-color: #4CBB16;" text="Agregar Producto" textFill="WHITE" />
                </children>
             </VBox>
