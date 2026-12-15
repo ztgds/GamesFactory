@@ -26,7 +26,7 @@ public class App extends Application {
         Parent root = FXMLLoader.load(vista);
 
         // Nombre de la ventana, la muestra en pantalla
-        stage.setTitle("GamesFactory DashFX");
+        stage.setTitle("Administrador de FactoryGames v1.0");
         stage.setScene(new Scene(root, 1280, 720));
         stage.show();
     }

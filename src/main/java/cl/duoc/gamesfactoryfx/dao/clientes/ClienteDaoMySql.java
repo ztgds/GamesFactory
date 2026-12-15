@@ -1,5 +1,6 @@
 package cl.duoc.gamesfactoryfx.dao.clientes;
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 
 import java.sql.*;
@@ -22,7 +23,7 @@ public class ClienteDaoMySql implements ClienteDao {
 
     // Saca la lista completa de clientes
     @Override
-    public List<Cliente> listarTodos() {
+    public List<Cliente> listarTodos() throws PersistenciaException {
         List<Cliente> clientes = new ArrayList<>();
         final String SQL = "SELECT id, rut, dv_rut, nombre, correo, telefono, direccion FROM cliente";
 
@@ -45,14 +46,14 @@ public class ClienteDaoMySql implements ClienteDao {
         }
         catch (SQLException e) {
             e.printStackTrace();
-        }
 
-        return null;
+            throw new PersistenciaException(e.getMessage());
+        }
     }
 
     // Busca un cliente por su id
     @Override
-    public Cliente buscarPorId(int id) {
+    public Cliente buscarPorId(int id) throws PersistenciaException {
         final String SQL = "SELECT id, rut, dv_rut, nombre, correo, telefono, direccion FROM cliente WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -76,6 +77,8 @@ public class ClienteDaoMySql implements ClienteDao {
         }
         catch (SQLException e) {
             e.printStackTrace();
+
+            throw new PersistenciaException(e.getMessage());
         }
 
         return null;
@@ -83,7 +86,7 @@ public class ClienteDaoMySql implements ClienteDao {
 
     // Agregar cliente nuevo
     @Override
-    public void insertar(Cliente cliente) {
+    public void insertar(Cliente cliente) throws PersistenciaException {
         final String SQL = "INSERT INTO cliente(rut, dv_rut, nombre, correo, telefono, direccion) VALUES (?, ?, ?, ?, ?, ?)";
 
         // El id lo inventa la base sola, no se le pasa
@@ -95,16 +98,22 @@ public class ClienteDaoMySql implements ClienteDao {
             ps.setString(4, cliente.getCorreo());
             ps.setInt(5, cliente.getTelefono());
             ps.setString(6, cliente.getDireccion());
-            ps.executeUpdate();
+            // Se verifica que la insercion realmente afecto una fila
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: el insert de Cliente no afecto ninguna fila.");
+            }
         }
         catch (SQLException e) {
             e.printStackTrace();
+
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     // Cambiar los datos de un cliente que ya existe
     @Override
-    public void actualizar(Cliente cliente) {
+    public void actualizar(Cliente cliente) throws PersistenciaException {
         String sql = "UPDATE cliente SET nombre = ?, correo = ?, telefono = ?, direccion = ? WHERE id = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -114,23 +123,33 @@ public class ClienteDaoMySql implements ClienteDao {
             ps.setInt(3, cliente.getTelefono());
             ps.setString(4, cliente.getDireccion());
             ps.setInt(5, cliente.getId());
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: el update del Cliente " + cliente.getId() + " no afecto ninguna fila.");
+            }
         }
         catch (SQLException e) {
             e.printStackTrace();
+
+            throw new PersistenciaException(e.getMessage());
         }
     }
     // Borrar un cliente
     @Override
-    public void eliminar(int id) {
+    public void eliminar(int id) throws PersistenciaException {
         String sql = "DELETE FROM cliente WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: no se encontro el Cliente " + id + " para eliminarlo.");
+            }
         }
         catch (SQLException e) {
             e.printStackTrace();
+
+            throw new PersistenciaException(e.getMessage());
         }
     }
 }

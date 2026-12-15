@@ -6,9 +6,9 @@ module cl.duoc.gamesfactoryfx {
     requires java.sql;
     requires java.desktop;
 
-  //  requires net.synedra.validatorfx;
-   // requires org.kordamp.ikonli.javafx;
-    //requires eu.hansolo.tilesfx;
+    // requires net.synedra.validatorfx;
+    // requires org.kordamp.ikonli.javafx;
+    // requires eu.hansolo.tilesfx;
 
     exports cl.duoc.gamesfactoryfx.model;
     opens cl.duoc.gamesfactoryfx.model to javafx.base;
@@ -31,4 +31,6 @@ module cl.duoc.gamesfactoryfx {
     opens cl.duoc.gamesfactoryfx.dao.compras to javafx.fxml;
     exports cl.duoc.gamesfactoryfx.dao.productos;
     opens cl.duoc.gamesfactoryfx.dao.productos to javafx.fxml;
+    exports cl.duoc.gamesfactoryfx.dao;
+    opens cl.duoc.gamesfactoryfx.dao to javafx.fxml;
 }

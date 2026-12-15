@@ -2,6 +2,7 @@ package cl.duoc.gamesfactoryfx.dao.productos;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.*;
 
@@ -34,7 +35,7 @@ public class ProductoDaoMySql implements ProductoDao
     }
 
     @Override
-    public List<Producto> listarTodos()
+    public List<Producto> listarTodos() throws PersistenciaException
     {
         List<Producto> productos = new ArrayList<>();
 
@@ -54,13 +55,12 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
-
-        return null;
     }
 
     @Override
-    public Producto buscarPorId(int id)
+    public Producto buscarPorId(int id) throws PersistenciaException
     {
         final String sql = consulta + " WHERE p.id = ?";
 
@@ -82,13 +82,14 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return null;
     }
 
     @Override
-    public List<Producto> buscarPorSku(String sku)
+    public List<Producto> buscarPorSku(String sku) throws PersistenciaException
     {
         final String sql = consulta + " WHERE p.sku = ?";
         List<Producto> productos = new ArrayList<>();
@@ -111,13 +112,14 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
 
         return !productos.isEmpty() ? productos : null;
     }
 
     @Override
-    public void insertar(Producto producto)
+    public void insertar(Producto producto) throws PersistenciaException
     {
         String sql = (""
                 + "INSERT INTO producto (id_tipo, nombre, sku, precio_base, stock, estado, usado, edicion_especial) "
@@ -138,7 +140,11 @@ public class ProductoDaoMySql implements ProductoDao
                 ps.setString(6, producto.getEstado());
                 ps.setBoolean(7, producto.getUsado());
                 ps.setBoolean(8, producto.getEdicionEspecial());
-                ps.executeUpdate();
+                // Se verifica que la insercion realmente afecto una fila
+                int filasAfectadas = ps.executeUpdate();
+                if (filasAfectadas < 1) {
+                    System.out.println("Advertencia: el insert del Producto no afecto ninguna fila.");
+                }
 
                 try (ResultSet key = ps.getGeneratedKeys())
                 {
@@ -158,7 +164,9 @@ public class ProductoDaoMySql implements ProductoDao
                 {
                     psJuego.setInt(1, idGenerado);
                     psJuego.setInt(2, juego.getPlataforma().getId());
-                    psJuego.executeUpdate();
+                    if (psJuego.executeUpdate() < 1) {
+                        System.out.println("Advertencia: no se inserto la fila hijo de juego.");
+                    }
                 }
             }
             // Accesorio
@@ -169,7 +177,9 @@ public class ProductoDaoMySql implements ProductoDao
                 {
                     psAccesorio.setInt(1, idGenerado);
                     psAccesorio.setInt(2, accesorio.getPlataforma().getId());
-                    psAccesorio.executeUpdate();
+                    if (psAccesorio.executeUpdate() < 1) {
+                        System.out.println("Advertencia: no se inserto la fila hijo de accesorio.");
+                    }
                 }
             }
             // Consola
@@ -179,18 +189,21 @@ public class ProductoDaoMySql implements ProductoDao
                 try (PreparedStatement psConsola = con.prepareStatement(sqlConsola))
                 {
                     psConsola.setInt(1, idGenerado);
-                    psConsola.executeUpdate();
+                    if (psConsola.executeUpdate() < 1) {
+                        System.out.println("Advertencia: no se inserto la fila hijo de consola.");
+                    }
                 }
             }
         }
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     @Override
-    public void actualizar(Producto producto)
+    public void actualizar(Producto producto) throws PersistenciaException
     {
         String sql = (""
                 + "UPDATE producto "
@@ -211,7 +224,10 @@ public class ProductoDaoMySql implements ProductoDao
                 ps.setBoolean(7, producto.getUsado());
                 ps.setBoolean(8, producto.getEdicionEspecial());
                 ps.setInt(9, producto.getId());
-                ps.executeUpdate();
+                int filasAfectadas = ps.executeUpdate();
+                if (filasAfectadas < 1) {
+                    System.out.println("Advertencia: el update del Producto " + producto.getId() + " no afecto ninguna fila.");
+                }
             }
 
             // Producto de tipo Juego
@@ -239,22 +255,27 @@ public class ProductoDaoMySql implements ProductoDao
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 
     @Override
-    public void eliminar(int id)
+    public void eliminar(int id) throws PersistenciaException
     {
         String sql = "DELETE FROM producto WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
         {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas < 1) {
+                System.out.println("Advertencia: no se encontro el Producto " + id + " para eliminarlo.");
+            }
         }
         catch (SQLException e)
         {
             e.printStackTrace();
+            throw new PersistenciaException(e.getMessage());
         }
     }
 

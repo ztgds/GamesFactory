@@ -2,17 +2,20 @@ package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 import cl.duoc.gamesfactoryfx.common.Utilidades;
-import cl.duoc.gamesfactoryfx.dao.Plataforma.PlataformaDao;
-import cl.duoc.gamesfactoryfx.dao.Plataforma.PlataformaDaoMySql;
-import cl.duoc.gamesfactoryfx.dao.productos.ProductoDao;
+import cl.duoc.gamesfactoryfx.dao.VistaException;
+import cl.duoc.gamesfactoryfx.dao.plataforma.PlataformaDaoMySql;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
+import cl.duoc.gamesfactoryfx.repository.MySqlPlataformaRepository;
+import cl.duoc.gamesfactoryfx.repository.MySqlProductoRepository;
+import cl.duoc.gamesfactoryfx.repository.PlataformaRepository;
+import cl.duoc.gamesfactoryfx.repository.ProductoRepository;
 import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
-import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.*;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -20,7 +23,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -87,16 +89,16 @@ public class ProductoController
     private TextField nombreField;
 
     @FXML
-    private VBox plataformaBox;
-
-    @FXML
-    private TextField plataformaField;
+    private ComboBox<String> plataformaBox;
 
     @FXML
     private TextField precioField;
 
     @FXML
     private TextField skuField;
+
+    @FXML
+    private TextField buscarField;
 
     @FXML
     private TextField skuSeleccionField;
@@ -113,31 +115,74 @@ public class ProductoController
     @FXML
     private CheckBox usadoCheck;
 
+    @FXML
+    private Label errorLabel;
+
     private Stage ventana;
 
-    private final ProductoDao productoDao = new ProductoDaoMySql();
-    private final PlataformaDao plataformaDao = new PlataformaDaoMySql();
+    // El controlador consume SOLO los Repositories (capa que centraliza el
+    // acceso a datos). Las implementaciones concretas de los DAO se inyectan
+    // aqui, de modo que la logica no depende de como se guardan los datos.
+    private final ProductoRepository productoDao = new MySqlProductoRepository(new ProductoDaoMySql());
+    private final PlataformaRepository plataformaDao = new MySqlPlataformaRepository(new PlataformaDaoMySql());
 
     private final ObservableList<Producto> datos = FXCollections.observableArrayList();
     private final ArrayList<Plataforma> plataformas = new ArrayList<>();
+    private FilteredList<Producto> productosFiltrados;
 
     private Producto productoEnEdicion;
+    private ProductoSample productoSample;
 
     @FXML
-    public void initialize()
+    public void initialize() throws VistaException
     {
         cargarPlataformas();
 
         // FORMULARIO
         if (tipoBox != null)
         {
-            tipoBox.setItems(FXCollections.observableArrayList("Consola", "Juego", "Accesorio"));
+            iniciarFormulario();
         }
 
         // VISTA DE TABLA
-        if (tablaProductos == null)
+        if (tablaProductos != null)
         {
-            return;
+            iniciarTabla();
+        }
+    }
+
+    private void iniciarFormulario()
+    {
+        // Tipos disponibles
+        tipoBox.setItems(FXCollections.observableArrayList("Consola", "Juego", "Accesorio"));
+
+        // Plataformas disponibles
+        ArrayList<String> stringPlataforma = new ArrayList<>();
+        for (Plataforma plataforma : plataformas)
+        {
+            stringPlataforma.add(plataforma.getNombre());
+        }
+        plataformaBox.setItems(FXCollections.observableArrayList(stringPlataforma));
+        plataformaBox.setDisable(true);
+
+        // Solo permitir activar la plataforma si se selecciona un producto que la contenga.
+        tipoBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            boolean tienePlataforma = "Juego".equals(newVal) || "Accesorio".equals(newVal);
+            plataformaBox.setDisable(!tienePlataforma);
+
+            if (tienePlataforma) {
+                plataformaBox.getSelectionModel().clearSelection();
+            }
+        });
+
+        inicializarValidacion();
+    }
+
+    private void iniciarTabla() throws VistaException
+    {
+        if (!productoDao.getConectado())
+        {
+            throw new VistaException("Error al cargar la vista, retornando al menu principal.");
         }
 
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -151,14 +196,30 @@ public class ProductoController
         colEspecial.setCellValueFactory(new PropertyValueFactory<>("edicionEspecial"));
         colAdicional.setCellValueFactory(new PropertyValueFactory<>("informacionAdicional"));
 
-        tablaProductos.setItems(datos);
+        // La tabla se respalda por una coleccion observable (datos) y un
+        // filtro que se recalcula con cada cambio del campo de busqueda,
+        // asi la vista se actualiza en tiempo real sin boton de confirmar.
+        productosFiltrados = new FilteredList<>(datos, p -> true);
+        tablaProductos.setItems(productosFiltrados);
         Utilidades.restringirFieldIntegerPos(idField);
+
+        // Filtro dinamico
+        buscarField.textProperty().addListener((obs, oldv, newv) ->
+        {
+            final String criterio = (newv == null ? "" : newv).trim().toLowerCase();
+            productosFiltrados.setPredicate(p ->
+                    criterio.isEmpty() || p.getNombre().toLowerCase().contains(criterio)
+                            || p.getSku().toLowerCase().contains(criterio)
+                            || p.getTipoString().toLowerCase().contains(criterio)
+                            || p.getEstado().toLowerCase().contains(criterio));
+        });
 
         ObservableList<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems();
         tablaProductos.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         eliminarProductoButton.disableProperty().bind(Bindings.isEmpty(seleccion));
         modificarProductoButton.disableProperty().bind(Bindings.size(seleccion).isNotEqualTo(1));
 
+        // Selecciona el producto por su ID.
         idField.textProperty().addListener((obs, oldv, newv) -> {
             if (idField.isFocused())
             {
@@ -166,6 +227,16 @@ public class ProductoController
             }
         });
 
+        // Llena la casilla del ID por el producto seleccionado.
+        seleccion.addListener((ListChangeListener<Producto>) cambio -> {
+            if (!idField.isFocused())
+            {
+                boolean unico = seleccion.size() == 1 && seleccion.get(0) != null;
+                idField.setText(unico ? String.valueOf(seleccion.get(0).getId()) : "");
+            }
+        });
+
+        // Selecciona y filtra productos por su SKU.
         skuSeleccionField.textProperty().addListener((obs, oldv, newv) -> {
             if (skuSeleccionField.isFocused())
             {
@@ -174,13 +245,6 @@ public class ProductoController
             }
         });
 
-        seleccion.addListener((ListChangeListener<Producto>) cambio -> {
-            if (!idField.isFocused())
-            {
-                boolean unico = seleccion.size() == 1 && seleccion.get(0) != null;
-                idField.setText(unico ? String.valueOf(seleccion.get(0).getId()) : "");
-            }
-        });
 
         // Quita la seleccion al item actual al hacer click fuera de este en la tabla.
         tablaProductos.setRowFactory(tv -> {
@@ -286,7 +350,7 @@ public class ProductoController
 
             ProductoController formulario = loader.getController();
 
-            // Modificacion de cliente.
+            // Modificacion de producto.
             if (producto != null)
             {
                 formulario.cargarFormulario(producto);
@@ -353,7 +417,7 @@ public class ProductoController
         // CAMBIAR POR UN COMBOBOX
         if (producto instanceof IPoseePlataforma p)
         {
-            plataformaField.setText(p.getPlataforma().getNombre());
+            plataformaBox.setValue(p.getPlataforma().getNombre());
         }
     }
 
@@ -391,7 +455,7 @@ public class ProductoController
                         stock,
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.get(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaBox.getValue().toString(), plataformas)
                 );
                 case ProductoConstants.ID_TIPO_ACCESORIO -> new Accesorio(
                         null,
@@ -401,7 +465,7 @@ public class ProductoController
                         stock,
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.get(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaBox.getValue().toString(), plataformas)
                 );
                 default -> null;
             };
@@ -466,7 +530,7 @@ public class ProductoController
                         Integer.parseInt(stockField.getText().trim()),
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.get(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaBox.getValue().toString(), plataformas)
                 );
                 case ProductoConstants.ID_TIPO_ACCESORIO -> new Accesorio(
                         ID,
@@ -476,7 +540,7 @@ public class ProductoController
                         Integer.parseInt(stockField.getText().trim()),
                         usadoCheck.isSelected(),
                         especialCheck.isSelected(),
-                        Plataforma.get(plataformaField.getText().trim(), plataformas)
+                        Plataforma.get(plataformaBox.getValue().toString(), plataformas)
                 );
                 default -> null;
             };
@@ -544,8 +608,22 @@ public class ProductoController
 
         tablaProductos.getSelectionModel().clearSelection();
 
+        buscarField.clear();
         idField.clear();
         skuSeleccionField.clear();
     }
 
+    /**
+     * Comprueba la validez de campos en tiempo real utilizando una instancia del objeto para comprobacion.
+     */
+    private void inicializarValidacion()
+    {
+        productoSample = new ProductoSample();
+        errorLabel.setText("");
+
+        Utilidades.validarCampo(nombreField, errorLabel, t -> productoSample.setNombre(t));
+        Utilidades.validarCampo(skuField, errorLabel, t -> productoSample.setSku(t));
+        Utilidades.validarCampo(stockField, errorLabel, t -> productoSample.setStock(Integer.parseInt(t)));
+        Utilidades.validarCampo(precioField, errorLabel, t -> productoSample.setPrecioBase(Integer.parseInt(t)));
+    }
 }

@@ -1,9 +1,11 @@
 package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.Utilidades;
-import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDao;
+import cl.duoc.gamesfactoryfx.dao.VistaException;
 import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDaoMySql;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
+import cl.duoc.gamesfactoryfx.repository.ClienteRepository;
+import cl.duoc.gamesfactoryfx.repository.MySqlClienteRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -21,14 +23,15 @@ import java.net.URL;
 import java.util.List;
 
 public class ClienteController {
+
     /**
      * Ruta de la vista actual.
      */
     private static final String RUTA = "/cl/duoc/gamesfactoryfx/view/cliente/";
 
-    /**
-     * Columnas de la tabla cliente
-     */
+    @FXML
+    private TextField direccionField;
+
     @FXML
     private TableColumn<Cliente, Integer> colTelefono;
 
@@ -47,13 +50,6 @@ public class ClienteController {
     @FXML
     private TableColumn<Cliente, String> colNombre;
 
-    /**
-     * Campos de texto del formulario y buscador por ID
-     */
-
-    @FXML
-    private TextField direccionField;
-
     @FXML
     private TextField correoField;
 
@@ -64,82 +60,75 @@ public class ClienteController {
     private TextField telefonoField;
 
     @FXML
-    private TextField idField;
-
-    @FXML
-    private TextField nombreField;
-
-    /**
-     * Botones de accion de la interfaz
-     */
-    @FXML
     private Button agregarClienteButton;
 
     @FXML
     private Button eliminarClienteButton;
 
     @FXML
+    private TextField idField;
+
+    @FXML
     private Button modificarClienteButton;
 
-    /**
-     * Tabla donde se muestran los clientes
-     */
+    @FXML
+    private TextField nombreField;
+
+    @FXML
+    private Label errorLabel;
+
     @FXML
     private TableView<Cliente> tablaClientes;
 
-    /**
-     * Guarda la ventana para poder cerrarla despues
-     */
     private Stage ventana;
 
-    /**
-     * Un objeto que guarda, busca, edita y borra en la base de datos
-     */
-    private final ClienteDao clienteDao = new ClienteDaoMySql();
+    // El controlador consume SOLO el Repository (capa que centraliza el
+    // acceso a datos). La implementacion concreta del DAO se inyecta aqui,
+    // de modo que la logica no depende de como se guardan los datos.
+    private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql());
+    private final ObservableList<Cliente> DATOS = FXCollections.observableArrayList();
 
-    /**
-     * Lista que carga a los clientes en la tabla
-     */
-    private final ObservableList<Cliente> datos = FXCollections.observableArrayList();
-
-    /**
-     * Guarda el cliente que se esta editando
-     */
     private Cliente clienteEnEdicion;
 
-    /**
-     * Metodo que se ejecuta automaticamente para configurar la tabla y sus eventos
-     */
+    private Cliente clienteSample;
+
     @FXML
-    public void initialize()
-    {
-        /**
-         * Si no tiene tabla no hace nada
-         */
-        if (tablaClientes == null)
+    public void initialize() throws VistaException {
+        if (errorLabel != null)
         {
-            return;
+            iniciarFormulario();
         }
 
-        /**
-         * Conecta cada columna de la tabla con los datos del cliente
-         */
+        if (tablaClientes != null)
+        {
+           iniciarVista();
+        }
+    }
+
+    private void iniciarFormulario()
+    {
+        errorLabel.setText("");
+        inicializarValidacion();
+    }
+
+    private void iniciarVista() throws VistaException
+    {
+        if (!clienteDao.getConectado())
+        {
+            throw new VistaException("Error al cargar la vista, retornando al menu principal.");
+        }
+
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
-        tablaClientes.setItems(datos);
+        tablaClientes.setItems(DATOS);
 
-        /**
-         * Que solo se pueda escribir numeros positivos en el campo ID
-         */
         Utilidades.restringirFieldIntegerPos(idField);
 
-        /**
-         * Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio
-         */
+        // Actualiza la seleccion en base al ID o Limpia la seleccion si el texto esta vacio.
         idField.textProperty().addListener((obs, oldv, newv) -> {
             if (newv != null && !newv.isEmpty())
             {
@@ -153,18 +142,14 @@ public class ClienteController {
             }
         });
 
-        /**
-         * Actualiza la seleccion en base al elemento seleccionado en la tabla
-         */
+        // Actualiza la seleccion en base a el elemento seleccionado por el usuario.
         tablaClientes.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
             if (news != null) {
                 seleccionarCliente(null);
             }
         });
 
-        /**
-         * Quita la seleccion al item actual al hacer click en un espacio vacio de la tabla
-         */
+        // Quita la seleccion al item actual al hacer click fuera de este en la tabla.
         tablaClientes.setRowFactory(tv -> {
             TableRow<Cliente> fila = new TableRow<>();
             fila.setOnMouseClicked(event -> {
@@ -176,44 +161,36 @@ public class ClienteController {
             return fila;
         });
 
-        // Carga los clientes iniciales y limpia el formulario
         cargarClientes();
         limpiarFormulario();
     }
 
-    /**
-     * Metodo que trae todos los clientes de la base de datos y los muestra en la tabla
-     */
-    private void cargarClientes() {
-        try {
-
+    private void cargarClientes()
+    {
+        try
+        {
             List<Cliente> clientes = clienteDao.listarTodos();
-            if (clientes != null) {
-
-                datos.setAll(clientes);
+            if (clientes != null)
+            {
+                DATOS.setAll(clientes);
             }
         }
-        catch (Exception e) {
-
+        catch (Exception e)
+        {
             // Si un valor en la base de datos es incorrecto
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
         }
-
     }
 
-    /**
-     * Metodo que permite guardar un cliente nuevo y guardarlo en la base de datos
-     */
     @FXML
     private void guardarCliente()
     {
         Cliente cliente = null;
 
-        try {
-
-            // Objeto Cliente que toma lo escrito en los campos de texto
+        try
+        {
             cliente = new Cliente (
-                    // El ID es asignado automaticamente por la base de datos
+                    // El ID es asignado AUTOMATICAMENTE por la base de datos
                     null,
                     rutField.getText().trim(),
                     nombreField.getText().trim(),
@@ -222,10 +199,9 @@ public class ClienteController {
                     direccionField.getText().trim()
             );
 
-            // Guarda el cliente y verifica si hubo conexion con la base de datos
             clienteDao.insertar(cliente);
-            if (!clienteDao.getConectado()) {
-
+            if (!clienteDao.getConectado())
+            {
                 Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
@@ -233,31 +209,25 @@ public class ClienteController {
             cargarClientes();
             limpiarFormulario();
 
-            // Cierra la ventana del formulario si esta abierta
             if (ventana != null) {
                 ventana.close();
             }
         }
-        catch (IllegalArgumentException e) {
-
-            // Muestra una alerta si algun dato ingresado no es valido
+        catch (IllegalArgumentException e)
+        {
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar Cliente", e.getMessage());
         }
     }
 
-    /**
-     * Metodo que guarda los cambios realizados a un cliente
-     */
     @FXML
     private void actualizarCliente()
     {
-        // Se queda el mismo ID del cliente que se esta editando
         final Integer ID = clienteEnEdicion.getId();
 
         Cliente cliente = null;
 
-        try {
-
+        try
+        {
             cliente = new Cliente (
                     ID,
                     rutField.getText().trim(),
@@ -267,10 +237,9 @@ public class ClienteController {
                     direccionField.getText().trim()
             );
 
-            // Actualiza el registro en la base de datos y comprueba la conexion
             clienteDao.actualizar(cliente);
-            if (!clienteDao.getConectado()) {
-
+            if (!clienteDao.getConectado())
+            {
                 Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos", "Error de conexion, no se pudieron guardar los cambios.");
                 return;
             }
@@ -278,19 +247,18 @@ public class ClienteController {
             cargarClientes();
             limpiarFormulario();
 
-            // Cierra la ventana al terminar
             if (ventana != null) {
                 ventana.close();
             }
         }
-        catch (IllegalArgumentException e) {
-
+        catch (IllegalArgumentException e)
+        {
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Error al actualizar Cliente", e.getMessage());
         }
     }
 
     /**
-     * Elimina a un cliente en base a su ID o a la seleccion
+     * Elimina a un cliente en base a su ID o a la seleccion.
      */
     @FXML
     private void eliminarCliente() {
@@ -302,7 +270,7 @@ public class ClienteController {
         if (seleccionado == null) {
 
             final Integer id = Integer.parseInt(idField.getText());
-            seleccionado = datos.get(id);
+            seleccionado = DATOS.get(id);
         }
 
         if (seleccionado == null) {
@@ -323,12 +291,13 @@ public class ClienteController {
     }
 
     /**
-     * Limpia selecciones e input del usuario (Borra el ID buscado y desactiva los botones de eliminar/modificar)
+     * Limpia selecciones e input del usuario.
      */
-    private void limpiarFormulario() {
-
+    private void limpiarFormulario()
+    {
         // La instancia es parte de la ventana del formulario y no contiene los items a limpiar.
-        if (tablaClientes == null) {
+        if (tablaClientes == null)
+        {
             return;
         }
 
@@ -341,10 +310,10 @@ public class ClienteController {
     }
 
     /**
-     * Selecciona a un cliente en base a un ID, o la seleccion de la tabla
+     * Selecciona a un cliente en base a un ID, o la seleccion de la tabla.
      */
-    void seleccionarCliente(Integer id) {
-
+    void seleccionarCliente(Integer id)
+    {
         Cliente seleccionado = null;
 
         // Toma la fila seleccionada si viene de la tabla, si viene del ID lo busca en la base de datos
@@ -371,14 +340,6 @@ public class ClienteController {
 
         modificarClienteButton.setDisable(false);
         eliminarClienteButton.setDisable(false);
-
-        /*rutField.setText(String.valueOf(seleccionado.getRut()));
-        nombreField.setText(seleccionado.getNombre());
-        correoField.setText(seleccionado.getCorreo());
-        telefonoField.setText(String.valueOf(seleccionado.getTelefono()));
-        direccionField.setText(seleccionado.getDireccion());
-        agregarClienteButton.setDisable(true);*/
-
     }
 
     /**
@@ -467,8 +428,8 @@ public class ClienteController {
     /**
      * Rellena el formulario con los datos del cliente a modificar.
      */
-    private void cargarFormulario(Cliente cliente) {
-
+    private void cargarFormulario(Cliente cliente)
+    {
         clienteEnEdicion = cliente;
 
         // Bloquea el rut para que no se pueda cambiar al editar
@@ -489,7 +450,22 @@ public class ClienteController {
      * Cierra la ventana del formulario
      */
     private void cerrarFormulario() {
-
         ventana.close();
+    }
+
+    /**
+     * Comprueba la validez de campos en tiempo real utilizando una instancia del objeto para comprobacion.
+     */
+    private void inicializarValidacion()
+    {
+        clienteSample = new Cliente();
+        errorLabel.setText("");
+
+        Utilidades.validarCampo(rutField, errorLabel, t -> clienteSample.setRut(t));
+        Utilidades.validarCampo(nombreField, errorLabel, t -> clienteSample.setNombre(t));
+        Utilidades.validarCampo(correoField, errorLabel, t -> clienteSample.setCorreo(t));
+        Utilidades.validarCampo(telefonoField, errorLabel, t -> clienteSample.setTelefono(Integer.valueOf(t)));
+        Utilidades.validarCampo(direccionField, errorLabel, t -> clienteSample.setDireccion(t));
+
     }
 }

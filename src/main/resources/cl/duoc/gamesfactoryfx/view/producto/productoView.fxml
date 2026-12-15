@@ -6,13 +6,12 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="700.0" prefWidth="1115.0" VBox.vgrow="ALWAYS" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.ProductoController">
+<BorderPane prefHeight="700.0" prefWidth="1115.0" VBox.vgrow="ALWAYS" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gamesfactoryfx.controller.ProductoController">
    <center>
             <VBox spacing="5.0">
                <children>
@@ -42,6 +41,12 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
+                  <VBox prefHeight="45.0" prefWidth="897.0" spacing="2.0">
+                     <children>
+                        <Label text="Busca productos" />
+                        <TextField fx:id="buscarField" promptText="Filtra en tiempo real por nombre, SKU, tipo o estado" />
+                     </children>
+                  </VBox>
                   <VBox prefHeight="45.0" prefWidth="897.0" spacing="2.0">
                      <children>
                         <Label text="Seleccion por ID" />
