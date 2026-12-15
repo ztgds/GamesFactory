@@ -26,7 +26,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -36,14 +35,18 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-public class PedidoController
-{
+/**
+ * Controlador que maneja la pantalla de pedidos
+ */
+public class PedidoController {
     /**
      * Ruta de la vista actual.
      */
     private static final String RUTA = "/cl/duoc/gamesfactoryfx/view/pedido/";
 
-    // VISTA PRINCIPAL
+    /**
+     * VISTA PRINCIPAL
+     */
     @FXML private TableView<Pedido> tablaPedidos;
     @FXML private TableColumn<Pedido, Integer> colIdPedido;
     @FXML private TableColumn<Pedido, String> colCliente;
@@ -56,8 +59,11 @@ public class PedidoController
     @FXML private Button modificarPedidoButton;
     @FXML private Button eliminarPedidoButton;
 
-    // FORMULARIO
+    /**
+     * FORMULARIO
+     */
     @FXML private TableView<Producto> tablaProductos;
+    @FXML private TableView<Cliente> tablaClientes;
     @FXML private TableColumn<Producto, Integer> colId;
     @FXML private TableColumn<Producto, String> colTipo;
     @FXML private TableColumn<Producto, String> colSku;
@@ -67,7 +73,6 @@ public class PedidoController
     @FXML private TableColumn<Producto, Integer> colStock;
     @FXML private TableColumn<Producto, Boolean> colUsado;
     @FXML private TableColumn<Producto, Boolean> colEspecial;
-    @FXML private TableView<Cliente> tablaClientes;
     @FXML private TableColumn<Cliente, Integer> colClienteId;
     @FXML private TableColumn<Cliente, String> colRut;
     @FXML private TableColumn<Cliente, String> colClienteNombre;
@@ -80,8 +85,19 @@ public class PedidoController
     @FXML private Button agregarProductoButton;
     @FXML private Button agregarPedidoButton;
 
+    /**
+     * Guarda la ventana
+     */
     private Stage ventana;
+
+    /**
+     * Guarda el cliente que se confirmo para el pedido nuevo
+     */
     private Cliente clienteSeleccionado;
+
+    /**
+     * Guarda el pedido al que se le va a modificar el estado
+     */
     private Pedido pedidoEnEdicion;
 
     /**
@@ -93,11 +109,20 @@ public class PedidoController
     private final ProductoRepository productoDao = new MySqlProductoRepository(new ProductoDaoMySql());
     private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql());
 
+    /**
+     * Listas que mantienen los pedidos y productos mostrados en las tablas
+     */
     private final ObservableList<Pedido> pedidos = FXCollections.observableArrayList();
     private final ObservableList<Producto> productos = FXCollections.observableArrayList();
+
+    /**
+     * Guarda el ID y nombre de cada cliente para mostrarlo rapido en la tabla
+     */
     private final Map<Integer, String> nombresClientes = new HashMap<>();
 
-    // Productos que se van agregando al pedido en el formulario.
+    /**
+     * Productos que se van agregando al pedido en el formulario
+     */
     private final ArrayList<Producto> productosPedido = new ArrayList<>();
 
     @FXML
@@ -116,6 +141,9 @@ public class PedidoController
         }
     }
 
+    /**
+     * Configura las columnas, el buscador por ID y los eventos de la tabla principal
+     */
     private void iniciarVista() throws VistaException
     {
         if (!pedidoDao.getConectado())
@@ -128,11 +156,11 @@ public class PedidoController
         colValor.setCellValueFactory(new PropertyValueFactory<>("precioFinal"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
-        // Cliente asociado.
+        // Busca el nombre del cliente usando su ID para mostrarlo en la columna
         colCliente.setCellValueFactory(c -> new ReadOnlyStringWrapper(
                 nombresClientes.getOrDefault(c.getValue().getIdCliente(), "Desconocido")));
 
-        // Productos seleccionados.
+        // Junta los nombres de todos los productos del pedido separados por una coma
         colProductos.setCellValueFactory(c -> new ReadOnlyStringWrapper(
                 c.getValue().getProductos().stream()
                         .map(Producto::getNombre)
@@ -161,8 +189,8 @@ public class PedidoController
 
         // Asigna el ID al campo de texto.
         tablaPedidos.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
-            if (news != null)
-            {
+            if (news != null) {
+
                 idField.setText(String.valueOf(news.getId()));
             }
         });
@@ -171,8 +199,8 @@ public class PedidoController
         tablaPedidos.setRowFactory(tv -> {
             TableRow<Pedido> fila = new TableRow<>();
             fila.setOnMouseClicked(event -> {
-                if (fila.isEmpty())
-                {
+                if (fila.isEmpty()) {
+
                     tablaPedidos.getSelectionModel().clearSelection();
                     idField.clear();
                 }
@@ -180,12 +208,16 @@ public class PedidoController
             return fila;
         });
 
+        // Desactiva los botones de eliminar y modificar mientras no haya un pedido seleccionado
         eliminarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
         modificarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
 
         cargarPedidos();
     }
 
+    /**
+     * Configura las tablas de productos y clientes dentro del formulario para crear un pedido
+     */
     private void iniciarFormulario()
     {
         // CLIENTE

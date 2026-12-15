@@ -1,13 +1,11 @@
-package cl.duoc.gamesfactoryfx.dao.plataforma;
+package cl.duoc.gamesfactoryfx.dao.Plataforma;
 
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
 import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.productos.Plataforma;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class PlataformaDaoMySql implements PlataformaDao {
     private Boolean conectado;

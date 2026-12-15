@@ -76,7 +76,7 @@ public class DashboardController {
             Parent vistaCargada = FXMLLoader.load(vista);
             vboxVista.getChildren().setAll(vistaCargada);
 
-            // Recorre los botones del menu, dejando en estilo de negrita el seleccionado y los demas con estilo normal
+            // Recorre los botones del menu, dejando en negrita el seleccionado y los demas normales
             for (Button b : botonesMenu)
             {
                 Boolean bold = (boton != null && b == boton);
@@ -85,6 +85,8 @@ public class DashboardController {
         }
         catch (IOException e)
         {
+            // Lanza un error y regresa al menu principal
+            // si falla la lectura del FXML o la conexion a la BDD.
             cargarPrincipal();
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar vista",
                     "Se ha producido un error al cargar la vista (:" + fxml + ")\n" + e.getMessage());
