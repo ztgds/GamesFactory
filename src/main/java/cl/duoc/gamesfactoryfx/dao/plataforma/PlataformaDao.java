@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.dao.Plataforma;
+package cl.duoc.gamesfactoryfx.dao.plataforma;
 
 import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.productos.Plataforma;

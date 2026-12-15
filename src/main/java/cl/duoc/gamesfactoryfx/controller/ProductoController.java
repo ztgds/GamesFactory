@@ -9,7 +9,6 @@ import cl.duoc.gamesfactoryfx.repository.MySqlProductoRepository;
 import cl.duoc.gamesfactoryfx.repository.PlataformaRepository;
 import cl.duoc.gamesfactoryfx.repository.ProductoRepository;
 import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
-import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.model.productos.*;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
@@ -23,7 +22,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 

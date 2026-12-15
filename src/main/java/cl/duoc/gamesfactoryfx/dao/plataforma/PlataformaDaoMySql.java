@@ -3,7 +3,6 @@ package cl.duoc.gamesfactoryfx.dao.plataforma;
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;
 import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.productos.Plataforma;
-import cl.duoc.gamesfactoryfx.dao.plataforma.PlataformaDao;
 
 import java.sql.*;
 import java.util.ArrayList;
