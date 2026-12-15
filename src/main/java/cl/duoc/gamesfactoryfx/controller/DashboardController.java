@@ -77,13 +77,10 @@ public class DashboardController {
             vboxVista.getChildren().setAll(vistaCargada);
 
             // Recorre los botones del menu, dejando en estilo de negrita el seleccionado y los demas con estilo normal
-            if (boton != null)
+            for (Button b : botonesMenu)
             {
-                for (Button b : botonesMenu)
-                {
-                    Boolean bold = (b == boton);
-                    b.setFont(Font.font(b.getFont().getFamily(), (bold ? FontWeight.BOLD : FontWeight.NORMAL), b.getFont().getSize()));
-                }
+                Boolean bold = (boton != null && b == boton);
+                b.setFont(Font.font(b.getFont().getFamily(), (bold ? FontWeight.BOLD : FontWeight.NORMAL), b.getFont().getSize()));
             }
         }
         catch (IOException e)
