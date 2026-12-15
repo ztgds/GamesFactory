@@ -42,7 +42,7 @@ public class PedidoController
      */
     private static final String RUTA = "/cl/duoc/gamesfactoryfx/view/pedido/";
 
-    // VISTA PRINCIPAL (tabla de pedidos)
+    // VISTA PRINCIPAL
     @FXML private TableView<Pedido> tablaPedidos;
     @FXML private TableColumn<Pedido, Integer> colIdPedido;
     @FXML private TableColumn<Pedido, String> colCliente;
@@ -55,7 +55,7 @@ public class PedidoController
     @FXML private Button modificarPedidoButton;
     @FXML private Button eliminarPedidoButton;
 
-    // FORMULARIO (seleccion de productos y cliente)
+    // FORMULARIO
     @FXML private TableView<Producto> tablaProductos;
     @FXML private TableColumn<Producto, Integer> colId;
     @FXML private TableColumn<Producto, String> colTipo;
@@ -74,6 +74,7 @@ public class PedidoController
     @FXML private TableColumn<Cliente, Integer> colTelefono;
     @FXML private TableColumn<Cliente, String> colDireccion;
     @FXML private Label clienteLabel;
+    @FXML private Label productoLabel;
     @FXML private ComboBox<String> estadoBox;
     @FXML private Button agregarProductoButton;
     @FXML private Button agregarPedidoButton;
@@ -82,9 +83,11 @@ public class PedidoController
     private Cliente clienteSeleccionado;
     private Pedido pedidoEnEdicion;
 
-    // El controlador consume SOLO los Repositories (capa que centraliza el
-    // acceso a datos). Las implementaciones concretas de los DAO se inyectan
-    // aqui, de modo que la logica no depende de como se guardan los datos.
+    /**
+     * El controlador consume SOLO los Repositories (capa que centraliza el
+     * acceso a datos). Las implementaciones concretas de los DAO se inyectan
+     * aqui, de modo que la logica no depende de como se guardan los datos.
+     */
     private final PedidoRepository pedidoDao = new MySqlPedidoRepository(new PedidoDaoMySql());
     private final ProductoRepository productoDao = new MySqlProductoRepository(new ProductoDaoMySql());
     private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql());
@@ -99,12 +102,13 @@ public class PedidoController
     @FXML
     public void initialize()
     {
-        // La misma clase controla ambas vistas, cada una inyecta solo sus propios elementos.
+        // Vista table
         if (tablaPedidos != null)
         {
             iniciarTablaPedidos();
         }
 
+        // Vista formulario
         if (tablaProductos != null)
         {
             iniciarFormulario();
