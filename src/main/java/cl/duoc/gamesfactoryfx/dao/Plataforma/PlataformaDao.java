@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.dao.plataforma;
+package cl.duoc.gamesfactoryfx.dao.Plataforma;
 
 import cl.duoc.gamesfactoryfx.model.productos.Plataforma;
 

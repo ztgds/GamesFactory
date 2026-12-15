@@ -2,8 +2,8 @@ package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 import cl.duoc.gamesfactoryfx.common.Utilidades;
-import cl.duoc.gamesfactoryfx.dao.plataforma.PlataformaDao;
-import cl.duoc.gamesfactoryfx.dao.plataforma.PlataformaDaoMySql;
+import cl.duoc.gamesfactoryfx.dao.Plataforma.PlataformaDao;
+import cl.duoc.gamesfactoryfx.dao.Plataforma.PlataformaDaoMySql;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDao;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
 import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
