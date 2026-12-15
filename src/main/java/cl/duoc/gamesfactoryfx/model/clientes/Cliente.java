@@ -104,6 +104,7 @@ public class Cliente {
             throw new IllegalArgumentException("El correo esta vacio\nO se supero limite de caracteres para el correo es 120");
         }
 
+        // Si no contiene @ o el punto tira un mensaje de error
         if (!correo.contains("@") || !correo.contains(".")) {
             throw new IllegalArgumentException("El correo no es valido.");
         }
