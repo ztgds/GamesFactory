@@ -21,8 +21,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 
-public class ClienteController
-{
+public class ClienteController {
+
     /**
      * Ruta de la vista actual.
      */
@@ -82,15 +82,15 @@ public class ClienteController
     // acceso a datos). La implementacion concreta del DAO se inyecta aqui,
     // de modo que la logica no depende de como se guardan los datos.
     private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql());
-    private final ObservableList<Cliente> datos = FXCollections.observableArrayList();
+    private final ObservableList<Cliente> DATOS = FXCollections.observableArrayList();
 
     private Cliente clienteEnEdicion;
 
     @FXML
-    public void initialize()
-    {
-        if (tablaClientes == null)
-        {
+    public void initialize() {
+
+        if (tablaClientes == null) {
+
             return;
         }
 
@@ -100,7 +100,7 @@ public class ClienteController
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
-        tablaClientes.setItems(datos);
+        tablaClientes.setItems(DATOS);
 
         Utilidades.restringirFieldIntegerPos(idField);
 
@@ -148,7 +148,7 @@ public class ClienteController
             List<Cliente> clientes = clienteDao.listarTodos();
             if (clientes != null)
             {
-                datos.setAll(clientes);
+                DATOS.setAll(clientes);
             }
         }
         catch (Exception e)
@@ -245,7 +245,7 @@ public class ClienteController
         if (seleccionado == null)
         {
             final Integer id = Integer.parseInt(idField.getText());
-            seleccionado = datos.get(id);
+            seleccionado = DATOS.get(id);
         }
 
         if (seleccionado == null)
@@ -335,25 +335,6 @@ public class ClienteController
         }
     }
 
-    @FXML
-    void onEliminarCliente(ActionEvent event) {
-        eliminarCliente();
-    }
-
-    @FXML
-    void onModificarCliente(ActionEvent event) {
-        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
-        if (seleccionado != null)
-        {
-            abrirFormulario(seleccionado);
-        }
-    }
-
-    @FXML
-    void onAgregarNuevoCliente(ActionEvent event) {
-        abrirFormulario(null);
-    }
-
     /**
      * Abre la ventana del formulario.
      * @param cliente permite cargar un cliente para permitir la modificacion.
@@ -410,8 +391,25 @@ public class ClienteController
         agregarClienteButton.setText("Modificar Cliente");
     }
 
-    private void cerrarFormulario()
-    {
+    private void cerrarFormulario() {
         ventana.close();
+    }
+
+    @FXML
+    void onEliminarCliente(ActionEvent event) {
+        eliminarCliente();
+    }
+
+    @FXML
+    void onModificarCliente(ActionEvent event) {
+        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado != null) {
+            abrirFormulario(seleccionado);
+        }
+    }
+
+    @FXML
+    void onAgregarNuevoCliente(ActionEvent event) {
+        abrirFormulario(null);
     }
 }
