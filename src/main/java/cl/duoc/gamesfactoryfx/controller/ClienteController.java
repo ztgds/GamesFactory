@@ -1,6 +1,7 @@
 package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.Utilidades;
+import cl.duoc.gamesfactoryfx.dao.VistaException;
 import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDaoMySql;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
 import cl.duoc.gamesfactoryfx.repository.ClienteRepository;
@@ -92,17 +93,29 @@ public class ClienteController {
     private Cliente clienteSample;
 
     @FXML
-    public void initialize() {
+    public void initialize() throws VistaException {
         if (errorLabel != null)
         {
-            errorLabel.setText("");
-            inicializarValidacion();
+            iniciarFormulario();
         }
 
-
-        if (tablaClientes == null)
+        if (tablaClientes != null)
         {
-            return;
+           iniciarVista();
+        }
+    }
+
+    private void iniciarFormulario()
+    {
+        errorLabel.setText("");
+        inicializarValidacion();
+    }
+
+    private void iniciarVista() throws VistaException
+    {
+        if (!clienteDao.getConectado())
+        {
+            throw new VistaException("Error al cargar la vista, retornando al menu principal.");
         }
 
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -167,7 +180,6 @@ public class ClienteController {
             // Si un valor en la base de datos es incorrecto
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", (e+"\n"+"\n Por favor, comuniquese con el administrador"));
         }
-
     }
 
     @FXML

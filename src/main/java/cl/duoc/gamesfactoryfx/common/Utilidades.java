@@ -25,7 +25,7 @@ public class Utilidades
     }
 
     /**
-     * Restringe un TextField para que solo permita valores numericos Integer positivos.
+     * Restringe un TextField para que solo permita valores numericos Integer positivos usando regex.
      */
     public static void restringirFieldIntegerPos(TextField field)
     {

@@ -1,6 +1,7 @@
 package cl.duoc.gamesfactoryfx.controller;
 
 import cl.duoc.gamesfactoryfx.common.Utilidades;
+import cl.duoc.gamesfactoryfx.dao.VistaException;
 import cl.duoc.gamesfactoryfx.dao.clientes.ClienteDaoMySql;
 import cl.duoc.gamesfactoryfx.dao.compras.PedidoDaoMySql;
 import cl.duoc.gamesfactoryfx.dao.productos.ProductoDaoMySql;
@@ -74,7 +75,7 @@ public class PedidoController
     @FXML private TableColumn<Cliente, Integer> colTelefono;
     @FXML private TableColumn<Cliente, String> colDireccion;
     @FXML private Label clienteLabel;
-    @FXML private Label productoLabel;
+    @FXML private Label productosLabel;
     @FXML private ComboBox<String> estadoBox;
     @FXML private Button agregarProductoButton;
     @FXML private Button agregarPedidoButton;
@@ -100,31 +101,38 @@ public class PedidoController
     private final ArrayList<Producto> productosPedido = new ArrayList<>();
 
     @FXML
-    public void initialize()
+    public void initialize() throws VistaException
     {
-        // Vista table
+        // Vista de tabla
         if (tablaPedidos != null)
         {
-            iniciarTablaPedidos();
+            iniciarVista();
         }
 
-        // Vista formulario
+        // Vista del formulario
         if (tablaProductos != null)
         {
             iniciarFormulario();
         }
     }
 
-    private void iniciarTablaPedidos()
+    private void iniciarVista() throws VistaException
     {
+        if (!pedidoDao.getConectado())
+        {
+            throw new VistaException("Error al cargar la vista, retornando al menu principal.");
+        }
+
         colIdPedido.setCellValueFactory(new PropertyValueFactory<>("id"));
         colFechas.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         colValor.setCellValueFactory(new PropertyValueFactory<>("precioFinal"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
+        // Cliente asociado.
         colCliente.setCellValueFactory(c -> new ReadOnlyStringWrapper(
                 nombresClientes.getOrDefault(c.getValue().getIdCliente(), "Desconocido")));
 
+        // Productos seleccionados.
         colProductos.setCellValueFactory(c -> new ReadOnlyStringWrapper(
                 c.getValue().getProductos().stream()
                         .map(Producto::getNombre)
@@ -151,6 +159,7 @@ public class PedidoController
             }
         });
 
+        // Asigna el ID al campo de texto.
         tablaPedidos.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
             if (news != null)
             {
@@ -171,16 +180,24 @@ public class PedidoController
             return fila;
         });
 
-        eliminarPedidoButton.disableProperty().bind(
-                tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
-        modificarPedidoButton.disableProperty().bind(
-                tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
+        eliminarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
+        modificarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
 
         cargarPedidos();
     }
 
     private void iniciarFormulario()
     {
+        // CLIENTE
+        colClienteId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        colClienteNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
+        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
+        cargarClientes();
+
+        // PRODUCTO
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoString"));
         colSku.setCellValueFactory(new PropertyValueFactory<>("sku"));
@@ -191,19 +208,10 @@ public class PedidoController
         colEspecial.setCellValueFactory(new PropertyValueFactory<>("edicionEspecial"));
         colAdicional.setCellValueFactory(new PropertyValueFactory<>("informacionAdicional"));
 
-        // Seleccion multiple con Ctrl + click o Shift + click.
+        // Seleccion multiple con Ctrl + click.
         tablaProductos.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         tablaProductos.setItems(productos);
-
         cargarProductos();
-
-        colClienteId.setCellValueFactory(new PropertyValueFactory<>("id"));
-        colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
-        colClienteNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
-        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
-        colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
-        cargarClientes();
     }
 
     private void cargarPedidos()
@@ -316,6 +324,7 @@ public class PedidoController
     @FXML
     void onAgregarProducto(ActionEvent event)
     {
+        // Productos seleccionados de la tabla que no sean nulos como una lista.
         List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream()
                 .filter(Objects::nonNull)
                 .toList();
@@ -330,7 +339,7 @@ public class PedidoController
         for (Producto producto : seleccion)
         {
             // Una unidad por producto, no se repiten.
-            boolean yaAgregado = productosPedido.stream()
+            Boolean yaAgregado = productosPedido.stream()
                     .anyMatch(p -> p.getId().equals(producto.getId()));
 
             if (!yaAgregado)
@@ -340,9 +349,7 @@ public class PedidoController
         }
 
         tablaProductos.getSelectionModel().clearSelection();
-
-        int total = productosPedido.stream().mapToInt(Producto::getPrecioFinal).sum();
-        agregarPedidoButton.setText("Agregar Pedido (" + productosPedido.size() + " productos, $" + total + ")");
+        actualizarProductosPedido();
 
         String nombres = "";
         for (Integer i = 0; i < productosPedido.size(); i++)
@@ -351,6 +358,51 @@ public class PedidoController
         }
 
         Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Productos en el pedido: ", nombres);
+    }
+
+    @FXML
+    void onQuitarProducto(ActionEvent event)
+    {
+        List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream()
+                .filter(Objects::nonNull)
+                .toList();
+
+        if (seleccion.isEmpty())
+        {
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin seleccion",
+                    "Seleccione uno o mas productos de la tabla para quitarlos del pedido.");
+            return;
+        }
+
+        if (!productosPedido.removeAll(seleccion))
+        {
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin cambios",
+                    "Los productos seleccionados no estan en el pedido.");
+            return;
+        }
+
+        tablaProductos.getSelectionModel().clearSelection();
+        actualizarProductosPedido();
+    }
+
+    private void actualizarProductosPedido()
+    {
+        String lista = "";
+        for (int i = 0; i < productosPedido.size(); i++)
+        {
+            Producto producto = productosPedido.get(i);
+            lista += producto.getNombre() + " - ID: " + producto.getId() + " - $" + producto.getPrecioFinal();
+
+            if (i < productosPedido.size() - 1)
+            {
+                lista += ", ";
+            }
+        }
+
+        productosLabel.setText("Productos agregados: " + (lista.isEmpty() ? "ninguno" : lista));
+
+        int total = productosPedido.stream().mapToInt(Producto::getPrecioFinal).sum();
+        agregarPedidoButton.setText("Agregar Pedido (" + productosPedido.size() + " productos, $" + total + ")");
     }
 
     @FXML

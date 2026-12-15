@@ -33,7 +33,7 @@ CREATE TABLE producto
     edicion_especial BOOLEAN DEFAULT FALSE,
 
     CONSTRAINT CHK_PRODUCTO_ESTADO CHECK
-        (estado IN ('Disponible', 'Agotado', 'No disponible')),
+        (estado IN ('Disponible', 'En espera', 'Agotado', 'No disponible')),
 
     CONSTRAINT CHK_PRODUCTO_STOCK CHECK (stock >= 0)
 );
@@ -171,7 +171,3 @@ VALUES
 -- SELECT id
 -- FROM producto
 -- WHERE id_tipo = 1;
-
-
-
-

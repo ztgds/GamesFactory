@@ -132,7 +132,7 @@ public abstract class Producto implements IPrecioCalculable {
 
     // Los estados que puede tener
     public final ArrayList<String> ESTADOS_DISPONIBLES = new ArrayList<>(
-        List.of("Disponible", "Agotado", "No disponible")
+        List.of("Disponible", "En espera", "Agotado", "No disponible")
     );
 
     private Integer stock;
