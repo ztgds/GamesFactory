@@ -38,117 +38,117 @@ import java.util.stream.Collectors;
 /**
  * Controlador que maneja la pantalla de pedidos
  */
-public class PedidoController {
+public class PedidoController { // clase controlador de pedidos
     /**
      * Ruta de la vista actual.
      */
-    private static final String RUTA = "/cl/duoc/gamesfactoryfx/view/pedido/";
+    private static final String RUTA = "/cl/duoc/gamesfactoryfx/view/pedido/"; // ruta vistas de los pedidos
 
     /**
      * VISTA PRINCIPAL
      */
-    @FXML private TableView<Pedido> tablaPedidos;
-    @FXML private TableColumn<Pedido, Integer> colIdPedido;
-    @FXML private TableColumn<Pedido, String> colCliente;
-    @FXML private TableColumn<Pedido, LocalDate> colFechas;
-    @FXML private TableColumn<Pedido, String> colProductos;
-    @FXML private TableColumn<Pedido, Integer> colValor;
-    @FXML private TableColumn<Pedido, String> colEstado;
-    @FXML private TextField idField;
-    @FXML private Button agregarNuevoPedidoButton;
-    @FXML private Button modificarPedidoButton;
-    @FXML private Button eliminarPedidoButton;
+    @FXML private TableView<Pedido> tablaPedidos; // tabla lista pedidos
+    @FXML private TableColumn<Pedido, Integer> colIdPedido; // columna id pedido
+    @FXML private TableColumn<Pedido, String> colCliente; // columna cliente
+    @FXML private TableColumn<Pedido, LocalDate> colFechas; // columna fechas
+    @FXML private TableColumn<Pedido, String> colProductos; // columna productos
+    @FXML private TableColumn<Pedido, Integer> colValor; // columna valor
+    @FXML private TableColumn<Pedido, String> colEstado; // columna estado
+    @FXML private TextField idField; // campo texto id
+    @FXML private Button agregarNuevoPedidoButton; // boton nuevo pedido
+    @FXML private Button modificarPedidoButton; // boton modificar pedido
+    @FXML private Button eliminarPedidoButton; // boton eliminar pedido
 
     /**
      * FORMULARIO
      */
-    @FXML private TableView<Producto> tablaProductos;
-    @FXML private TableView<Cliente> tablaClientes;
-    @FXML private TableColumn<Producto, Integer> colId;
-    @FXML private TableColumn<Producto, String> colTipo;
-    @FXML private TableColumn<Producto, String> colSku;
-    @FXML private TableColumn<Producto, String> colNombre;
-    @FXML private TableColumn<Producto, String> colAdicional;
-    @FXML private TableColumn<Producto, Integer> colPrecio;
-    @FXML private TableColumn<Producto, Integer> colStock;
-    @FXML private TableColumn<Producto, Boolean> colUsado;
-    @FXML private TableColumn<Producto, Boolean> colEspecial;
-    @FXML private TableColumn<Cliente, Integer> colClienteId;
-    @FXML private TableColumn<Cliente, String> colRut;
-    @FXML private TableColumn<Cliente, String> colClienteNombre;
-    @FXML private TableColumn<Cliente, String> colCorreo;
-    @FXML private TableColumn<Cliente, Integer> colTelefono;
-    @FXML private TableColumn<Cliente, String> colDireccion;
-    @FXML private Label clienteLabel;
-    @FXML private Label productosLabel;
-    @FXML private ComboBox<String> estadoBox;
-    @FXML private Button agregarProductoButton;
-    @FXML private Button agregarPedidoButton;
+    @FXML private TableView<Producto> tablaProductos; // tabla productos
+    @FXML private TableView<Cliente> tablaClientes; // tabla clientes
+    @FXML private TableColumn<Producto, Integer> colId; // columna id producto
+    @FXML private TableColumn<Producto, String> colTipo; // columna tipo
+    @FXML private TableColumn<Producto, String> colSku; // columna sku
+    @FXML private TableColumn<Producto, String> colNombre; // columna nombre
+    @FXML private TableColumn<Producto, String> colAdicional; // columna adicional
+    @FXML private TableColumn<Producto, Integer> colPrecio; // columna precio
+    @FXML private TableColumn<Producto, Integer> colStock; // columna stock
+    @FXML private TableColumn<Producto, Boolean> colUsado; // columna usado
+    @FXML private TableColumn<Producto, Boolean> colEspecial; // columna especial
+    @FXML private TableColumn<Cliente, Integer> colClienteId; // columna id cliente
+    @FXML private TableColumn<Cliente, String> colRut; // columna rut
+    @FXML private TableColumn<Cliente, String> colClienteNombre; // columna nombre cliente
+    @FXML private TableColumn<Cliente, String> colCorreo; // columna correo
+    @FXML private TableColumn<Cliente, Integer> colTelefono; // columna telefono
+    @FXML private TableColumn<Cliente, String> colDireccion; // columna direccion
+    @FXML private Label clienteLabel; // label cliente seleccionado
+    @FXML private Label productosLabel; // label productos agregados
+    @FXML private ComboBox<String> estadoBox; // combo estados
+    @FXML private Button agregarProductoButton; // boton agregar producto
+    @FXML private Button agregarPedidoButton; // boton agregar pedido
 
     /**
      * Guarda la ventana
      */
-    private Stage ventana;
+    private Stage ventana; // referencia ventana actual
 
     /**
      * Guarda el cliente que se confirmo para el pedido nuevo
      */
-    private Cliente clienteSeleccionado;
+    private Cliente clienteSeleccionado; // cliente elegido
 
     /**
      * Guarda el pedido al que se le va a modificar el estado
      */
-    private Pedido pedidoEnEdicion;
+    private Pedido pedidoEnEdicion; // pedido en edicion
 
     /**
      * El controlador consume SOLO los Repositories (capa que centraliza el
      * acceso a datos). Las implementaciones concretas de los DAO se inyectan
      * aqui, de modo que la logica no depende de como se guardan los datos.
      */
-    private final PedidoRepository pedidoDao = new MySqlPedidoRepository(new PedidoDaoMySql());
-    private final ProductoRepository productoDao = new MySqlProductoRepository(new ProductoDaoMySql());
-    private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql());
+    private final PedidoRepository pedidoDao = new MySqlPedidoRepository(new PedidoDaoMySql()); // repo pedidos
+    private final ProductoRepository productoDao = new MySqlProductoRepository(new ProductoDaoMySql()); // repo productos
+    private final ClienteRepository clienteDao = new MySqlClienteRepository(new ClienteDaoMySql()); // repo clientes
 
     /**
      * Listas que mantienen los pedidos y productos mostrados en las tablas
      */
-    private final ObservableList<Pedido> pedidos = FXCollections.observableArrayList();
-    private final ObservableList<Producto> productos = FXCollections.observableArrayList();
+    private final ObservableList<Pedido> pedidos = FXCollections.observableArrayList(); // lista observable pedidos
+    private final ObservableList<Producto> productos = FXCollections.observableArrayList(); // lista observable productos
 
     /**
      * Guarda el ID y nombre de cada cliente para mostrarlo rapido en la tabla
      */
-    private final Map<Integer, String> nombresClientes = new HashMap<>();
+    private final Map<Integer, String> nombresClientes = new HashMap<>(); // mapa id->nombre cliente
 
     /**
      * Productos que se van agregando al pedido en el formulario
      */
-    private final ArrayList<Producto> productosPedido = new ArrayList<>();
+    private final ArrayList<Producto> productosPedido = new ArrayList<>(); // productos del pedido actual
 
     @FXML
-    public void initialize() throws VistaException
+    public void initialize() throws VistaException // inicializa controlador
     {
         // Vista de tabla
-        if (tablaPedidos != null)
+        if (tablaPedidos != null) // si existe tabla pedidos
         {
-            iniciarVista();
+            iniciarVista(); // inicia vista principal
         }
 
         // Vista del formulario
-        if (tablaProductos != null)
+        if (tablaProductos != null) // si existe tabla productos
         {
-            iniciarFormulario();
+            iniciarFormulario(); // inicia formulario
         }
     }
 
     /**
      * Configura las columnas, el buscador por ID y los eventos de la tabla principal
      */
-    private void iniciarVista() throws VistaException
+    private void iniciarVista() throws VistaException // configura vista principal
     {
-        if (!pedidoDao.getConectado())
+        if (!pedidoDao.getConectado()) // si no hay conexion
         {
-            throw new VistaException("Error al cargar la vista, retornando al menu principal.");
+            throw new VistaException("Error al cargar la vista, retornando al menu principal."); // lanza excepcion vista
         }
 
         colIdPedido.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -166,59 +166,59 @@ public class PedidoController {
                         .map(Producto::getNombre)
                         .collect(Collectors.joining(", "))));
 
-        tablaPedidos.setItems(pedidos);
-        Utilidades.restringirFieldIntegerPos(idField);
+        tablaPedidos.setItems(pedidos); // asigna items a tabla
+        Utilidades.restringirFieldIntegerPos(idField); // restringe campo a enteros positivos
 
         // Selecciona el pedido cuyo ID se escribe en el campo.
         idField.textProperty().addListener((obs, oldv, newv) -> {
-            Pedido encontrado = pedidos.stream()
-                    .filter(p -> String.valueOf(p.getId()).equals(newv))
-                    .findFirst()
+            Pedido encontrado = pedidos.stream() // busca en lista
+                    .filter(p -> String.valueOf(p.getId()).equals(newv)) // filtra por id
+                    .findFirst() // primera coincidencia
                     .orElse(null);
 
-            if (encontrado == null)
+            if (encontrado == null) // si no encontro
             {
-                tablaPedidos.getSelectionModel().clearSelection();
+                tablaPedidos.getSelectionModel().clearSelection(); // limpia seleccion
             }
             else
             {
-                tablaPedidos.getSelectionModel().select(encontrado);
-                tablaPedidos.scrollTo(encontrado);
+                tablaPedidos.getSelectionModel().select(encontrado); // selecciona encontrado
+                tablaPedidos.scrollTo(encontrado); // scroll a encontrado
             }
         });
 
         // Asigna el ID al campo de texto.
         tablaPedidos.getSelectionModel().selectedItemProperty().addListener((obs, olds, news) -> {
-            if (news != null) {
+            if (news != null) { // si hay item nuevo
 
-                idField.setText(String.valueOf(news.getId()));
+                idField.setText(String.valueOf(news.getId())); // pone id en campo
             }
         });
 
         // Quita la seleccion al hacer click en una fila vacia.
-        tablaPedidos.setRowFactory(tv -> {
-            TableRow<Pedido> fila = new TableRow<>();
-            fila.setOnMouseClicked(event -> {
-                if (fila.isEmpty()) {
+        tablaPedidos.setRowFactory(tv -> { // factory filas personalizado
+            TableRow<Pedido> fila = new TableRow<>(); // nueva fila
+            fila.setOnMouseClicked(event -> { // click en fila
+                if (fila.isEmpty()) { // si fila vacia
 
-                    tablaPedidos.getSelectionModel().clearSelection();
-                    idField.clear();
+                    tablaPedidos.getSelectionModel().clearSelection(); // limpia seleccion
+                    idField.clear(); // limpia campo id
                 }
             });
-            return fila;
+            return fila; // devuelve fila
         });
 
         // Desactiva los botones de eliminar y modificar mientras no haya un pedido seleccionado
         eliminarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
         modificarPedidoButton.disableProperty().bind(tablaPedidos.getSelectionModel().selectedItemProperty().isNull());
 
-        cargarPedidos();
+        cargarPedidos(); // carga pedidos en tabla
     }
 
     /**
      * Configura las tablas de productos y clientes dentro del formulario para crear un pedido
      */
-    private void iniciarFormulario()
+    private void iniciarFormulario() // configura formulario
     {
         // CLIENTE
         colClienteId.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -227,7 +227,7 @@ public class PedidoController {
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
-        cargarClientes();
+        cargarClientes(); // carga clientes en tabla
 
         // PRODUCTO
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -240,223 +240,223 @@ public class PedidoController {
         colEspecial.setCellValueFactory(new PropertyValueFactory<>("edicionEspecial"));
         colAdicional.setCellValueFactory(new PropertyValueFactory<>("informacionAdicional"));
 
-        // Seleccion multiple con Ctrl + click.
+        // Seleccion multiple
         tablaProductos.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         tablaProductos.setItems(productos);
-        cargarProductos();
+        cargarProductos(); // carga productos en tabla
     }
 
-    private void cargarPedidos()
+    private void cargarPedidos() // carga lista pedidos
     {
         try
         {
             nombresClientes.clear();
-            List<Cliente> clientes = clienteDao.listarTodos();
-            if (clientes != null)
+            List<Cliente> clientes = clienteDao.listarTodos(); // obtiene todos clientes
+            if (clientes != null) // si hay clientes
             {
-                clientes.forEach(c -> nombresClientes.put(c.getId(), c.getNombre()));
+                clientes.forEach(c -> nombresClientes.put(c.getId(), c.getNombre())); // llena mapa id->nombre
             }
 
-            pedidos.setAll(pedidoDao.listarTodos());
+            pedidos.setAll(pedidoDao.listarTodos()); // setea lista pedidos
         }
-        catch (Exception e)
+        catch (Exception e) // atrapa cualquier error
         {
-            mostrarErrorCarga(e);
+            mostrarErrorCarga(e); // muestra error carga
         }
     }
 
-    private void cargarClientes()
+    private void cargarClientes() // carga lista clientes
     {
         try
         {
-            List<Cliente> clientes = clienteDao.listarTodos();
-            if (clientes != null)
+            List<Cliente> clientes = clienteDao.listarTodos(); // obtiene todos clientes
+            if (clientes != null) // si hay clientes
             {
-                tablaClientes.getItems().setAll(clientes);
+                tablaClientes.getItems().setAll(clientes); // setea items tabla
             }
         }
-        catch (Exception e)
+        catch (Exception e) // atrapa cualquier error
         {
-            mostrarErrorCarga(e);
+            mostrarErrorCarga(e); // muestra error carga
         }
     }
 
-    private void cargarProductos()
+    private void cargarProductos() // carga lista productos
     {
         try
         {
-            productoDao.actualizarEstados();
-            List<Producto> lista = productoDao.listarTodos();
-            if (lista != null)
+            productoDao.actualizarEstados(); // actualiza estados productos
+            List<Producto> lista = productoDao.listarTodos(); // obtiene todos productos
+            if (lista != null) // si hay productos
             {
-                lista.forEach(p -> p.calcularStock(lista));
-                productos.setAll(lista.stream().filter(p -> p.getEstado().equals("Disponible")).toList());
+                lista.forEach(p -> p.calcularStock(lista)); // calcula stock cada uno
+                productos.setAll(lista.stream().filter(p -> p.getEstado().equals("Disponible")).toList()); // filtra disponibles
             }
         }
-        catch (Exception e)
+        catch (Exception e) // atrapa cualquier error
         {
-            mostrarErrorCarga(e);
+            mostrarErrorCarga(e); // muestra error carga
         }
     }
 
-    private void mostrarErrorCarga(Exception e)
+    private void mostrarErrorCarga(Exception e) // muestra alerta error carga
     {
-        Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ",
+        Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar la base de datos: ", // alerta error
                 e + "\n\nPor favor, comuniquese con el administrador");
     }
 
     @FXML
-    void onAgregarNuevoPedido(ActionEvent event)
+    void onAgregarNuevoPedido(ActionEvent event) // boton de accion para nuevo pedido
     {
         try
         {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "agregarPedidoView.fxml"));
-            Parent root = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "agregarPedidoView.fxml")); // carga fxml
+            Parent root = loader.load(); // carga vista
 
             mostrarVentana(loader.getController(), root, "Agregar Pedido");
         }
-        catch (IOException e)
+        catch (IOException e) // atrapa error
         {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage());
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage()); // alerta error
         }
     }
 
     private void mostrarVentana(PedidoController formulario, Parent root, String titulo)
     {
-        Stage nuevaVentana = new Stage();
-        formulario.ventana = nuevaVentana;
+        Stage nuevaVentana = new Stage(); // nueva ventana
+        formulario.ventana = nuevaVentana; // guarda referencia
 
-        nuevaVentana.setTitle(titulo);
-        nuevaVentana.setScene(new Scene(root));
-        nuevaVentana.initOwner(tablaPedidos.getScene().getWindow());
-        nuevaVentana.initModality(Modality.WINDOW_MODAL);
-        nuevaVentana.showAndWait();
+        nuevaVentana.setTitle(titulo); // pone titulo
+        nuevaVentana.setScene(new Scene(root)); // pone escena
+        nuevaVentana.initOwner(tablaPedidos.getScene().getWindow()); // dueño ventana principal
+        nuevaVentana.initModality(Modality.WINDOW_MODAL); // modalidad ventana
+        nuevaVentana.showAndWait(); // muestra y espera
 
-        cargarPedidos();
+        cargarPedidos(); // recarga pedidos al cerrar
     }
 
     @FXML
-    void onConfirmarCliente(ActionEvent event)
+    void onConfirmarCliente(ActionEvent event) // handler confirma cliente
     {
-        Cliente cliente = tablaClientes.getSelectionModel().getSelectedItem();
+        Cliente cliente = tablaClientes.getSelectionModel().getSelectedItem(); // cliente seleccionado
 
-        if (cliente == null)
+        if (cliente == null) // si no hay seleccion
         {
-            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin seleccion", "Seleccione un cliente en la tabla.");
+            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin seleccion", "Seleccione un cliente en la tabla."); // alerta warning
             return;
         }
 
-        clienteSeleccionado = cliente;
-        clienteLabel.setText("Cliente seleccionado: " + cliente.getNombre() + " (" + cliente.getRut() + ")");
+        clienteSeleccionado = cliente; // guarda cliente
+        clienteLabel.setText("Cliente seleccionado: " + cliente.getNombre() + " (" + cliente.getRut() + ")"); // actualiza label
     }
 
     /**
      * Agrega al pedido todos los productos seleccionados en la tabla.
      */
     @FXML
-    void onAgregarProducto(ActionEvent event)
+    void onAgregarProducto(ActionEvent event) // boton de accion
     {
         // Productos seleccionados de la tabla que no sean nulos como una lista.
-        List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream()
+        List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream() // seleccionados no nulos
                 .filter(Objects::nonNull)
                 .toList();
 
-        if (seleccion.isEmpty())
+        if (seleccion.isEmpty()) // si esta vacio
         {
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin seleccion",
-                    "Seleccione uno o mas productos en la tabla.");
+                    "Seleccione uno o mas productos en la tabla."); // alerta warning
             return;
         }
 
-        for (Producto producto : seleccion)
+        for (Producto producto : seleccion) // recorre seleccionados
         {
             // Una unidad por producto, no se repiten.
-            Boolean yaAgregado = productosPedido.stream()
+            Boolean yaAgregado = productosPedido.stream() // verifica si ya esta
                     .anyMatch(p -> p.getId().equals(producto.getId()));
 
-            if (!yaAgregado)
+            if (!yaAgregado) // si no agregado
             {
-                productosPedido.add(producto);
+                productosPedido.add(producto); // agrega a lista
             }
         }
 
-        tablaProductos.getSelectionModel().clearSelection();
-        actualizarProductosPedido();
+        tablaProductos.getSelectionModel().clearSelection(); // limpia seleccion tabla
+        actualizarProductosPedido(); // actualiza label productos
 
         String nombres = "";
-        for (Integer i = 0; i < productosPedido.size(); i++)
+        for (Integer i = 0; i < productosPedido.size(); i++) // recorre productos pedido
         {
-            nombres += productosPedido.get(i).getNombre() + " - ID: " +  productosPedido.get(i).getId() + "\n";
+            nombres += productosPedido.get(i).getNombre() + " - ID: " +  productosPedido.get(i).getId() + "\n"; // concatena nombre e id
         }
 
-        Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Productos en el pedido: ", nombres);
+        Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Productos en el pedido: ", nombres); // alerta info productos
     }
 
     @FXML
-    void onQuitarProducto(ActionEvent event)
+    void onQuitarProducto(ActionEvent event) // boton de accion
     {
-        List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream()
+        List<Producto> seleccion = tablaProductos.getSelectionModel().getSelectedItems().stream() // seleccionados tabla
                 .filter(Objects::nonNull)
                 .toList();
 
-        if (seleccion.isEmpty())
+        if (seleccion.isEmpty()) // si esta vacio
         {
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin seleccion",
-                    "Seleccione uno o mas productos de la tabla para quitarlos del pedido.");
-            return;
+                    "Seleccione uno o mas productos de la tabla para quitarlos del pedido."); // alerta warning
+            return; // sale
         }
 
-        if (!productosPedido.removeAll(seleccion))
+        if (!productosPedido.removeAll(seleccion)) // intenta quitar todos
         {
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Sin cambios",
-                    "Los productos seleccionados no estan en el pedido.");
+                    "Los productos seleccionados no estan en el pedido."); // alerta warning
             return;
         }
 
-        tablaProductos.getSelectionModel().clearSelection();
-        actualizarProductosPedido();
+        tablaProductos.getSelectionModel().clearSelection(); // limpia seleccion
+        actualizarProductosPedido(); // actualiza label
     }
 
-    private void actualizarProductosPedido()
+    private void actualizarProductosPedido() // actualiza label productos pedido
     {
-        String lista = "";
-        for (int i = 0; i < productosPedido.size(); i++)
+        String lista = ""; // string vacio
+        for (int i = 0; i < productosPedido.size(); i++) // recorre productos
         {
-            Producto producto = productosPedido.get(i);
-            lista += producto.getNombre() + " - ID: " + producto.getId() + " - $" + producto.getPrecioFinal();
+            Producto producto = productosPedido.get(i); // producto actual
+            lista += producto.getNombre() + " - ID: " + producto.getId() + " - $" + producto.getPrecioFinal(); // agrega info
 
-            if (i < productosPedido.size() - 1)
+            if (i < productosPedido.size() - 1) // si no es ultimo
             {
-                lista += ", ";
+                lista += ", "; // agrega separador
             }
         }
 
-        productosLabel.setText("Productos agregados: " + (lista.isEmpty() ? "ninguno" : lista));
+        productosLabel.setText("Productos agregados: " + (lista.isEmpty() ? "ninguno" : lista)); // setea label
 
-        int total = productosPedido.stream().mapToInt(Producto::getPrecioFinal).sum();
-        agregarPedidoButton.setText("Agregar Pedido (" + productosPedido.size() + " productos, $" + total + ")");
+        int total = productosPedido.stream().mapToInt(Producto::getPrecioFinal).sum(); // suma precios
+        agregarPedidoButton.setText("Agregar Pedido (" + productosPedido.size() + " productos, $" + total + ")"); // actualiza boton
     }
 
     @FXML
-    void onAgregarPedido(ActionEvent event)
+    void onAgregarPedido(ActionEvent event) // agregar pedido
     {
-        if (clienteSeleccionado == null || productosPedido.isEmpty())
+        if (clienteSeleccionado == null || productosPedido.isEmpty()) // valida cliente y productos
         {
             Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "No se pudo agregar el Pedido",
-                    "Confirme un cliente y agregue al menos un producto.");
+                    "Confirme un cliente y agregue al menos un producto."); // alerta warning
             return;
         }
 
-        if (!pedidoDao.getConectado())
+        if (!pedidoDao.getConectado()) // verifica conexion
         {
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos",
-                    "Error de conexion, no se pudieron guardar los cambios.");
+                    "Error de conexion, no se pudieron guardar los cambios."); // alerta error
             return;
         }
 
         try
         {
-            Pedido pedido = new Pedido(
+            Pedido pedido = new Pedido( // crea nuevo pedido
                     null,
                     clienteSeleccionado.getId(),
                     new ArrayList<>(productosPedido),
@@ -464,89 +464,89 @@ public class PedidoController {
                     "Procesando"
             );
 
-            pedidoDao.insertar(pedido);
-            productoDao.actualizarEstados();
+            pedidoDao.insertar(pedido); // inserta en base
+            productoDao.actualizarEstados(); // actualiza estados
 
-            if (ventana != null)
+            if (ventana != null) // si hay ventana
             {
-                ventana.close();
+                ventana.close(); // cierra ventana
             }
         }
-        catch (Exception e)
+        catch (Exception e) // atrapa error
         {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "No se pudo agregar el Pedido", e.getMessage());
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "No se pudo agregar el Pedido", e.getMessage()); // alerta error
         }
     }
 
     @FXML
-    void onModificarPedido(ActionEvent event)
+    void onModificarPedido(ActionEvent event) // modificar pedido
     {
-        Pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
+        Pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem(); // pedido seleccionado
 
-        if (seleccionado == null)
+        if (seleccionado == null) // si seleccionado es null
         {
             return;
         }
 
         try
         {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "modificarPedidoView.fxml"));
-            Parent root = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "modificarPedidoView.fxml")); // carga fxml
+            Parent root = loader.load(); // carga vista
 
-            PedidoController formulario = loader.getController();
-            formulario.cargarEstado(seleccionado);
+            PedidoController formulario = loader.getController(); // obtiene controlador
+            formulario.cargarEstado(seleccionado); // carga estado
 
-            mostrarVentana(formulario, root, "Modificar Pedido");
+            mostrarVentana(formulario, root, "Modificar Pedido"); // muestra ventana
         }
-        catch (IOException e)
+        catch (IOException e) // atrapa error io
         {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage());
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir el formulario", e.getMessage()); // alerta error
         }
     }
 
-    private void cargarEstado(Pedido pedido)
+    private void cargarEstado(Pedido pedido) // carga estado en formulario
     {
-        pedidoEnEdicion = pedido;
-        estadoBox.getItems().setAll(pedido.ESTADOS_DISPONIBLES);
-        estadoBox.getItems().remove("En espera");
-        estadoBox.setValue(pedido.getEstado());
-    }
-
-    @FXML
-    void onGuardarEstado(ActionEvent event)
-    {
-        if (!pedidoDao.getConectado())
-        {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos",
-                    "Error de conexion, no se pudieron guardar los cambios.");
-            return;
-        }
-
-        pedidoEnEdicion.setEstado(estadoBox.getValue());
-        pedidoDao.actualizar(pedidoEnEdicion);
-        ventana.close();
+        pedidoEnEdicion = pedido; // guarda pedido
+        estadoBox.getItems().setAll(pedido.ESTADOS_DISPONIBLES); // setea estados disponibles
+        estadoBox.getItems().remove("En espera"); // quita en espera
+        estadoBox.setValue(pedido.getEstado()); // selecciona actual
     }
 
     @FXML
-    void onEliminarPedido(ActionEvent event)
+    void onGuardarEstado(ActionEvent event) // guardar estado
     {
-        Pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
-
-        if (seleccionado == null)
-        {
-            return;
-        }
-
-        if (!pedidoDao.getConectado())
+        if (!pedidoDao.getConectado()) // verifica conexion
         {
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos",
-                    "Error de conexion, no se pudieron guardar los cambios.");
+                    "Error de conexion, no se pudieron guardar los cambios."); // alerta error
             return;
         }
 
-        pedidoDao.eliminar(seleccionado.getId());
-        productoDao.actualizarEstados();
-        idField.clear();
-        cargarPedidos();
+        pedidoEnEdicion.setEstado(estadoBox.getValue()); // setea nuevo estado
+        pedidoDao.actualizar(pedidoEnEdicion); // actualiza en base
+        ventana.close(); // cierra ventana
+    }
+
+    @FXML
+    void onEliminarPedido(ActionEvent event) // eliminar pedido
+    {
+        Pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem(); // pedido seleccionado
+
+        if (seleccionado == null) // si es null
+        {
+            return;
+        }
+
+        if (!pedidoDao.getConectado()) // verifica conexion
+        {
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error en la conexion con la Base de Datos",
+                    "Error de conexion, no se pudieron guardar los cambios."); // alerta error
+            return;
+        }
+
+        pedidoDao.eliminar(seleccionado.getId()); // elimina de base
+        productoDao.actualizarEstados(); // actualiza estados
+        idField.clear(); // limpia campo id
+        cargarPedidos(); // recarga lista
     }
 }

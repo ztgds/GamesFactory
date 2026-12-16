@@ -1,6 +1,6 @@
-package cl.duoc.gamesfactoryfx.model.productos;
+package cl.duoc.gamesfactoryfx.model.productos; // paquete de los modelos de producto
 
-import java.util.ArrayList;
+import java.util.ArrayList; // la lista en la que se busca
 
 /**
  * Plataforma (Como PlayStation 5, o Xbox Series)
@@ -10,20 +10,20 @@ public class Plataforma {
     /**
      * Identificador de la plataforma
      */
-    private Integer ID;
-    public Integer getId() {
+    private Integer ID; // su numero unico
+    public Integer getId() { // lo devuelve
         return ID;
     }
 
     /**
      * Nombre de la plataforma (Unico)
      */
-    private String nombre;
+    private String nombre; // su nombre
 
-    public String getNombre() {
+    public String getNombre() { // lo devuelve
         return nombre;
     }
-    public void setNombre(String nombre) {
+    public void setNombre(String nombre) { // lo cambia
         // No puede ser vacio ni mas largo de 30 letras
         if (nombre == null || nombre.isBlank() || nombre.length() > 30) {
             throw new IllegalArgumentException("El limite de caracteres para la plataforma es de 30.");
@@ -33,38 +33,38 @@ public class Plataforma {
     }
 
     public Plataforma(Integer id, String nombre) {
-        this.ID = id;
-        this.setNombre(nombre);
+        this.ID = id; // su id
+        this.setNombre(nombre); // su nombre, validado
     }
 
     /**
      * Buscar una plataforma por su id dentro de una lista de plataformas
      */
     public static Plataforma get(Integer id, ArrayList<Plataforma> plataformas) {
-        for (Plataforma plataforma : plataformas) {
-            if (plataforma.getId().equals(id)) {
-                return plataforma;
+        for (Plataforma plataforma : plataformas) { // recorre la lista
+            if (plataforma.getId().equals(id)) { // si el id coincide
+                return plataforma; // la devuelve
             }
         }
 
-        return null;
+        return null; // si no la encontro
     }
 
     /**
      * Buscar una plataforma por su nombre dentro de una lista de plataformas
      */
     public static Plataforma get(String nombre, ArrayList<Plataforma> plataformas) {
-        for (Plataforma plataforma : plataformas) {
-            if (plataforma.getNombre().equals(nombre)) {
-                return plataforma;
+        for (Plataforma plataforma : plataformas) { // recorre la lista
+            if (plataforma.getNombre().equals(nombre)) { // si el nombre coincide
+                return plataforma; // la devuelve
             }
         }
 
-        return null;
+        return null; // si no la encontro
     }
 
     @Override
     public String toString() {
-        return this.getNombre() + " (ID " + ID + ")";
+        return this.getNombre() + " (ID " + ID + ")"; // como se muestra en la pantalla
     }
 }

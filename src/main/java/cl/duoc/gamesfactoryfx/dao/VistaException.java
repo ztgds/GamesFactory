@@ -1,13 +1,11 @@
-package cl.duoc.gamesfactoryfx.dao;
+package cl.duoc.gamesfactoryfx.dao; // paquete de los DAO
 
-import java.io.IOException;
+import java.io.IOException; // hereda del error de lectura
 
-/**
- * Si no se logra conectar a la base de datos dentro de los controladores de la GUI..
- */
+// Error de la vista: cuando no se puede cargar un FXML o mostrar una pantalla
 public class VistaException extends IOException {
 
-    public VistaException(String mensaje) {
+    public VistaException(String mensaje) { // recibe el texto que se mostrara
         super(mensaje);
     }
 }

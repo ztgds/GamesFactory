@@ -1,11 +1,11 @@
-package cl.duoc.gamesfactoryfx.common;
+package cl.duoc.gamesfactoryfx.common; // paquete de utilidades comunes
 
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.control.TextFormatter;
+import javafx.scene.control.Alert; // los mensajes de la pantalla
+import javafx.scene.control.Label; // el texto de error bajo el campo
+import javafx.scene.control.TextField; // los campos de texto
+import javafx.scene.control.TextFormatter; // para limitar que se puede escribir
 
-import java.util.function.Consumer;
+import java.util.function.Consumer; // para pasar una accion como parametro
 
 /**
  * Serie de utilidades para la Interfaz de usuario
@@ -17,11 +17,11 @@ public class Utilidades
      */
     public static void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje)
     {
-        Alert alerta = new Alert(tipo);
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
+        Alert alerta = new Alert(tipo); // arma la alerta del tipo que pidan
+        alerta.setTitle(titulo); // el titulo de la ventanita
+        alerta.setHeaderText(null); // sin encabezado, solo el mensaje
+        alerta.setContentText(mensaje); // el texto que se va a leer
+        alerta.showAndWait(); // la muestra y espera que la cierren
     }
 
     /**
@@ -29,8 +29,8 @@ public class Utilidades
      */
     public static void restringirFieldIntegerPos(TextField field)
     {
-        field.setTextFormatter(new TextFormatter<>(change ->
-                change.getControlNewText().matches("^(0|[1-9]\\d*)?$") ? change : null
+        field.setTextFormatter(new TextFormatter<>(change -> // solo deja lo que pasa el filtro
+                change.getControlNewText().matches("^(0|[1-9]\\d*)?$") ? change : null // numero entero positivo o vacio
         ));
     }
 
@@ -40,15 +40,15 @@ public class Utilidades
      */
     public static void validarCampo(TextField campo, Label label, Consumer<String> accion)
     {
-        campo.textProperty().addListener((obs, antiguo, nuevo) -> {
+        campo.textProperty().addListener((obs, antiguo, nuevo) -> { // mira cada cambio del campo
             try {
-                accion.accept(nuevo);
-                campo.setStyle(null);
-                label.setText("");
+                accion.accept(nuevo); // prueba el nuevo valor contra la accion
+                campo.setStyle(null); //
+                label.setText(""); // esconde el mensaje de error
             }
-            catch (Exception e) {
-                campo.setStyle("-fx-border-color: red;");
-                label.setText(e.getMessage());
+            catch (Exception e) { // si algo no esta bien
+                campo.setStyle("-fx-border-color: red;"); // lo marca en rojo
+                label.setText(e.getMessage()); // deja el motivo bajo el campo
             }
         });
     }

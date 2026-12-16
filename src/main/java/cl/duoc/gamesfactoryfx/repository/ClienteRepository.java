@@ -1,22 +1,15 @@
-package cl.duoc.gamesfactoryfx.repository;
+package cl.duoc.gamesfactoryfx.repository; // paquete de los repositorios
 
-import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
+import cl.duoc.gamesfactoryfx.model.clientes.Cliente; // el modelo de cliente
 
-import java.util.List;
+import java.util.List; // para devolver listas
 
-/**
- * Contrato de acceso a datos de Clientes.
- *
- * La capa de presentacion (controladores) consume SOLO esta interfaz,
- * nunca la implementacion concreta del DAO. Asi la logica de negocio
- * queda desacoplada de como se persisten los datos (base de datos,
- * archivo, etc.).
- */
+// El contrato de la capa de datos de clientes: solo dice que se puede hacer, no como
 public interface ClienteRepository {
-    List<Cliente> listarTodos();
-    void insertar(Cliente cliente);
-    void actualizar(Cliente cliente);
-    void eliminar(int id);
-    Cliente buscarPorId(int id);
-    Boolean getConectado();
+    List<Cliente> listarTodos(); // sacar todos los clientes
+    void insertar(Cliente cliente); // guardar uno nuevo
+    void actualizar(Cliente cliente); // editar uno que ya existe
+    void eliminar(int id); // borrarlo por su id
+    Cliente buscarPorId(int id); // sacarlo por su id
+    Boolean getConectado(); // si la base esta respondiendo
 }

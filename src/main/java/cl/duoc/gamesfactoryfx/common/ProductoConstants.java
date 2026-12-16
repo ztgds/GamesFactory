@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.common;
+package cl.duoc.gamesfactoryfx.common; // paquete de utilidades comunes
 
 public final class ProductoConstants {
     /**
@@ -11,8 +11,8 @@ public final class ProductoConstants {
      */
     public static final Double AUMENTO_EDICION_ESPECIAL = 1.70; // edicion especial sale 70% mas caro
 
-    // Estos son los numeros que la base guarda para saber de que tipo es cada producto
-    public static final int ID_TIPO_CONSOLA = 1;
-    public static final int ID_TIPO_JUEGO = 2;
-    public static final int ID_TIPO_ACCESORIO = 3;
+    // Numeros que la base guarda para saber de que tipo es cada producto
+    public static final int ID_TIPO_CONSOLA = 1; // el 1 es consola
+    public static final int ID_TIPO_JUEGO = 2; // el 2 es juego
+    public static final int ID_TIPO_ACCESORIO = 3; // el 3 es accesorio
 }
