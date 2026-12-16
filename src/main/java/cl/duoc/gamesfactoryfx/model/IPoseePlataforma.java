@@ -1,6 +1,6 @@
-package cl.duoc.gamesfactoryfx.model; // paquete de los modelos
+package cl.duoc.gamesfactoryfx.model;
 
-import cl.duoc.gamesfactoryfx.model.productos.Plataforma; // el modelo de plataforma
+import cl.duoc.gamesfactoryfx.model.productos.Plataforma;
 
 // El contrato de las cosas que traen una plataforma (juegos y accesorios)
 public interface IPoseePlataforma {

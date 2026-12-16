@@ -1,6 +1,6 @@
-package cl.duoc.gamesfactoryfx.model.productos; // paquete de los modelos de producto
+package cl.duoc.gamesfactoryfx.model.productos;
 
-import java.util.ArrayList; // la lista en la que se busca
+import java.util.ArrayList;
 
 /**
  * Plataforma (Como PlayStation 5, o Xbox Series)

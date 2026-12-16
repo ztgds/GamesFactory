@@ -1,12 +1,11 @@
-package cl.duoc.gamesfactoryfx.repository; // paquete de los repositorios
+package cl.duoc.gamesfactoryfx.repository;
 
-import cl.duoc.gamesfactoryfx.common.Utilidades; // las alertas de pantalla
-import cl.duoc.gamesfactoryfx.dao.PersistenciaException; // el error de la capa de datos
-import cl.duoc.gamesfactoryfx.dao.compras.PedidoDao; // el contrato de operaciones con pedidos
-import cl.duoc.gamesfactoryfx.model.compras.Pedido; // el modelo de pedido
-import javafx.scene.control.Alert; // el tipo de alerta de JavaFX
-
-import java.util.List; // para devolver listas
+import cl.duoc.gamesfactoryfx.common.Utilidades;
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
+import cl.duoc.gamesfactoryfx.dao.compras.PedidoDao;
+import cl.duoc.gamesfactoryfx.model.compras.Pedido;
+import javafx.scene.control.Alert;
+import java.util.List;
 
 // le pasa al controlador solo la interfaz al DAO
 public class MySqlPedidoRepository implements PedidoRepository {

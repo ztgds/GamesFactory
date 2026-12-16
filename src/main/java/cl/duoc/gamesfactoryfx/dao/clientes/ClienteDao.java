@@ -2,8 +2,7 @@ package cl.duoc.gamesfactoryfx.dao.clientes;
 
 import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
 import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
-
-import java.util.List; // para devolver listas
+import java.util.List;
 
 // Interfaz con metodos
 public interface ClienteDao {

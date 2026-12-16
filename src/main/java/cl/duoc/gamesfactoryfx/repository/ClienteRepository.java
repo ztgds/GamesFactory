@@ -1,8 +1,7 @@
-package cl.duoc.gamesfactoryfx.repository; // paquete de los repositorios
+package cl.duoc.gamesfactoryfx.repository;
 
-import cl.duoc.gamesfactoryfx.model.clientes.Cliente; // el modelo de cliente
-
-import java.util.List; // para devolver listas
+import cl.duoc.gamesfactoryfx.model.clientes.Cliente;
+import java.util.List;
 
 // El contrato de la capa de datos de clientes: solo dice que se puede hacer, no como
 public interface ClienteRepository {

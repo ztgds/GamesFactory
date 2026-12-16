@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.model.clientes; // paquete de los modelos de cliente
+package cl.duoc.gamesfactoryfx.model.clientes;
 
 public class Cliente {
     /**

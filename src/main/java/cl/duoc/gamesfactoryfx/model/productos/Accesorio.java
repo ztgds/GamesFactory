@@ -1,7 +1,7 @@
-package cl.duoc.gamesfactoryfx.model.productos; // paquete de los modelos de producto
+package cl.duoc.gamesfactoryfx.model.productos;
 
-import cl.duoc.gamesfactoryfx.common.ProductoConstants; // los numeros de tipo de producto
-import cl.duoc.gamesfactoryfx.model.IPoseePlataforma; // el contrato de "tiene plataforma"
+import cl.duoc.gamesfactoryfx.common.ProductoConstants;
+import cl.duoc.gamesfactoryfx.model.IPoseePlataforma;
 
 /**
  * Accesorio diseñado para una plataforma.

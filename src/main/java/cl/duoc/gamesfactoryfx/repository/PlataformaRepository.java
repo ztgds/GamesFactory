@@ -1,8 +1,7 @@
-package cl.duoc.gamesfactoryfx.repository; // paquete de los repositorios
+package cl.duoc.gamesfactoryfx.repository;
 
-import cl.duoc.gamesfactoryfx.model.productos.Plataforma; // el modelo de plataforma
-
-import java.util.List; // para devolver listas
+import cl.duoc.gamesfactoryfx.model.productos.Plataforma;
+import java.util.List;
 
 // El contrato de la capa de datos de plataformas: solo dice que se puede hacer, no como
 public interface PlataformaRepository {

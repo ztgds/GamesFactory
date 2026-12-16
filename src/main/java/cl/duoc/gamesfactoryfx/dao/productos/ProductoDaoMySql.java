@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.dao.productos; // paquete de los DAO de productos
+package cl.duoc.gamesfactoryfx.dao.productos;
 
 import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 import cl.duoc.gamesfactoryfx.connection.DatabaseConnection;

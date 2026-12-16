@@ -1,11 +1,10 @@
-package cl.duoc.gamesfactoryfx.common; // paquete de utilidades comunes
+package cl.duoc.gamesfactoryfx.common;
 
-import javafx.scene.control.Alert; // los mensajes de la pantalla
-import javafx.scene.control.Label; // el texto de error bajo el campo
-import javafx.scene.control.TextField; // los campos de texto
-import javafx.scene.control.TextFormatter; // para limitar que se puede escribir
-
-import java.util.function.Consumer; // para pasar una accion como parametro
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import java.util.function.Consumer;
 
 /**
  * Serie de utilidades para la Interfaz de usuario

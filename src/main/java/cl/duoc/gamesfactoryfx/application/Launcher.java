@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.application; // paquete de la entrada de la app
+package cl.duoc.gamesfactoryfx.application;
 
 import javafx.application.Application;
 

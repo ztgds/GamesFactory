@@ -1,10 +1,8 @@
-package cl.duoc.gamesfactoryfx.dao.productos; // paquete de los DAO de productos
+package cl.duoc.gamesfactoryfx.dao.productos;
 
-import cl.duoc.gamesfactoryfx.dao.PersistenciaException; // el error que se lanza si algo falla
-import cl.duoc.gamesfactoryfx.model.productos.Producto; // el modelo de producto
-
-import java.util.List; // para devolver listas
-
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
+import cl.duoc.gamesfactoryfx.model.productos.Producto;
+import java.util.List;
 
 // Lo que se puede hacer con los productos en la base de datos
 public interface ProductoDao {

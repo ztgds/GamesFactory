@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.model; // paquete de los modelos
+package cl.duoc.gamesfactoryfx.model;
 
 // El contrato de las cosas que tienen un precio final calculable
 public interface IPrecioCalculable {

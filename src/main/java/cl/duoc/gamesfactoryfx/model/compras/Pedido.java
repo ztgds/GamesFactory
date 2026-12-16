@@ -1,10 +1,10 @@
-package cl.duoc.gamesfactoryfx.model.compras; // paquete de los modelos de compras
+package cl.duoc.gamesfactoryfx.model.compras;
 
-import cl.duoc.gamesfactoryfx.model.IPrecioCalculable; // interfaz para cosas con precio
-import cl.duoc.gamesfactoryfx.model.productos.Producto; // el modelo de producto
-import java.time.LocalDate; // para el manejo de fechas
-import java.util.ArrayList; // para listas dinamicas
-import java.util.List; // interfaz de lista
+import cl.duoc.gamesfactoryfx.model.IPrecioCalculable;
+import cl.duoc.gamesfactoryfx.model.productos.Producto;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Un pedido, lo que compro un cliente, cuando lo compro y en que estado esta

@@ -1,11 +1,11 @@
-package cl.duoc.gamesfactoryfx.application; // paquete de la entrada de la app
+package cl.duoc.gamesfactoryfx.application;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader; // el que lee los archivos FXML
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene; // la escena que va dentro de la ventana
-import javafx.stage.Stage; // la ventana principal
-import java.net.URL; // para referir la vista por su ruta
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.net.URL;
 
 
 // La aplicacion inicia JavaFX y muestra la primera pantalla

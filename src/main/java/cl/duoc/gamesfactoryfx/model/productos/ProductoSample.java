@@ -1,4 +1,4 @@
-package cl.duoc.gamesfactoryfx.model.productos; // paquete de los modelos de producto
+package cl.duoc.gamesfactoryfx.model.productos;
 
 /**
  * Clase vacia utilizada unicamente para crear instancias con el fin de validaciones.

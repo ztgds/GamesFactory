@@ -1,6 +1,6 @@
-package cl.duoc.gamesfactoryfx.model.productos; // paquete de los modelos de producto
+package cl.duoc.gamesfactoryfx.model.productos;
 
-import cl.duoc.gamesfactoryfx.common.ProductoConstants; // los numeros de tipo de producto
+import cl.duoc.gamesfactoryfx.common.ProductoConstants;
 
 /**
  * Consola de videojuegos.

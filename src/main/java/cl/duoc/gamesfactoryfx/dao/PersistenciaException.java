@@ -1,6 +1,6 @@
-package cl.duoc.gamesfactoryfx.dao; // paquete de los DAO
+package cl.duoc.gamesfactoryfx.dao;
 
-import java.sql.SQLException; // hereda del error de base de datos
+import java.sql.SQLException;
 
 // Error de almacenamiento: su mensaje se muestra en el area de mensajes de la ventana
 public class PersistenciaException extends SQLException {

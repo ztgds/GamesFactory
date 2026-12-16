@@ -1,9 +1,8 @@
-package cl.duoc.gamesfactoryfx.dao.plataforma; // paquete de los DAO de plataformas
+package cl.duoc.gamesfactoryfx.dao.plataforma;
 
-import cl.duoc.gamesfactoryfx.dao.PersistenciaException; // el error que se lanza si algo falla
-import cl.duoc.gamesfactoryfx.model.productos.Plataforma; // el modelo de plataforma
-
-import java.util.List; // para devolver listas
+import cl.duoc.gamesfactoryfx.dao.PersistenciaException;
+import cl.duoc.gamesfactoryfx.model.productos.Plataforma;
+import java.util.List;
 
 // Lo que se puede hacer con las plataformas en la base de datos
 public interface PlataformaDao {

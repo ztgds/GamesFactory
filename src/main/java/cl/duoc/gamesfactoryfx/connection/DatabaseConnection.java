@@ -1,8 +1,8 @@
-package cl.duoc.gamesfactoryfx.connection; // paquete de la conexion a la base de datos
+package cl.duoc.gamesfactoryfx.connection;
 
-import java.sql.Connection; // el objeto de conexion
-import java.sql.DriverManager; // el que abre las conexiones
-import java.sql.SQLException; // el error cuando la base no responde
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 
 // Conexion con la base de datos (XAMPP)
 public class DatabaseConnection {
