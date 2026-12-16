@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<relationalModel class="oracle.dbtools.crest.model.design.relational.RelationalDesign" name="Relational_1" id="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" mainViewID="5AA017C0-2605-345C-1F05-ECE5AAF5B061">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:33:40 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+<selectedRDBMSSite>01F6E6D1-21D0-CFBD-ABDD-3988D1813575</selectedRDBMSSite>
+<importDDLFileStamps>
+<importDDLFileStamp class="oracle.dbtools.crest.imports.DDLFileStamp">
+<fileName>tabla.sql</fileName>
+<pathName>/Users/rtt/Documents/GamesFactory/src/main/sql</pathName>
+<dbType>17</dbType>
+</importDDLFileStamp>
+</importDDLFileStamps>
+</relationalModel>

@@ -1,0 +1,31 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="plataforma" directorySegmentName="seg_0" id="5E258A39-4314-0C77-CFAA-EE6C7519167E">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="nombre" id="8C4E2A0F-8E97-145F-04BC-957FFD7395A4">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id" id="C9484E13-1184-E3E5-0772-031EE75B7A15">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="plataforma_PK" id="D7960F67-5B1F-7455-B04A-F00E701A1139">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

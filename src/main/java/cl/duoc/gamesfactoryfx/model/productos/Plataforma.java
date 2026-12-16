@@ -25,7 +25,11 @@ public class Plataforma {
     }
     public void setNombre(String nombre) { // lo cambia
         // No puede ser vacio ni mas largo de 30 letras
-        if (nombre == null || nombre.isBlank() || nombre.length() > 30) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre de la plataforma no puede estar vacio.");
+        }
+
+        if (nombre.length() > 30) {
             throw new IllegalArgumentException("El limite de caracteres para la plataforma es de 30.");
         }
 

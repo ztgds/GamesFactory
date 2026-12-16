@@ -1,0 +1,69 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="pedido" directorySegmentName="seg_0" id="9347E7C3-5E64-BED2-4E19-568C1370D6A4">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="id" id="4BF4E506-215D-212E-1A25-FBD9CEA7B070">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="total" id="4F567642-813D-CA85-9483-4A1D61B25DBA">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<defaultValue>0</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="fecha_pedido" id="55D270E5-2BD6-C878-AEF9-637DABB0D0A2">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="estado" id="604D3ED3-937E-BD92-57A4-A36DACEF6442">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<defaultValue>&apos;Procesando&apos;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="cliente_id" id="E948F14E-BA20-B71A-9EB7-9405858339D0">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="valor" id="F77318F2-43FB-F6E4-EF0E-DF7AEA746F54">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_PEDIDO_CLIENTE" id="8F23E28E-E468-3D55-2AF1-B365AADE537A">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="pedido_PK" id="C70C2886-2745-D99E-9A1F-D8410237DBFF">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="CHK_PEDIDO_ESTADO" id="A743D28B-7089-3501-1E31-1A1F7F2B34D3">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+</tableCheckConstraints>
+</TableProxyOraclev20c>

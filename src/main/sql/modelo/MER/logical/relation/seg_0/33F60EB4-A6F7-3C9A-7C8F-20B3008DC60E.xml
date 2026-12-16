@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_DETALLE_PRODUCTO" directorySegmentName="seg_0" id="33F60EB4-A6F7-3C9A-7C8F-20B3008DC60E">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>5487F6D2-C4AD-5178-4409-5BBDB2942F63</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<sourcePk>C1EE0791-7915-9F26-91C0-FB95CD7395D7</sourcePk>
+<dominantRole>41D640EF-5C07-6BC2-B514-98C58447135F</dominantRole>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>41D640EF-5C07-6BC2-B514-98C58447135F</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>FAFC7AD0-69F0-3BE0-1B34-5508EF367686</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

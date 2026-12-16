@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_ACCESORIO_PLATAFORMA" directorySegmentName="seg_0" id="18A85287-D569-885B-8E45-21785BF389FE">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>AA0CC710-1585-C92A-CC2A-AA907ADAA9F1</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<sourcePk>BF66A312-EE24-53D8-EBA5-53E0A0BE76FD</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>2F28D2B6-CE14-D93B-EF59-D06BA6879FA7</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>90187C0D-BCFD-4172-E274-9B6DBD7D79EA</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

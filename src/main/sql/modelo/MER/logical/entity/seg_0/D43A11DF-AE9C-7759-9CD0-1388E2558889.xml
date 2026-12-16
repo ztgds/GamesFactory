@@ -1,0 +1,63 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="D43A11DF-AE9C-7759-9CD0-1388E2558889" name="juego">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>14EF3FD6-9959-1AED-C5BB-CAB3AC95815C</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="CD73F421-FBFC-9F43-6BD0-A2FD7ACC440E">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>22EB9983-98E4-7E36-37DD-6BC6169AC801</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<referedAttribute>5B407C21-545B-E57E-AE26-2F542DE98F12</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="plataforma id" id="20516A7A-DEDB-9505-523C-CD41915CF392">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>3E155590-42AA-FB55-F4FC-4C0CF549AD19</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<referedAttribute>405730C2-7507-147B-FD93-4BC42040C85B</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="6855025A-4D74-3994-373A-93E167ACD41F" name="juego PK">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>1774DC4D-FA40-819C-6C4A-F0911B5C786A</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>CD73F421-FBFC-9F43-6BD0-A2FD7ACC440E</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

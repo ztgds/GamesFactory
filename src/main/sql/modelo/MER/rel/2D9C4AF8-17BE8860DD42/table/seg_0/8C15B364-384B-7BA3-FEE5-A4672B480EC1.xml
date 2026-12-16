@@ -1,0 +1,156 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="8C15B364-384B-7BA3-FEE5-A4672B480EC1" name="producto">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>58C5405F-A1D3-4BA0-22B7-E1DB68C6EE1E</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="63E179B9-D2F9-1D7F-B6F5-EE84336B9148">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>65E1CB14-E91A-0A7D-0B90-3E0C7447B674</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_tipo" id="F5CD1F4B-BD89-0C6F-3EB8-74E71DA23CAE">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>D6B38322-255F-0461-E020-431B925BD6AA</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre" id="3D377706-5B3D-0684-3C2B-E982A9CF61A7">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>1584C2C9-247D-959C-A135-675C69AF5008</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>47E98B13-4FF5-7E0E-119C-407D1E8B8550</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="sku" id="31ED1875-18B7-2348-94A7-3FC3F3075BD6">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>7CDD4ED1-EF84-81BD-2B5B-BDAFCCA6A222</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>06F51B01-98F1-D70D-15CC-D6D42253A5C9</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="precio_base" id="7D709502-4950-06DB-2C3B-AA70A83D4A75">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>8000509E-CD72-FEF4-A08A-CC7CCAE21F73</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="stock" id="CB03A8AA-EE56-6A0C-E9AD-9FC4AB87CA4E">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>83470AE1-1444-D700-0BC8-EB4F784B73D9</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="81844D69-AF91-9410-404B-091E3F5B0B56">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>CDCDFDF9-DBEC-B3E8-22A5-3F548188237F</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B1DE548B-B900-76CD-3EDC-CCF3D69B32AA</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="usado" id="1F198529-A738-CB2F-3563-36601EE15A18">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>9D1C90BF-99C7-B7C4-9D3D-E301AEAC6D6E</importedID>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="edicion_especial" id="11541991-240A-0A79-4B79-35DB681C0DD4">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>AE1F14FA-D72B-6497-D571-ECCEBB68693A</importedID>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="8F18814B-9E6B-338D-F35A-385F256C2BAE" name="producto_PK">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>643DB938-381B-CDEE-F01D-C41318C51DA1</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="63E179B9-D2F9-1D7F-B6F5-EE84336B9148"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CHK_PRODUCTO_ESTADO" directorySegmentName="seg_0" id="4BD940BF-8C50-C593-5DE8-A153500A071F">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>97A404B3-74B4-796F-4793-CFC6E72673B1</importedID>
+<rule><![CDATA[estado IN ('Disponible', 'En espera', 'Agotado', 'No disponible')]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CHK_PRODUCTO_STOCK" directorySegmentName="seg_0" id="0F7F5B98-230B-AF34-35F9-62D7801C3B70">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>92870048-AC51-B758-8AB8-A7187D3930F4</importedID>
+<rule><![CDATA[stock >= 0]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

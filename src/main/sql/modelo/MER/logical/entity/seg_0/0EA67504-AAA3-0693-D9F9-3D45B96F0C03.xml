@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="0EA67504-AAA3-0693-D9F9-3D45B96F0C03" name="pedido">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>9347E7C3-5E64-BED2-4E19-568C1370D6A4</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="5C0DA87B-AAAF-B8B1-7154-2EC3851D34A0">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>4BF4E506-215D-212E-1A25-FBD9CEA7B070</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cliente id" id="BF4549CD-69F9-0C84-000F-AA8A078CADA7">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>376894AE-A70F-9C7E-26B0-F29F98CCA372</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<referedAttribute>0BE556A6-C3A4-4524-4A17-A4917427D951</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha pedido" id="D6AAD7F3-7E12-9D2A-85C2-025E631C2727">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>55D270E5-2BD6-C878-AEF9-637DABB0D0A2</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado" id="9FD3C5CC-D6CC-670A-278A-8EFEFB7308EF">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>604D3ED3-937E-BD92-57A4-A36DACEF6442</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E135E06A-62F9-D9F2-2C1D-DB78189E17DC</domain>
+<defaultValue>&apos;Procesando&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="total" id="895C59CC-035B-D6F1-6718-462B3E6DC07C">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>4F567642-813D-CA85-9483-4A1D61B25DBA</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="valor" id="E795ED3D-2DD5-AC58-0A56-9BE099B23B9C">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>F77318F2-43FB-F6E4-EF0E-DF7AEA746F54</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="10F1BCA9-84A5-D07E-F0DB-E5E135D115E7" name="pedido PK">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>C70C2886-2745-D99E-9A1F-D8410237DBFF</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>5C0DA87B-AAAF-B8B1-7154-2EC3851D34A0</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

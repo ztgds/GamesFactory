@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="C002DABF-DEDD-B79E-9815-40C933C2C10E" containerWithKeyObject="14EF3FD6-9959-1AED-C5BB-CAB3AC95815C" localFKIndex="BE349EE1-1E93-A865-0F8B-0BE6550DFB88" name="FK_JUEGO_PRODUCTO">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<importedID>C4F9554A-F35B-D1E4-2627-C378352BD02B</importedID>
+<referredTableLongName>producto</referredTableLongName>
+<deleteRule>CASCADE</deleteRule>
+<referredTableID>8C15B364-384B-7BA3-FEE5-A4672B480EC1</referredTableID>
+<keyObject>8F18814B-9E6B-338D-F35A-385F256C2BAE</keyObject>
+<referredKeyID>8F18814B-9E6B-338D-F35A-385F256C2BAE</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

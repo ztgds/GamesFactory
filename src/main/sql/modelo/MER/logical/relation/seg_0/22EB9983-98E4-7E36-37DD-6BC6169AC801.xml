@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_JUEGO_PRODUCTO" directorySegmentName="seg_0" id="22EB9983-98E4-7E36-37DD-6BC6169AC801">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>C002DABF-DEDD-B79E-9815-40C933C2C10E</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<sourcePk>C1EE0791-7915-9F26-91C0-FB95CD7395D7</sourcePk>
+<dominantRole>41D640EF-5C07-6BC2-B514-98C58447135F</dominantRole>
+<identifying>true</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>41D640EF-5C07-6BC2-B514-98C58447135F</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>D43A11DF-AE9C-7759-9CD0-1388E2558889</targetEntity>
+<transferable>true</transferable>
+<deleteRule>CASCADE</deleteRule>
+</Relation>

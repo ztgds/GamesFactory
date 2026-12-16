@@ -1,0 +1,128 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9347E7C3-5E64-BED2-4E19-568C1370D6A4" name="pedido">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>9EBAD10D-2629-E18E-9EA4-692E9557F3A1</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="4BF4E506-215D-212E-1A25-FBD9CEA7B070">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>C4BA23E9-01C2-EB1F-3317-B92FDA40F1BA</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="cliente_id" id="E948F14E-BA20-B71A-9EB7-9405858339D0">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>F610E9BD-7B47-6E30-508D-52568876BE46</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="65E62D27-53E7-200C-1C38-12D90671523F" referredColumn="DFAFB156-EFE9-06AA-A90D-0600FB490931"/>
+</associations>
+</Column>
+<Column name="fecha_pedido" id="55D270E5-2BD6-C878-AEF9-637DABB0D0A2">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>7A0989BE-00D2-0E62-DFEA-62DAC33AC610</importedID>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="604D3ED3-937E-BD92-57A4-A36DACEF6442">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>DD6BB92B-B636-8D7D-41B7-AB44C44F3F1C</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E135E06A-62F9-D9F2-2C1D-DB78189E17DC</domain>
+<defaultValue>&apos;Procesando&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="total" id="4F567642-813D-CA85-9483-4A1D61B25DBA">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>D64E27E2-F3B4-0535-8D6B-31640717D8A6</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="valor" id="F77318F2-43FB-F6E4-EF0E-DF7AEA746F54">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>BFBC67B2-5B85-9BF9-082C-E73B39C46B74</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C70C2886-2745-D99E-9A1F-D8410237DBFF" name="pedido_PK">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>3D647B41-1885-6DA3-373D-F6394F9A32F2</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4BF4E506-215D-212E-1A25-FBD9CEA7B070"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8F23E28E-E468-3D55-2AF1-B365AADE537A" name="FK_PEDIDO_CLIENTE">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E948F14E-BA20-B71A-9EB7-9405858339D0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CHK_PEDIDO_ESTADO" directorySegmentName="seg_0" id="A743D28B-7089-3501-1E31-1A1F7F2B34D3">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<importedID>C5A0D87F-3CDC-302E-1019-FF7374B9DAB1</importedID>
+<rule><![CDATA[estado IN ('Procesando', 'Confirmado', 'Listo para retiro', 'Cancelado')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

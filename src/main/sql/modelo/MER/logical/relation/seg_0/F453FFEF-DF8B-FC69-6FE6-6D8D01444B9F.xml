@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_DETALLE_PEDIDO" directorySegmentName="seg_0" id="F453FFEF-DF8B-FC69-6FE6-6D8D01444B9F">
+<createdBy>ztgds</createdBy>
+<createdTime>2026-12-16 09:46:55 UTC</createdTime>
+<generatorID>1DCD6DBE-9FC1-1BFF-A6D7-D19D033198AD</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="2D9C4AF8-88A3-68CF-9341-17BE8860DD42" value="true"/>
+</engineerTo>
+<sourcePk>10F1BCA9-84A5-D07E-F0DB-E5E135D115E7</sourcePk>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>0EA67504-AAA3-0693-D9F9-3D45B96F0C03</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>FAFC7AD0-69F0-3BE0-1B34-5508EF367686</targetEntity>
+<transferable>true</transferable>
+<deleteRule>CASCADE</deleteRule>
+</Relation>

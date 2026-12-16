@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<DataBaseOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.DataBaseOraclev10g" name="gamesfactoryfx" directorySegmentName="seg_0" id="ED29306E-6904-597A-C132-A0D094E9B463">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:33:58 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<archiveLog>NO</archiveLog>
+</DataBaseOraclev10g>

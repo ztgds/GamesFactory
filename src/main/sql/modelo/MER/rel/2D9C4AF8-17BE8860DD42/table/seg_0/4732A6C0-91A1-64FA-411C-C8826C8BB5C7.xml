@@ -1,0 +1,78 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="4732A6C0-91A1-64FA-411C-C8826C8BB5C7" name="accesorio">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<importedID>9F46B9CB-E830-3C00-3B2B-EE862AEAA4FE</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="ABEACE76-2314-DC16-0E49-1BC03548E7CE">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<importedID>49967035-C763-F0D5-D520-3E88BD83F64B</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="57136DD1-2EFC-160C-85D5-99BB1362AFC7" referredColumn="63E179B9-D2F9-1D7F-B6F5-EE84336B9148"/>
+</associations>
+</Column>
+<Column name="plataforma_id" id="7CDF5CFC-9B0C-4FD2-7C60-1CB00F242825">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<importedID>24311F54-BA26-FA68-A76E-4CD1201F5F21</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<domain>E742CD59-1908-E070-A441-E6F1104B1552</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="AA0CC710-1585-C92A-CC2A-AA907ADAA9F1" referredColumn="C9484E13-1184-E3E5-0772-031EE75B7A15"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2C0A7BB0-5BA2-946D-0960-7F99DD07C2A8" name="accesorio_PK">
+<sourceDDLFile>tabla.sql</sourceDDLFile>
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<importedID>18148F58-F137-4266-2238-343C21C5DBC4</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="ABEACE76-2314-DC16-0E49-1BC03548E7CE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8861B6FE-69CE-7C9D-6D30-E4F24046F814" name="FK_ACCESORIO_PLATAFORMA">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7CDF5CFC-9B0C-4FD2-7C60-1CB00F242825"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B9231471-157A-9B68-F410-A24F9269D265" name="FK_ACCESORIO_PRODUCTO">
+<createdBy>rtt</createdBy>
+<createdTime>2026-12-16 09:34:04 UTC</createdTime>
+<ownerDesignName>tabla</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="ABEACE76-2314-DC16-0E49-1BC03548E7CE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
